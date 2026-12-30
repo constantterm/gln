@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [ReciprocityL
 
 [LemmasEighteen/Part02](Part02.lean) → [Prym/OrbitInertia](../../../ReciprocityLaw/Prym/OrbitInertia.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L227) at line 227
+## Statement of `cl_K`
 
-~~~lean
-theorem c2_inv {P : (Qb p)[X]} (hP : ∀ i, P.coeff i ∈ approximatePowersSubring F n h) (e : ‖P.coeff 1‖ = 1) {w : Qb p} (hw : ‖w‖ < 1) (m : P.eval w ∈ approximatePowersSubring F n h) : w ∈ approximatePow…
-~~~
+In this directory, [LemmasEighteen.Part07](Part07.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part10.lean](Part10.lean#L163) at line 163
+- $( h : a \in K )$
 
-~~~lean
-theorem r1_holds : R1 := by
-~~~
+The conclusion is
+
+$$
+\sigma \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_K
+    (h : a ∈ K) :
+    σ a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part10"]
+    m1["Part07"]
+    m2["Part08"]
+    m3["Part05"]
+    m4["Part09"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Part10](../Statements/Part10.lean) · [LemmasEighteen.Part07](Part07.lean) · [LemmasEighteen.Part08](Part08.lean) · [Section18.Part05](../LemmasTwenty/Section18/Part05.lean) · [Part02.Part09](../Part02/Part09.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part01 | 5 | [LemmasEighteen/Part11](Part11.lean) → [Part06/Part35](../Part01/Part06/Part35.lean) |
 | LemmasTwo | 3 | [LemmasEighteen/Part05](Part05.lean) → [LemmasFour/Part14](../../LemmasTwo/Part26/Part24/LemmasFour/Part14.lean) |
 | Part06 | 3 | [LemmasEighteen/Part03](Part03.lean) → [Part06/Part08](../Part06/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

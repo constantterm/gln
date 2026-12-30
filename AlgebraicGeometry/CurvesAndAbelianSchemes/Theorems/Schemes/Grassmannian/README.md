@@ -16,17 +16,47 @@ One exit from this directory is [RepresentableProjective](RepresentableProjectiv
 
 [Grassmannian/RepresentableProjective](RepresentableProjective.lean) → [HilbertFunctor/Representability](../../ModuliSpaces/HilbertFunctor/Representability.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RepresentableProjective.lean](RepresentableProjective.lean#L2377) at line 2377
+## Statement of `exists_mem_V_τ`
 
-~~~lean
-theorem Module.Grassmannian.exists_scheme_represents_and_isClosedImmersion_toProjSpace
-~~~
+In this directory, [Grassmannian.PluckerEmbedding](PluckerEmbedding.lean#L865) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PluckerEmbedding.lean](PluckerEmbedding.lean#L1107) at line 1107
+- $( y : D . \mathsf{Gr} )$
 
-~~~lean
-theorem Module.Grassmannian.exists_isClosedImmersion_toProjSpace_of_represents
-~~~
+The conclusion is
+
+$$
+\exists l : \mathsf{Fin} \thinspace ( \mathsf{mm} \thinspace k \thinspace n + 1 ) , y \in D . V \thinspace ( \tau \thinspace g \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_V_τ
+    (y : D.Gr) :
+    ∃ l : Fin (mm k n + 1), y ∈ D.V (τ g l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineChart"]
+    m1["PluckerEmbedding"]
+    m2["ChartsCover"]
+    m3["OpenCommand"]
+    m4["RepresentableProjective"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Grassmannian.AffineChart](AffineChart.lean) · [Grassmannian.PluckerEmbedding](PluckerEmbedding.lean) · [Grassmannian.ChartsCover](ChartsCover.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Grassmannian.RepresentableProjective](RepresentableProjective.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModuliSpaces | 1 | [Grassmannian/RepresentableProjective](RepresentableProjective.lean) → [HilbertFunctor/Representability](../../ModuliSpaces/HilbertFunctor/Representability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [SimplePole](SimplePole.lean), imported by [Curv
 
 [DifferentialForms/SimplePole](SimplePole.lean) → [ResidueTheorem/BoundingDivisor](../ResidueTheorem/BoundingDivisor.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SimplePole.lean](SimplePole.lean#L86) at line 86
+## Statement of `MPertReg_ord`
 
-~~~lean
-theorem MRankB_pole (T : Finset (HPlace k F)) {b : HPlace k F} (hb : b ∈ T) {u : F}
-~~~
+In this directory, [DifferentialForms.ExactFormSimplePoles](ExactFormSimplePoles.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L119) at line 119
+- $\lbrace x : \mathsf{LaurentSeries} \thinspace k \rbrace$
 
-~~~lean
-theorem degreeZeroDivisorOffLocus_of_thetaLocusProper (hG : InjectiveLociNonempty) (hMv : InjectiveLociCommonDivisor) (hFn : CommonReducedMember) (hM : GenericNonexactOutput)
-~~~
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+( \forall n : \mathbb{Z} , n \lt 0 \to x . \mathsf{coeff} \thinspace n = 0 ) \leftrightarrow 0 \le x . \mathsf{order}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MPertReg_ord
+    {x : LaurentSeries k}
+    (hx : x ≠ 0) :
+    (∀ n : ℤ, n < 0 → x.coeff n = 0) ↔ 0 ≤ x.order
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ExactFormSimplePoles"]
+    m2["FormsCartierOperator"]
+    m3["Differential<br/>Forms.Perturbation"]
+    m4["ReducedDivisors.<br/>Perturbation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curves.Defs](../../CurvesGoodReduction/Curves/Defs.lean) · [DifferentialForms.ExactFormSimplePoles](ExactFormSimplePoles.lean) · [OrdinaryCover.FormsCartierOperator](../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean) · [DifferentialForms.Perturbation](Perturbation.lean) · [ReducedDivisors.Perturbation](../ReducedDivisors/Perturbation.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeZeroClasses | 4 | [DifferentialForms/GenusZero](GenusZero.lean) → [DegreeZeroClasses/Main](../DegreeZeroClasses/Main.lean) |
 | CartierRankReduction | 1 | [DifferentialForms/SimplePole](SimplePole.lean) → [CartierRankReduction/NoSections](../CartierRankReduction/NoSections.lean) |
 | ClassFieldTheory | 1 | [DifferentialForms/PicardDivisibility](PicardDivisibility.lean) → [UnramifiedCharacterLifting/PicardDivisible](../../ClassFieldTheory/UnramifiedCharacterLifting/PicardDivisible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

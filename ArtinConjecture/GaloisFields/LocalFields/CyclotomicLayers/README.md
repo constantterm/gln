@@ -16,11 +16,45 @@ One exit from this directory is [EisensteinRelation](EisensteinRelation.lean), i
 
 [CyclotomicLayers/EisensteinRelation](EisensteinRelation.lean) → [AnnulusLevelMaps/FrobeniusTwist](../../PadicHodgeTheory/AnnulusLevelMaps/FrobeniusTwist.lean) → … 32 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EisensteinRelation.lean](EisensteinRelation.lean#L53) at line 53
+## Statement of `cyc_shape`
 
-~~~lean
-theorem eis_unit (hL : ArtinGalois.AinfAnnulus.IsLayer p O f n zr ιO) (hn : 1 ≤ n) :
-~~~
+In this directory, [CyclotomicLayers.EisensteinRelation](EisensteinRelation.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists H : \mathbb{Z} [ X ] , ( \mathsf{cyclotomic} \thinspace ( p^{( m + 1 )} ) \thinspace \mathbb{Z} ) . \mathsf{comp} \thinspace ( X + 1 ) = X^{( p^{m} \cdot ( p - 1 ) )} + C \thinspace ( p : \mathbb{Z} ) \cdot ( 1 + X \cdot H )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_shape
+    (m : ℕ) :
+    ∃ H : ℤ[X], (cyclotomic (p ^ (m + 1)) ℤ).comp (X + 1) = X ^ (p ^ m * (p - 1)) + C (p : ℤ) * (1 + X * H)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelMaps"]
+    m1["EisensteinRelation"]
+    m2["AdicCompletion"]
+    m3["FrobeniusTwist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusAnnulus.LevelMaps](../../PadicHodgeTheory/FrobeniusAnnulus/LevelMaps.lean) · [CyclotomicLayers.EisensteinRelation](EisensteinRelation.lean) · [AcrisMap.AdicCompletion](../../PadicHodgeTheory/AcrisMap/AdicCompletion.lean) · [AnnulusLevelMaps.FrobeniusTwist](../../PadicHodgeTheory/AnnulusLevelMaps/FrobeniusTwist.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicHodgeTheory | 1 | [CyclotomicLayers/EisensteinRelation](EisensteinRelation.lean) → [AnnulusLevelMaps/FrobeniusTwist](../../PadicHodgeTheory/AnnulusLevelMaps/FrobeniusTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

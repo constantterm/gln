@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Spectral/Points/
 
 [Baire/Defs](Defs.lean) → [Points/Defs](../Points/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `support_map`
 
-~~~lean
-structure IsKernel (κ : X → Measure Y) : Prop where
-~~~
+In this directory, [Baire.RegularMeasures](RegularMeasures.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularMeasures.lean](RegularMeasures.lean#L111) at line 111
+- $( c : \mathsf{Continuous} \thinspace f )$
 
-~~~lean
-theorem exists_baire_ae_eq {V : Set Y} (m : MeasurableSet V) : ∃ W, MeasurableSet[baire Y] W ∧ ∀ᵐ y ∂μ, y ∈ V ↔ y ∈ W := by
-~~~
+The conclusion is
+
+$$
+( \mu . \mathsf{map} \thinspace f ) . \mathsf{support} = f \thinspace^{\prime \prime} \thinspace \mu . \mathsf{support}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem support_map
+    (c : Continuous f) :
+    (μ.map f).support = f '' μ.support
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RegularMeasures"]
+    m2["Fubini"]
+    m3["Compactness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Baire.Defs](Defs.lean) · [Baire.RegularMeasures](RegularMeasures.lean) · [Baire.Fubini](Fubini.lean) · [Points.Compactness](../Points/Compactness.lean)
 
 ## Files here
 
@@ -49,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Potential | 2 | [Baire/Main](Main.lean) → [Potential/Measures](../Potential/Measures.lean) |
 | Lattice | 1 | [Baire/Main](Main.lean) → [Lattice/Measure](../Lattice/Measure.lean) |
 | Unvalued | 1 | [Baire/Main](Main.lean) → [Unvalued/Types](../Unvalued/Types.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

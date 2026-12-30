@@ -16,17 +16,52 @@ One exit from this directory is [Localisation](Localisation.lean), imported by [
 
 [HeckeOperatorsOnStrata/Localisation](Localisation.lean) → [NearbyCycleOperators/ModelsAndPoints](../../../../Reciprocity/RegularWeight/EtaleCohomology/NearbyCycleOperators/ModelsAndPoints.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Localisation.lean](Localisation.lean#L1381) at line 1381
+## Statement of `tr_X`
 
-~~~lean
-theorem localisedArrowFunctoriality_of_pt {Λ : Type} [CommRing Λ] (hP : PtInt Λ) : LocalisedArrowFunctoriality Λ := localisedArrowFunctoriality_of (loFin_of hP)
-~~~
+In this directory, [HeckeOperatorsOnStrata.LocalHeckeStatements](LocalHeckeStatements.lean#L271) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeBaseChange.lean](HeckeBaseChange.lean#L661) at line 661
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem van_of (hP : Pack) (hC : ∀ (p : ℕ) [Fact p.Prime], GenericFibreCohomologyKilled (ZMod p) p) (hB : UniformisedCohomology.Main) : Van :=
-~~~
+- $( \mathsf{hk} : 4 \le k )$
+
+The conclusion is
+
+$$
+\forall j , j \le 4 \to \mathsf{tr} \thinspace k \thinspace j = X \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_X
+    (k : ℕ)
+    (hk : 4 ≤ k) :
+    ∀ j, j ≤ 4 → tr k j = X j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Localisation"]
+    m1["LocalHeckeStatements"]
+    m2["SubspaceProjections"]
+    m3["ProjectiveLineGluing"]
+    m4["HeckeBaseChange"]
+    m5["SpecialFibreModel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeOperatorsOnStrata.Localisation](Localisation.lean) · [HeckeOperatorsOnStrata.LocalHeckeStatements](LocalHeckeStatements.lean) · [UnitarySimilitude.SubspaceProjections](../../HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [ProjectiveSpace.ProjectiveLineGluing](../../Schemes/ProjectiveSpace/ProjectiveLineGluing.lean) · [HeckeOperatorsOnStrata.HeckeBaseChange](HeckeBaseChange.lean) · [HeckeOperatorsOnStrata.SpecialFibreModel](SpecialFibreModel.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity](FrobeniusPolynomialIdentity.lean) → [VanishingBelowMiddleDegree/FromLefschetzAndComparison](../../Assembly/VanishingBelowMiddleDegree/FromLefschetzAndComparison.lean) |
 | BettiComparison | 1 | [HeckeOperatorsOnStrata/Localisation](Localisation.lean) → [BettiComparison/FinitePushforwardStalks](../BettiComparison/FinitePushforwardStalks.lean) |
 | Combinatorics | 1 | [HeckeOperatorsOnStrata/LatticeOperatorsResultant](LatticeOperatorsResultant.lean) → [FiniteFieldSubspaces/ComplementCount](../../Combinatorics/FiniteFieldSubspaces/ComplementCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

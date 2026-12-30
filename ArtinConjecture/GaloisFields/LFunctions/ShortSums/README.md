@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [ShortSums/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `sigma_le`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.crudeBound_holds : ArtinGalois.MeanValueTheory.TrivialSumBoundReduction := by
-~~~
+In this directory, [ShortSums.TrivialBoundAtMember](TrivialBoundAtMember.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialBound.lean](TrivialBound.lean#L20) at line 20
+- $( W : \mathbf{N1} \thinspace B )$
 
-~~~lean
-theorem trivialSumBound_of_bias (hT : ArtinGalois.MeanValueTheory.BasicEstimatesConjunction) (h71 : ArtinGalois.LabelledConfigurationBounds.BiasLengthSymmetrySize₂) : ArtinGalois.A9.TrivialSumBound := by
-~~~
+Here $\mathbf{N1}$ denotes `TowerWithFamilies`.
+
+The conclusion is
+
+$$
+0 \lt \mathsf{ArtinGalois} . \mathsf{A9} . \sigma \thinspace W \land \mathsf{ArtinGalois} . \mathsf{A9} . \sigma \thinspace W \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sigma_le
+    (W : TowerWithFamilies B) :
+    0 < ArtinGalois.A9.σ W ∧ ArtinGalois.A9.σ W ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialExpansion"]
+    m1["TrivialBoundAtMember"]
+    m2["TrivialBound"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ShortSums.MonomialExpansion](MonomialExpansion.lean) · [ShortSums.TrivialBoundAtMember](TrivialBoundAtMember.lean) · [ShortSums.TrivialBound](TrivialBound.lean) · [ShortSums.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [ShortSums/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

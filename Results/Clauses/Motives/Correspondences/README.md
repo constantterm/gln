@@ -16,17 +16,54 @@ One exit from this directory is [ChowUnconditionalSteps](ChowUnconditionalSteps.
 
 [Correspondences/ChowUnconditionalSteps](ChowUnconditionalSteps.lean) → [ProperCorrespondences/TraceMap](../../../AllFields/ProperCorrespondences/TraceMap.lean) → [ProperCorrespondences/Main](../../../AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [ChowUnconditionalSteps.lean](ChowUnconditionalSteps.lean#L54) at line 54
+## Statement of `exists_dim`
 
-~~~lean
-theorem commute : St_commute := st_commute st_cup st_sheets natural duality
-~~~
+In this directory, [Correspondences.GaloisOrbits](GaloisOrbits.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChowMain.lean](ChowMain.lean#L13) at line 13
+- $[ \mathsf{IsIntegral} \thinspace Z ]$
 
-~~~lean
-theorem result : Result :=
-~~~
+- $( h : \mathsf{IsProjective} \thinspace z )$
+
+Here $\mathbf{N1}$ denotes `topologicalKrullDim`.
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , \mathbf{N1} \thinspace Z = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dim
+    [IsIntegral Z]
+    (h : IsProjective z) :
+    ∃ d : ℕ, topologicalKrullDim Z = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChowSpreadingOut"]
+    m1["GaloisOrbits"]
+    m2["GenericSmoothness"]
+    m3["CompositionSteps"]
+    m4["ChowMain"]
+    m5["GradedGaloisOrbit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Correspondences.ChowSpreadingOut](ChowSpreadingOut.lean) · [Correspondences.GaloisOrbits](GaloisOrbits.lean) · [ProjectiveSpace.GenericSmoothness](../../Schemes/ProjectiveSpace/GenericSmoothness.lean) · [CorrespondenceRing.CompositionSteps](../CorrespondenceRing/CompositionSteps.lean) · [CorrespondenceRing.ChowMain](../CorrespondenceRing/ChowMain.lean) · [ChowCorrespondences.GradedGaloisOrbit](../ChowCorrespondences/GradedGaloisOrbit.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChowGeometry | 8 | [Correspondences/GeometricSteps](GeometricSteps.lean) → [ChowGeometry/DegreeOnFibre](../ChowGeometry/DegreeOnFibre.lean) |
 | Schemes | 6 | [Correspondences/GeometricSteps](GeometricSteps.lean) → [ProjectiveSpace/ComponentsAndSheets](../../Schemes/ProjectiveSpace/ComponentsAndSheets.lean) |
 | TraceMap | 6 | [Correspondences/AdicCoefficientSteps](AdicCoefficientSteps.lean) → [TraceMap/Naturality](../TraceMap/Naturality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Straighten](Straighten.lean), imported by [Gamm
 
 [Straightening/Straighten](Straighten.lean) → [TateEquivalence/Straightening](../TateEquivalence/Straightening.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Straighten.lean](Straighten.lean#L30) at line 30
+## Statement of `acyclic_cone`
 
-~~~lean
-theorem SphereStraightening.straighten {S : Type} [Finite S] {k : ℕ} {X Y : KSp κ (SingleObj (Mid S (step p k)))}
-~~~
+In this directory, [Straightening.TwistedChains](TwistedChains.lean#L76) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SuspensionShift.lean](SuspensionShift.lean#L67) at line 67
+- $( R : \mathsf{Type} )$
 
-~~~lean
-theorem isShift_susp {κ : Type} [Field κ] [CharP κ p] [PerfectRing κ p] (N : ℕ) : IsShift p κ N ((Functor.const I).obj (susp N)) where
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( X : \mathsf{GSp} )$
+
+The conclusion is
+
+$$
+\mathsf{Acyclic} \thinspace R \thinspace ( P . \mathsf{obj} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma acyclic_cone
+    (R : Type)
+    [CommRing R]
+    (X : GSp) :
+    Acyclic R (P.obj X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Properties"]
+    m1["Straightening.<br/>TwistedChains"]
+    m2["Cone"]
+    m3["TateEquivalence.<br/>TwistedChains"]
+    m4["SuspensionShift"]
+    m5["RotatingSphere"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableHomology.Properties](../StableHomology/Properties.lean) · [Straightening.TwistedChains](TwistedChains.lean) · [StableRange.Cone](../StableRange/Cone.lean) · [TateEquivalence.TwistedChains](../TateEquivalence/TwistedChains.lean) · [Straightening.SuspensionShift](SuspensionShift.lean) · [Straightening.RotatingSphere](RotatingSphere.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TateEquivalence | 3 | [Straightening/Straighten](Straighten.lean) → [TateEquivalence/Straightening](../TateEquivalence/Straightening.lean) |
 | Equivariant | 1 | [Straightening/RotatingSphere](RotatingSphere.lean) → [Equivariant/RepresentationSphere](../Equivariant/RepresentationSphere.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

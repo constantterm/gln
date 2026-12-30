@@ -16,17 +16,45 @@ One exit from this directory is [CentralBundle](CentralBundle.lean), imported by
 
 [Smooth/CentralBundle](CentralBundle.lean) → [Tate/Mixture](../../../Varieties/Tate/Mixture.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralBundle.lean](CentralBundle.lean#L78) at line 78
+## Statement of `dim`
 
-~~~lean
-theorem exists_agrees (k : Type) [Field k] [Algebra k R] (start : s.b₀ = 0) : ∃ (K : (Variety.space k (Fin (r + 1))).Rep R) (c : ℝ), (∃ e ξ g, Presented K 2 e ξ g) ∧
-~~~
+In this directory, [Smooth.TwoDegreeRanks](TwoDegreeRanks.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoDegreeRanks.lean](TwoDegreeRanks.lean#L144) at line 144
+- $( l : \forall s , o \le \alpha \thinspace s )$
 
-~~~lean
-theorem exact {A : Matrix ι κ _} {B : Matrix κ μ _} (gA : Graded α β A) (gB : Graded β γ B) (lα : ∀ s, o ≤ α s) (lβ : ∀ s, o ≤ β s) (lγ : ∀ s, o ≤ γ s)
-~~~
+The conclusion is
+
+$$
+F . \mathsf{dim} \thinspace ( \mathsf{fr} \thinspace r \thinspace R \thinspace \alpha ) = c \cdot \mathsf{rdim} \thinspace R \thinspace ( \forall s , K . \mathsf{Part} \thinspace ( \alpha \thinspace s ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dim
+    (l : ∀ s, o ≤ α s) :
+    F.dim (fr r R α) = c * rdim R (∀ s, K.Part (α s))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearPresentation"]
+    m1["TwoDegreeRanks"]
+    m2["PresentedModule"]
+    m3["CentralBundle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Smooth.LinearPresentation](LinearPresentation.lean) · [Smooth.TwoDegreeRanks](TwoDegreeRanks.lean) · [Smooth.PresentedModule](PresentedModule.lean) · [Smooth.CentralBundle](CentralBundle.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Varieties | 1 | [Smooth/CentralBundle](CentralBundle.lean) → [Tate/Mixture](../../../Varieties/Tate/Mixture.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

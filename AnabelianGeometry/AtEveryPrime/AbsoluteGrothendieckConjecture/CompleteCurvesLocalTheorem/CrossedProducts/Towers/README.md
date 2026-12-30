@@ -16,17 +16,46 @@ One exit from this directory is [PointsAtClasses](PointsAtClasses.lean), importe
 
 [Towers/PointsAtClasses](PointsAtClasses.lean) → [LocalTheorem/CrossedProductTower](../LocalTheorem/CrossedProductTower.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [PointsAtClasses.lean](PointsAtClasses.lean#L11) at line 11
+## Statement of `pt_main_atEveryPrime`
 
-~~~lean
-theorem pt_main_atEveryPrime : ClassPointsOfHypothesesAtEveryPrime p := by
-~~~
+In this directory, [Towers.PointsAtClasses](PointsAtClasses.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [TowerExistence.lean](TowerExistence.lean#L87) at line 87
+Here $\mathbf{N1}$ denotes `ClassPointsOfHypothesesAtEveryPrime`.
 
-~~~lean
-theorem tow_T_atEveryPrime (h : ClassHypotheses₃AtEveryPrime p) (hT : CofinalClassesFromTowersAtEveryPrime p) : TowerPropertyAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_main_atEveryPrime :
+    ClassPointsOfHypothesesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointsAtClasses<br/>Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Towers.PointsAtClasses"]
+    m2["Hypotheses"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Towers.PointsAtClasses"]
+    m4["CrossedProductTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Towers.PointsAtClassesStatements](PointsAtClassesStatements.lean) · [Towers.PointsAtClasses](PointsAtClasses.lean) · [GenusBound.Hypotheses](../../../GenusBound/Hypotheses.lean) · [Towers.PointsAtClasses](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Towers/PointsAtClasses.lean) · [LocalTheorem.CrossedProductTower](../LocalTheorem/CrossedProductTower.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalTheorem | 3 | [Towers/PointsAtClasses](PointsAtClasses.lean) → [LocalTheorem/CrossedProductTower](../LocalTheorem/CrossedProductTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

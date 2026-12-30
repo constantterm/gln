@@ -16,17 +16,49 @@ One exit from this directory is [Cohomology](Cohomology.lean), imported by [AllF
 
 [OperatorQuotient/Cohomology](Cohomology.lean) → [RigidSpaces/OperatorQuotient](../OperatorQuotient.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cohomology.lean](Cohomology.lean#L225) at line 225
+## Statement of `val_iff`
 
-~~~lean
-theorem cuts_of_thru {a : Y ⟶ Y'} {b : Y' ⟶ Y} {w : End Y'} (h : Cuts x w j)
-~~~
+In this directory, [OperatorQuotient.Cohomology](Cohomology.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nakayama.lean](Nakayama.lean#L204) at line 204
+- $\lbrace r : R \rbrace$
 
-~~~lean
-theorem cuts_of_jac (jac : ∀ c, IsUnit (y c) → ∀ a ∈ RingHom.ker x, IsUnit (y (c + a))) (hu : ∀ a, IsUnit (x a) → IsUnit (y a))
-~~~
+The conclusion is
+
+$$
+\mathsf{Val} \thinspace x \thinspace z \thinspace j \thinspace f \thinspace r \leftrightarrow V \thinspace ( \mathsf{rho} \thinspace ( \mathsf{tens} \thinspace x ) \thinspace j \thinspace z ) \thinspace ( \mathsf{rho} \thinspace ( \mathsf{tens} \thinspace x ) \thinspace j \thinspace f ) \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_iff
+    {r : R} :
+    Val x z j f r ↔ V (rho (tens x) j z) (rho (tens x) j f) r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nakayama"]
+    m1["Cohomology"]
+    m2["RankOneValues"]
+    m3["OperatorQuotient"]
+    m4["KoszulTotalModule"]
+    m5["QuasiIsomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorQuotient.Nakayama](Nakayama.lean) · [OperatorQuotient.Cohomology](Cohomology.lean) · [OperatorQuotient.RankOneValues](RankOneValues.lean) · [RigidSpaces.OperatorQuotient](../OperatorQuotient.lean) · [LevelRaising.KoszulTotalModule](../../PatchedComplexes/LevelRaising/KoszulTotalModule.lean) · [LevelRaising.QuasiIsomorphism](../../PatchedComplexes/LevelRaising/QuasiIsomorphism.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PatchedComplexes | 2 | [OperatorQuotient/Cohomology](Cohomology.lean) → [LevelRaising/KoszulTotalModule](../../PatchedComplexes/LevelRaising/KoszulTotalModule.lean) |
 | OperatorQuotient.lean | 1 | [OperatorQuotient/Cohomology](Cohomology.lean) → [RigidSpaces/OperatorQuotient](../OperatorQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [LocallyConstant](LocallyConstant.lean), importe
 
 [Existence/LocallyConstant](LocallyConstant.lean) → [ClopenVanishing/Main](../../ClosedSurfaceWeights/ClopenVanishing/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocallyConstant.lean](LocallyConstant.lean#L9) at line 9
+## Statement of `map_one_eq_zero_of_map_mul_eq_add₃`
 
-~~~lean
-theorem locallyConstantFactorsThroughCosets_holds : locallyConstantFactorsThroughCosets p := by
-~~~
+In this directory, [Existence.Restriction](Restriction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L63) at line 63
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem restrictInjectiveOntoInvariants_holds : restrictInjectiveOntoInvariants p := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( f : G \to \mathbb{Q} \mathbf{N1} [ p ] )$
+
+- $( \mathsf{hf} : \forall x \thinspace y , f \thinspace ( x \cdot y ) = f \thinspace x + f \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+f \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_one_eq_zero_of_map_mul_eq_add₃
+    {G : Type}
+    [Group G]
+    (f : G → ℚ_[p])
+    (hf : ∀ x y, f (x * y) = f x + f y) :
+    f 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Existence.Restriction"]
+    m2["ConjugationCommutes"]
+    m3["SenOperatorFreeGroup.<br/>Moments.Restriction"]
+    m4["SenOperatorSurfaceGroup.<br/>Moments.Restriction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Existence.Statements](Statements.lean) · [Existence.Restriction](Restriction.lean) · [Existence.ConjugationCommutes](ConjugationCommutes.lean) · [Moments.Restriction](../../SenOperatorFreeGroup/Moments/Restriction.lean) · [Moments.Restriction](../../SenOperatorSurfaceGroup/Moments/Restriction.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorSurfaceGroup | 2 | [Existence/LocallyConstant](LocallyConstant.lean) → [Moments/Distribution](../../SenOperatorSurfaceGroup/Moments/Distribution.lean) |
 | Assembly.lean | 1 | [Existence/Main](Main.lean) → [TraceDistribution/Assembly](../Assembly.lean) |
 | ClosedSurfaceWeights | 1 | [Existence/LocallyConstant](LocallyConstant.lean) → [ClopenVanishing/Main](../../ClosedSurfaceWeights/ClopenVanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

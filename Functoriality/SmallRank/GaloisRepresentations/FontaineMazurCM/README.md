@@ -16,17 +16,54 @@ One exit from this directory is [CompositeIrreducibility](CompositeIrreducibilit
 
 [FontaineMazurCM/CompositeIrreducibility](CompositeIrreducibility.lean) → [Reciprocity/GaloisRepresentations](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/GaloisRepresentations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompositeIrreducibility.lean](CompositeIrreducibility.lean#L42) at line 42
+## Statement of `closure_ex`
 
-~~~lean
-theorem irr_two (kp : TotallyRealModularity.UnramifiedExtensionKeepsSLTwo) (hI : ImIrr) {l : ℕ} [Fact l.Prime] {k K₁ K₂ : Fld} [NumberField K₁] [NumberField K₂]
-~~~
+In this directory, [FontaineMazurCM.CompositeIrreducibility](CompositeIrreducibility.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicDeterminant.lean](CyclotomicDeterminant.lean#L277) at line 277
+- $( M : \mathsf{Fld} )$
 
-~~~lean
-theorem freeOf (up : RamanujanSelberg.Up) : FreeOf := by
-~~~
+- $[ \mathbf{N1} \thinspace \mathbb{Q} \thinspace M ]$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists X : \mathsf{Fld} , \mathbf{N1} \thinspace \mathbb{Q} \thinspace X \land \mathsf{GalOver} \thinspace \bot \thinspace X \land M \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closure_ex
+    (M : Fld)
+    [FiniteDimensional ℚ M] :
+    ∃ X : Fld, FiniteDimensional ℚ X ∧ GalOver ⊥ X ∧ M ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftingSteps"]
+    m1["CompositeIrreducibility"]
+    m2["DualImage"]
+    m3["SimultaneousAvoidance"]
+    m4["FiniteLevel"]
+    m5["UnramifiedCase"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModularityOverCMFields.LiftingSteps](../../EllipticCurves/ModularityOverCMFields/LiftingSteps.lean) · [FontaineMazurCM.CompositeIrreducibility](CompositeIrreducibility.lean) · [ModularityLiftingCM.DualImage](../ModularityLiftingCM/DualImage.lean) · [ResidualHypotheses.SimultaneousAvoidance](../ResidualHypotheses/SimultaneousAvoidance.lean) · [FontaineMazurCM.FiniteLevel](FiniteLevel.lean) · [FontaineMazurCM.UnramifiedCase](UnramifiedCase.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularityLiftingCM | 2 | [FontaineMazurCM/FieldsAndFrobenius](FieldsAndFrobenius.lean) → [ModularityLiftingCM/UnramifiedCase](../ModularityLiftingCM/UnramifiedCase.lean) |
 | ClassFieldTheory | 1 | [FontaineMazurCM/FiniteLevelRankTwo](FiniteLevelRankTwo.lean) → [AlgebraicHeckeCharacters/InertiaAtSplitPlace](../../ClassFieldTheory/AlgebraicHeckeCharacters/InertiaAtSplitPlace.lean) |
 | Reciprocity | 1 | [FontaineMazurCM/CompositeIrreducibility](CompositeIrreducibility.lean) → [Reciprocity/GaloisRepresentations](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/GaloisRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

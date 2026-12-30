@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Galois
 
 [ArtinConjecture/Statement](Statement.lean) → [ArtinFormalism/ZetaStatement](../../../../Results/Clauses/GaloisRepresentations/ArtinFormalism/ZetaStatement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `inert_iff`
 
-~~~lean
-structure FrobAt (v : HeightOneSpectrum (𝓞 F)) where
-~~~
+In a related module on the import path, [ArtinConjecture.IntermediateStatements](../../LFunctions/ArtinConjecture/IntermediateStatements.lean#L812) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbsoluteGaloisForm.lean](AbsoluteGaloisForm.lean#L24) at line 24
+- $( P : \mathsf{Ideal} \thinspace R )$
 
-~~~lean
-theorem IsFrob.mapsTo {v Q} {σ : Gal F} (h : IsFrob v Q σ) (ρ : Gal F →* GL (Fin N) ℂ) :
-~~~
+- $( g : G )$
+
+The conclusion is
+
+$$
+c \thinspace g \in ( P . \mathsf{comap} \thinspace f . \mathsf{symm} ) . \mathsf{inertia} \thinspace G^{\prime} \leftrightarrow g \in P . \mathsf{inertia} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inert_iff
+    (P : Ideal R)
+    (g : G) :
+    c g ∈ (P.comap f.symm).inertia G' ↔ g ∈ P.inertia G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinConjecture.<br/>Statement"]
+    m1["IntermediateStatements"]
+    m2["ZetaStatement"]
+    m3["ArtinFormalism.Statement"]
+    m4["Statements"]
+    m5["StatementComparison"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[ArtinConjecture.Statement](Statement.lean) · [ArtinConjecture.IntermediateStatements](../../LFunctions/ArtinConjecture/IntermediateStatements.lean) · [ArtinFormalism.ZetaStatement](../../../../Results/Clauses/GaloisRepresentations/ArtinFormalism/ZetaStatement.lean) · [ArtinFormalism.Statement](../../../../Results/Clauses/GaloisRepresentations/ArtinFormalism/Statement.lean) · [Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [SolubleTransfers.StatementComparison](../../Assembly/SolubleTransfers/StatementComparison.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [ArtinConjecture/Statement](Statement.lean) → [GaloisRepresentations/ConjugateSelfDual](../GaloisRepresentations/ConjugateSelfDual.lean) |
 | ArtinConjecture | 2 | [ArtinConjecture/Statement](Statement.lean) → [MainTheorems/ArtinDedekind](../../../../ArtinConjecture/GaloisFields/Statements/MainTheorems/ArtinDedekind.lean) |
 | AutomorphyLifting | 2 | [ArtinConjecture/Statement](Statement.lean) → [AutomorphyLifting/RegularWeightVariant](../AutomorphyLifting/RegularWeightVariant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

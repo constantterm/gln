@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [SpecialFibre/Win
 
 [FiniteDepth/Main](Main.lean) → [Windows/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `exists_ofLevel`
 
-~~~lean
-theorem RealWindows.windows : 𝒞.Windows good := by
-~~~
+In this directory, [FiniteDepth.ArbitraryDepth](ArbitraryDepth.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [Excess.lean](Excess.lean#L59) at line 59
+The conclusion is
 
-~~~lean
-theorem exists_boundedElementaryDivisorRank_pair : ∃ Y : L.Sub (Bool × κ), ∀ a ≥ 0, ∀ X, boundedElementaryDivisorRank a (pi X) Y = boundedElementaryDivisorRank a (X false) (X true) + rk (X true) := by
-~~~
+$$
+\exists N \ne 0 , \mathsf{OfLevel} \thinspace l \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ofLevel :
+    ∃ N ≠ 0, OfLevel l N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Excess"]
+    m1["ArbitraryDepth"]
+    m2["UniformRank"]
+    m3["DigitsWithDenominators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiniteDepth.Excess](Excess.lean) · [FiniteDepth.ArbitraryDepth](ArbitraryDepth.lean) · [Windows.UniformRank](../UniformRank.lean) · [FiniteDepth.DigitsWithDenominators](DigitsWithDenominators.lean)
 
 ## Files here
 
@@ -58,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Charts | 1 | [FiniteDepth/Excess](Excess.lean) → [Charts/MeanGap](../../Charts/MeanGap.lean) |
 | Main.lean | 1 | [FiniteDepth/Main](Main.lean) → [Windows/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

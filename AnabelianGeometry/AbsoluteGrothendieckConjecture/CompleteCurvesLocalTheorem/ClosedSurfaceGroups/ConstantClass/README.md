@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [ConstantClass/Main](Main.lean) → [UniversalNorms/Main](../UniversalNorms/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `apply_eq_add_beta_PP₂`
 
-~~~lean
-theorem weightZeroCycleConstantClass_of_eigensections₂ (h1 : SurfaceGroupEigensections p) (h2 : MinorLogDerivIndependent p) (hTJ : ClosedSurfaceClasses.UnconditionalSenOperator.SenOperatorOnJetEigenvect…
-~~~
+In this directory, [ConstantClass.ClassHomomorphism](ClassHomomorphism.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassHomomorphism.lean](ClassHomomorphism.lean#L115) at line 115
+- $\lbrace g \thinspace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem hom_PP_of_eqv {g h : ℕ} (G : GaussField₂ p g) (β : (Fin h → ℤ_[p]) → G.CC) (hinj : Function.Injective β)
-~~~
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace g )
+$$
+
+- $( \beta : ( \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] ) \to G . \mathsf{CC} )$
+
+- $( x : G . \mathsf{CC} )$
+
+- $( \sigma : G . \mathsf{De} )$
+
+- $( h : \mathsf{Eqv} \thinspace \beta \thinspace x \thinspace ( \sigma . 1 \thinspace x ) )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\sigma . 1 \thinspace x = x + \beta \thinspace ( G . \mathsf{PP} \thinspace \beta \thinspace x \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_eq_add_beta_PP₂
+    {g h : ℕ}
+    (G : GaussField₂ p g)
+    (β : (Fin h → ℤ_[p]) → G.CC)
+    (x : G.CC)
+    (σ : G.De)
+    (h : Eqv β x (σ.1 x)) :
+    σ.1 x = x + β (G.PP β x σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ClosedSurfaceGroups.FlatConnection.Main"]
+    m1["ClassHomomorphism"]
+    m2["ConstantClass.Main"]
+    m3["UniversalNorms.Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ClosedSurfaceGroups.FlatConnection.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FlatConnection.Main](../FlatConnection/Main.lean) · [ConstantClass.ClassHomomorphism](ClassHomomorphism.lean) · [ConstantClass.Main](Main.lean) · [UniversalNorms.Main](../UniversalNorms/Main.lean) · [FlatConnection.Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FlatConnection/Main.lean)
 
 ## Files here
 
@@ -54,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [ConstantClass/Main](Main.lean) → [ConstantClass/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantClass/Main.lean) |
 | UniversalNorms | 1 | [ConstantClass/Main](Main.lean) → [UniversalNorms/Main](../UniversalNorms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

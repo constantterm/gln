@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LocalSection/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `conj_conj_eq_of_conj_eq`
 
-~~~lean
-theorem curve_group_section_of_inputs (h : ProPCurveIsomorphisms.In p) : CurveGroupHasMarkedSection p := by
-~~~
+In this directory, [LocalSection.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaithfulFieldActions.lean](FaithfulFieldActions.lean#L65) at line 65
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem action_continuous_of_open_stabilisers {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-~~~
+- $[ \mathsf{Group} \thinspace E ]$
+
+- $( e \thinspace w \thinspace t \thinspace u \thinspace g : E )$
+
+- $( h : t \cdot u \cdot t^{-1} = e \cdot g \cdot e^{-1} )$
+
+The conclusion is
+
+$$
+e \cdot ( w \cdot g \cdot w^{-1} ) \cdot e^{-1} = ( e \cdot w \cdot e^{-1} \cdot t \cdot w^{-1} ) \cdot ( w \cdot u \cdot w^{-1} ) \cdot ( e \cdot w \cdot e^{-1} \cdot t \cdot w^{-1} )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_conj_eq_of_conj_eq
+    {E : Type}
+    [Group E]
+    (e w t u g : E)
+    (h : t * u * t⁻¹ = e * g * e⁻¹) :
+    e * (w * g * w⁻¹) * e⁻¹ = (e * w * e⁻¹ * t * w⁻¹) * (w * u * w⁻¹) * (e * w * e⁻¹ * t * w⁻¹)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FaithfulFieldActions"]
+    m1["LocalSection.Main"]
+    m2["Statement"]
+    m3["SmoothCurveNoNode.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalSection.FaithfulFieldActions](FaithfulFieldActions.lean) · [LocalSection.Main](Main.lean) · [ProPIsomorphisms.Statement](../../ProPIsomorphisms/Statement.lean) · [SmoothCurveNoNode.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [LocalSection/Main](Main.lean) → [SmoothCurveNoNode/Main](../Main.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 1 | [LocalSection/FaithfulFieldActions](FaithfulFieldActions.lean) → [ExtensionsWithSection/HodgeTateSection](../../ProfiniteSurfaceGroupLocalTheorem/ExtensionsWithSection/HodgeTateSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

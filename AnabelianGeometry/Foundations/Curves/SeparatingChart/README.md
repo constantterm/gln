@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ResidueDi
 
 [SeparatingChart/Main](Main.lean) → [ResidueDiscCount/Main](../ResidueDiscCount/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `integer_const_mem_gaussValuation`
 
-~~~lean
-theorem existsSeparatingChart_holds (h0 : M0) (h1 : M1) (h3 : M3) : ExistsSeparatingChart := by
-~~~
+In this directory, [SeparatingChart.AdjoinTranslate](AdjoinTranslate.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L9) at line 9
+- $( M : \mathsf{GaussModel} \thinspace b \thinspace F )$
 
-~~~lean
-def ExistsSeparatingChart : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F)
-~~~
+- $( i : \mathsf{Fin} \thinspace M . n )$
+
+Here $\mathbf{N1}$ denotes `ArtinSchreierPicard`.
+
+The conclusion is
+
+$$
+\forall c : b . O , \mathbf{N1} . \mathsf{up} \thinspace b . O \thinspace c \in M . V \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integer_const_mem_gaussValuation
+    (M : GaussModel b F)
+    (i : Fin M.n) :
+    ∀ c : b.O, ArtinSchreierPicard.up b.O c ∈ M.V i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussValuations"]
+    m1["AdjoinTranslate"]
+    m2["RiemannRochFunction"]
+    m3["SimpleZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SeparatingChart.GaussValuations](GaussValuations.lean) · [SeparatingChart.AdjoinTranslate](AdjoinTranslate.lean) · [SeparatingChart.RiemannRochFunction](RiemannRochFunction.lean) · [SeparatingChart.SimpleZero](SimpleZero.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ResidueDiscCount | 3 | [SeparatingChart/Main](Main.lean) → [ResidueDiscCount/Main](../ResidueDiscCount/Main.lean) |
 | ApproximationNorm | 1 | [SeparatingChart/ResidueOfIntegral](ResidueOfIntegral.lean) → [ApproximationNorm/Approximation](../ApproximationNorm/Approximation.lean) |
 | IntegralFunctions | 1 | [SeparatingChart/ReductionLinear](ReductionLinear.lean) → [IntegralFunctions/AddConstant](../IntegralFunctions/AddConstant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

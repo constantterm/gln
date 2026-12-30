@@ -16,17 +16,49 @@ One exit from this directory is [CuspFormClass/Line/Existence](CuspFormClass/Lin
 
 [Line/Existence](CuspFormClass/Line/Existence.lean) → [MainTheorem/EigenformChoices](../MainTheorem/MainTheorem/EigenformChoices.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CuspFormClass/Line/Existence.lean](CuspFormClass/Line/Existence.lean#L115) at line 115
+## Statement of `exists_isGood`
 
-~~~lean
-theorem exists_nonzero {Z} (real : Realises P J.numbers Z) (h : IsFamily (pair : P → _)) (three : 3 ≤ frank n) : ∀ᶠ N in atTop, ∀ [NeZero N] {μ φ S α}, IsSmoothCusp ι N μ φ →
-~~~
+In this subtree, [Poles.GoodPlaces](Poles/GoodPlaces.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormClass/Line/Main.lean](CuspFormClass/Line/Main.lean#L93) at line 93
+- $( p \varepsilon : 0 \lt \varepsilon )$
 
-~~~lean
-theorem exists_exact [Meets d P] {pr : P → Pair n} (h : IsFamily pr) : ∃ s : RamanujanBound.Scale (d + 1 + 1), s.b₀ = 0 ∧
-~~~
+The conclusion is
+
+$$
+\exists \eta \gt 0 , \forall p \in \mathsf{good} \thinspace n \thinspace \varepsilon , \mathsf{IsGood} \thinspace \eta \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isGood
+    (pε : 0 < ε) :
+    ∃ η > 0, ∀ p ∈ good n ε, IsGood η p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tube"]
+    m1["GoodPlaces"]
+    m2["DiagonalContinuation"]
+    m3["PlanarPlaces"]
+    m4["GoodPairs"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Poles.Tube](Poles/Tube.lean) · [Poles.GoodPlaces](Poles/GoodPlaces.lean) · [Leaf.DiagonalContinuation](../Boundary/Leaf/DiagonalContinuation.lean) · [Leaf.PlanarPlaces](../Boundary/Leaf/PlanarPlaces.lean) · [Base.GoodPairs](CuspFormClass/Base/GoodPairs.lean) · [Phase.Defs](CuspFormClass/Phase/Defs.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 5 | [Patch/ComplexPlanarChain](Patch/ComplexPlanarChain.lean) → [Leaf/OpenFrames](../Boundary/Leaf/OpenFrames.lean) |
 | AutomorphicForms | 1 | [HarishChandra/ConvolutionBound](CuspFormClass/Resonant/HarishChandra/ConvolutionBound.lean) → [SteinbergConverseBounds/PointwiseBound](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SteinbergConverseBounds/PointwiseBound.lean) |
 | PresentedModules | 1 | [ThickComplexes/CutPreservesThickness](Norm/ThickComplexes/CutPreservesThickness.lean) → [ThickComplexes/Cuts](../PresentedModules/ThickComplexes/Cuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

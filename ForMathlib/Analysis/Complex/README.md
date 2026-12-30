@@ -16,17 +16,58 @@ One exit from this directory is [VerticalStrips](VerticalStrips.lean), imported 
 
 [Complex/VerticalStrips](VerticalStrips.lean) → [SpecialFunctions/GammaBounds](../SpecialFunctions/GammaBounds.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [VerticalStrips.lean](VerticalStrips.lean#L142) at line 142
+## Statement of `ExpGrowthInStrips.dslope_zero`
 
-~~~lean
-theorem ExtendsToRightHalfPlane.congr {F G : ℂ → ℂ} (h : ExtendsToRightHalfPlane F) (e : ∀ s : ℂ, 1 < s.re → G s = F s) : ExtendsToRightHalfPlane G := by
-~~~
+In this directory, [Complex.VerticalStrips](VerticalStrips.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExpLowerBound.lean](ExpLowerBound.lean#L44) at line 44
+- $\lbrace f : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-lemma ExpBoundedBelow.of_one_le_abs {f : ℝ → ℂ} (h0 : ∀ t, f t ≠ 0) (hc : Continuous fun t => (f t)⁻¹) (C : ℝ)
-~~~
+- $( \mathsf{hf} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace f )$
+
+- $( \mathsf{h0} : f \thinspace 0 = 0 )$
+
+- $( \mathsf{hb} : \mathbf{N1} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `ExpGrowthInStrips`.
+
+The conclusion is
+
+$$
+\mathsf{Differentiable} \thinspace \mathbb{C} \thinspace ( \mathsf{dslope} \thinspace f \thinspace 0 ) \land \mathbf{N1} \thinspace ( \mathsf{dslope} \thinspace f \thinspace 0 ) \land \forall s : \mathbb{C} , s \ne 0 \to \mathsf{dslope} \thinspace f \thinspace 0 \thinspace s = f \thinspace s / s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ExpGrowthInStrips.dslope_zero
+    {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f)
+    (h0 : f 0 = 0)
+    (hb : ExpGrowthInStrips f) :
+    Differentiable ℂ (dslope f 0) ∧ ExpGrowthInStrips (dslope f 0) ∧ ∀ s : ℂ, s ≠ 0 → dslope f 0 s = f s / s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VerticalStrips"]
+    m1["GammaBounds"]
+    m2["Statement"]
+    m3["LFunction"]
+    m4["FunctionalEquation"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Complex.VerticalStrips](VerticalStrips.lean) · [SpecialFunctions.GammaBounds](../SpecialFunctions/GammaBounds.lean) · [HeckeLFunction.Statement](../../NumberTheory/HeckeLFunction/Statement.lean) · [RayClassFields.LFunction](../../NumberTheory/RayClassFields/LFunction.lean) · [HeckeLFunction.FunctionalEquation](../../NumberTheory/HeckeLFunction/FunctionalEquation.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SpecialFunctions | 2 | [Complex/ExpLowerBound](ExpLowerBound.lean) → [SpecialFunctions/GammaBounds](../SpecialFunctions/GammaBounds.lean) |
 | NumberTheory | 1 | [Complex/VerticalStrips](VerticalStrips.lean) → [HeckeLFunction/Statement](../../NumberTheory/HeckeLFunction/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Boundary/Main](Boundary/Main.lean), imported by
 
 [Boundary/Main](Boundary/Main.lean) → [Transfer/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Boundary/Main.lean](Boundary/Main.lean#L109) at line 109
+## Statement of `exists_eq_div`
 
-~~~lean
-theorem Tower.boundaryApproximation {p d : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra Qbar F] (T : Tower p F)
-~~~
+In this directory, [FinitePlaces.MinimalPolynomial](MinimalPolynomial.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Separation.lean](Separation.lean#L106) at line 106
+- $( a : \mathsf{base} \thinspace x )$
 
-~~~lean
-theorem Tower.rootSeparation (T : Tower p F) : T.RootSeparation := by
-~~~
+The conclusion is
+
+$$
+\exists P \thinspace Q , a = \mathsf{toBase} \thinspace x \thinspace P / \mathsf{toBase} \thinspace x \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_div
+    (a : base x) :
+    ∃ P Q, a = toBase x P / toBase x Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialNorms"]
+    m1["MinimalPolynomial"]
+    m2["Defs"]
+    m3["Norms"]
+    m4["Gauss"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FinitePlaces.PolynomialNorms](PolynomialNorms.lean) · [FinitePlaces.MinimalPolynomial](MinimalPolynomial.lean) · [FinitePlaces.Defs](Defs.lean) · [Transfer.Norms](../Norms.lean) · [FinitePlaces.Gauss](Gauss.lean)
 
 ## Subdirectories
 
@@ -101,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Boundary/Main](Boundary/Main.lean) → [Transfer/Main](../Main.lean) |
 | FibreSeparation | 1 | [FinitePlaces/RootSeparationStatement](RootSeparationStatement.lean) → [FibreSeparation/Main](../FibreSeparation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Theta/Ma
 
 [Sections/Main](Main.lean) → [Theta/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L290) at line 290
+## Statement of `worse_pos`
 
-~~~lean
-theorem core (W : HeightedPlaceSystem) [HeightAverageLaws] [Steps W] [Upper W] [Lower W] [HasCounts W] : Core W :=
-~~~
+In this directory, [Sections.ValuesDetermineAverage](ValuesDetermineAverage.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointValues.lean](PointValues.lean#L178) at line 178
+- $( \mathsf{hf} : \forall \rho \gt 0 , 0 \lt f \thinspace \rho )$
 
-~~~lean
-theorem small (hx : X.Small x) : let Z := Y.plus fun i => X.bettiFlagAverage W (x i) (Y.y i)
-~~~
+The conclusion is
+
+$$
+\forall \rho \gt 0 , 0 \lt \mathsf{worse} \thinspace f \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem worse_pos
+    (hf : ∀ ρ > 0, 0 < f ρ) :
+    ∀ ρ > 0, 0 < worse f ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["ValuesDetermineAverage"]
+    m2["PointValues"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Sections.Heights](Heights.lean) · [Sections.ValuesDetermineAverage](ValuesDetermineAverage.lean) · [Sections.PointValues](PointValues.lean) · [Sections.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Sections/Main](Main.lean) → [Theta/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

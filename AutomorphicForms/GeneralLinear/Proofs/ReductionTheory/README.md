@@ -16,17 +16,47 @@ One exit from this directory is [Matrices/Main](Matrices/Main.lean), imported by
 
 [Matrices/Main](Matrices/Main.lean) → [Classes/UnipotentCoefficients](../LocalZetaFunction/Classes/UnipotentCoefficients.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Matrices/Main.lean](Matrices/Main.lean#L12) at line 12
+## Statement of `col_zero`
 
-~~~lean
-theorem main : St_mat :=
-~~~
+In this subtree, [Matrices.ColumnEntries](Matrices/ColumnEntries.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrability/Measurability.lean](Integrability/Measurability.lean#L105) at line 105
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem measurable_ln_apply [AdeleTopologyProperties k] (hl : IdeleLogNormProperties k) (i : Fin n) : Measurable fun t : Fin n → (Ad k)ˣ => ln (t i) :=
-~~~
+The conclusion is
+
+$$
+( \mathsf{col} \thinspace l \thinspace ( 0 : \mathsf{Fin} \thinspace l \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_zero
+    (l : ℕ) :
+    (col l (0 : Fin l → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixSubgroups"]
+    m1["ColumnEntries"]
+    m2["ColumnsBlocksConjugation"]
+    m3["Continuity"]
+    m4["ConjugationScaling"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReductionTheory.MatrixSubgroups](../../ReductionTheory/MatrixSubgroups.lean) · [Matrices.ColumnEntries](Matrices/ColumnEntries.lean) · [Matrices.ColumnsBlocksConjugation](Matrices/ColumnsBlocksConjugation.lean) · [Matrices.Continuity](Matrices/Continuity.lean) · [UnipotentMeasure.ConjugationScaling](UnipotentMeasure/ConjugationScaling.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ theorem measurable_ln_apply [AdeleTopologyProperties k] (hl : IdeleLogNormProper
 | EigenvectorFromZeros | 13 | [EulerProduct/CellIntegral](EulerProduct/CellIntegral.lean) → [RankinSelbergHolomorphy/TorusLemmas](../EigenvectorFromZeros/RankinSelbergHolomorphy/TorusLemmas.lean) |
 | RankinSelbergIntegrals | 9 | [Integrability/Measurability](Integrability/Measurability.lean) → [EulerFactorisation/UnipotentInvariance](../RankinSelbergIntegrals/EulerFactorisation/UnipotentInvariance.lean) |
 | ArchimedeanConverse | 8 | [EulerProduct/AllPlaces](EulerProduct/AllPlaces.lean) → [GlobalZetaIntegrals/EulerFactorisation](../ArchimedeanConverse/GlobalZetaIntegrals/EulerFactorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

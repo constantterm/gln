@@ -16,17 +16,47 @@ One exit from this directory is [FirstRowExpansion](FirstRowExpansion.lean), imp
 
 [RowDeterminants/FirstRowExpansion](FirstRowExpansion.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FirstRowExpansion.lean](FirstRowExpansion.lean#L68) at line 68
+## Statement of `lowerIndex_eq_iff`
 
-~~~lean
-theorem main : PartialDerivativeRulesOnGroup → CapelliOperatorRowDeterminant → St_row → St_pol → CapelliFirstRowExpansion := by
-~~~
+In this directory, [RowDeterminants.FirstRowExpansion](FirstRowExpansion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftedDiagonal.lean](ShiftedDiagonal.lean#L37) at line 37
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace l \rbrace$
 
-~~~lean
-theorem G_val {m : ℕ} (r s : Fin m → Fin n) (t : Fin m → ℂ) (u : ℂ) (f : V 𝕜 n) (g : GL (Fin n) 𝕜) :
-~~~
+The conclusion is
+
+$$
+\mathsf{lw} \thinspace a = \mathsf{lw} \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lowerIndex_eq_iff
+    {a b : Fin l} :
+    lw a = lw b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftedDiagonal"]
+    m1["FirstRowExpansion"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Polynomiality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RowDeterminants.ShiftedDiagonal](ShiftedDiagonal.lean) · [RowDeterminants.FirstRowExpansion](FirstRowExpansion.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [CapelliOperator.Polynomiality](../../RealGroups/CapelliOperator/Polynomiality.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanBounds | 3 | [RowDeterminants/ShiftedDiagonal](ShiftedDiagonal.lean) → [ArchimedeanBounds/EnvelopingIdentity](../../../ArchimedeanBounds/EnvelopingIdentity.lean) |
 | RealGroups | 2 | [RowDeterminants/ShiftedDiagonal](ShiftedDiagonal.lean) → [CapelliOperator/Polynomiality](../../RealGroups/CapelliOperator/Polynomiality.lean) |
 | EveryPlace | 1 | [RowDeterminants/FirstRowExpansion](FirstRowExpansion.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

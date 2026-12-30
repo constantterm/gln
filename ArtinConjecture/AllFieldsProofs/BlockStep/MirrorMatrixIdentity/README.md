@@ -16,11 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Block
 
 [MirrorMatrixIdentity/Main](Main.lean) → [BlockStep/LawsTransfer](../../../AllFields/EveryField/BlockStep/LawsTransfer.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L354) at line 354
+## Statement of `m_mul`
 
-~~~lean
-theorem matrices {ι : Type} {r p : ℕ} {g : ℤ} {S : BoundarySequence A} {Φ : Maps r S} {Zm : S.E ⟶ S.E} {dZ : Fin (r + 1) → (S.E ⟶ S.E)}
-~~~
+In this directory, [MirrorMatrixIdentity.Main](Main.lean#L308) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( u \thinspace v : \mathsf{End} \thinspace E )$
+
+The conclusion is
+
+$$
+m \thinspace ( u \cdot v ) = m \thinspace u \cdot m \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m_mul
+    (u v : End E) :
+    m (u * v) = m u * m v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedMapCalculus"]
+    m1["Main"]
+    m2["LawsDefs"]
+    m3["LawsTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Frames.GradedMapCalculus](../../../AllFields/PatchedComplexes/Frames/GradedMapCalculus.lean) · [MirrorMatrixIdentity.Main](Main.lean) · [BlockStep.LawsDefs](../../../AllFields/EveryField/BlockStep/LawsDefs.lean) · [BlockStep.LawsTransfer](../../../AllFields/EveryField/BlockStep/LawsTransfer.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [MirrorMatrixIdentity/Main](Main.lean) → [BlockStep/LawsTransfer](../../../AllFields/EveryField/BlockStep/LawsTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [FormsOnShtukas](FormsOnShtukas.lean), imported 
 
 [FormValues/FormsOnShtukas](FormsOnShtukas.lean) → [AmbientVariety/Main](../Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormsOnShtukas.lean](FormsOnShtukas.lean#L135) at line 135
+## Statement of `IsFormValue.eq`
 
-~~~lean
-theorem exists_display [Algebra.FiniteType 𝔖.k R] {l : ℕ} (nil : J ^ l = ⊥) : ∃ (u : Rˣ) (X : 𝔖.Display R), X.window = (based (.id 𝔖.k R) x).window ∧
-~~~
+In this directory, [FormValues.CompleteRings](CompleteRings.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompleteRings.lean](CompleteRings.lean#L83) at line 83
+- $\lbrace r^{\prime} \rbrace$
 
-~~~lean
-theorem exists_display [Algebra.FiniteType 𝔖.k S] {ι : Type} {f : ι → Form Γ n} {r : ι → S} (Q : IsQuasi w g) {l : ℕ} (nil : J ^ l = ⊥)
-~~~
+The conclusion is
+
+$$
+f . \mathsf{IsFormValue} \thinspace w \thinspace g \thinspace r \to f . \mathsf{IsFormValue} \thinspace w \thinspace g \thinspace r^{\prime} \to r = r^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsFormValue.eq
+    {r'} :
+    f.IsFormValue w g r → f.IsFormValue w g r' → r = r'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteTypeModel"]
+    m1["CompleteRings"]
+    m2["ShtukaQuasiIsogeny"]
+    m3["Embedding"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FormValues.FiniteTypeModel](FiniteTypeModel.lean) · [FormValues.CompleteRings](CompleteRings.lean) · [FormValues.ShtukaQuasiIsogeny](ShtukaQuasiIsogeny.lean) · [FormalScheme.Embedding](../FormalScheme/Embedding.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormalScheme | 1 | [FormValues/CompleteRings](CompleteRings.lean) → [FormalScheme/Embedding](../FormalScheme/Embedding.lean) |
 | Main.lean | 1 | [FormValues/FormsOnShtukas](FormsOnShtukas.lean) → [AmbientVariety/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

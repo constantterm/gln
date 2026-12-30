@@ -16,17 +16,49 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Firs
 
 [Norm/Finiteness](Finiteness.lean) → [PolynomialDifferences/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L12) at line 12
+## Statement of `nrm_small_of`
 
-~~~lean
-theorem polyDifferenceFiniteDim_of_senOperator (hNU : CompletedGroupAlgebraCoordinates p) (hsenEquivariant : SenOperatorEquivariance p) (hEXT : AuxiliaryIntermediateStatement p) : PolyDifferenceFiniteDi…
-~~~
+In this directory, [Norm.LatticeExpansion](LatticeExpansion.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeExpansion.lean](LatticeExpansion.lean#L48) at line 48
+- $( \mathsf{hMAG} : \mathbf{N1} . \mathbf{N2} \thinspace p )$
 
-~~~lean
-theorem nrm_small_of (hMAG : SenOperatorOnFunctions.MagnusExpansion p) : HomSmallOnLevel p := by
-~~~
+Here $\mathbf{N1}$ denotes `SenOperatorOnFunctions`, $\mathbf{N2}$ denotes `MagnusExpansion`, $\mathbf{N3}$ denotes `HomSmallOnLevel`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_small_of
+    (hMAG : SenOperatorOnFunctions.MagnusExpansion p) :
+    HomSmallOnLevel p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusHomomorphismBound"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.First<br/>OrderJets.PolynomialDifferences.Norm.LatticeExpansion"]
+    m2["Polynomial<br/>DifferenceStatements"]
+    m3["Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.First<br/>OrderJets.PolynomialDifferences.Norm.LatticeExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[NormBounds.MagnusHomomorphismBound](../../../SenOperatorOnFunctions/NormBounds/MagnusHomomorphismBound.lean) · [Norm.LatticeExpansion](LatticeExpansion.lean) · [FirstOrderJets.PolynomialDifferenceStatements](../../PolynomialDifferenceStatements.lean) · [InductionSteps.Main](../../InductionSteps/Main.lean) · [Norm.LatticeExpansion](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Norm/LatticeExpansion.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [Norm/Finiteness](Finiteness.lean) → [Norm/Finiteness](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Norm/Finiteness.lean) |
 | InductionSteps | 1 | [Norm/LatticeExpansion](LatticeExpansion.lean) → [InductionSteps/Main](../../InductionSteps/Main.lean) |
 | Main.lean | 1 | [Norm/Finiteness](Finiteness.lean) → [PolynomialDifferences/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

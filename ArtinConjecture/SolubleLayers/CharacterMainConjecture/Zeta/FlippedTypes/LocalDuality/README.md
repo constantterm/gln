@@ -16,17 +16,51 @@ One exit from this directory is [CauchyBinet](CauchyBinet.lean), imported by [Ze
 
 [LocalDuality/CauchyBinet](CauchyBinet.lean) → [FlippedTypes/Local](../Local.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CauchyBinet.lean](CauchyBinet.lean#L32) at line 32
+## Statement of `cyc_apply`
 
-~~~lean
-theorem ind_index {p : ℕ} [hp : Fact p.Prime] {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] (U : Unif p K)
-~~~
+In this directory, [LocalDuality.Exponential](Exponential.lean#L42) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family.lean](Family.lean#L92) at line 92
+- $( g )$
 
-~~~lean
-theorem exists_comm : ∃ (n : ℕ) (x : Fin n → Rec.comm L.K) (e : Fin n → Rec.Char p L.𝒢 → Γ p → ℂ_[p]), (∀ l, L.A.IsFamCocycle (e l)) ∧
-~~~
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `cyclotomicCharacter`.
+
+The conclusion is
+
+$$
+\mathsf{cyc} \thinspace H \thinspace \Lambda \thinspace g = \mathsf{algebraMap} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace \Lambda \thinspace ( \mathbf{N2} \thinspace ( \mathsf{Qp} \thinspace p ) \thinspace p \thinspace g . 1 . \mathsf{toRingEquiv} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cyc_apply
+    (g) :
+    cyc H Λ g = algebraMap ℤ_[p] Λ (cyclotomicCharacter (Qp p) p g.1.toRingEquiv)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateDuality"]
+    m1["LocalDuality.Exponential"]
+    m2["PlacesAboveP"]
+    m3["CharacterMain<br/>Conjecture.Exponential"]
+    m4["Family"]
+    m5["TatePairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalDuality.TateDuality](TateDuality.lean) · [LocalDuality.Exponential](Exponential.lean) · [ZetaCocycles.PlacesAboveP](../../../../ZetaCocycles/PlacesAboveP.lean) · [CharacterMainConjecture.Exponential](../../../Exponential.lean) · [LocalDuality.Family](Family.lean) · [ExponentialDuality.TatePairing](../../../ExponentialDuality/TatePairing.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local.lean | 2 | [LocalDuality/CauchyBinet](CauchyBinet.lean) → [FlippedTypes/Local](../Local.lean) |
 | ExponentialDuality | 1 | [LocalDuality/Exponential](Exponential.lean) → [ExponentialDuality/TatePairing](../../../ExponentialDuality/TatePairing.lean) |
 | ExponentialDuality.lean | 1 | [LocalDuality/CauchyBinet](CauchyBinet.lean) → [CharacterMainConjecture/ExponentialDuality](../../../ExponentialDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

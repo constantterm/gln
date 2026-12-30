@@ -16,17 +16,45 @@ One exit from this directory is [ComparisonOfStatements](ComparisonOfStatements.
 
 [Assembly/ComparisonOfStatements](ComparisonOfStatements.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [ComparisonOfStatements.lean](ComparisonOfStatements.lean#L59) at line 59
+## Statement of `weight_one_iff`
 
-~~~lean
-theorem of_known : ShtukaTheory.Abelian.AbelianVarietyHypotheses → (ShtukaTheory.Abelian.AbelianVarietyHypotheses → ShtukaTheory.Abelian.TheoremB 2) →
-~~~
+In this directory, [Assembly.AbstractForms](AbstractForms.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricTheorems.lean](GeometricTheorems.lean#L23) at line 23
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem fromFermatFiles : FromFermatFiles where
-~~~
+The conclusion is
+
+$$
+( \exists h : \mathbb{N} , h \le 1 \land z = ( h : \mathbb{C} ) - ( ( 1 : \mathbb{N} ) : \mathbb{C} ) / 2 ) \leftrightarrow z = 1 / 2 \lor z = - 1 / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_one_iff
+    (z : ℂ) :
+    (∃ h : ℕ, h ≤ 1 ∧ z = (h : ℂ) - ((1 : ℕ) : ℂ) / 2) ↔ z = 1 / 2 ∨ z = -1 / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralRepresentations.<br/>FinitePlaces"]
+    m1["AbstractForms"]
+    m2["GaloisSteps"]
+    m3["Assembly.FinitePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntegralRepresentations.FinitePlaces](../../IntegralRepresentations/FinitePlaces.lean) · [Assembly.AbstractForms](AbstractForms.lean) · [Statements.GaloisSteps](../Statements/GaloisSteps.lean) · [Assembly.FinitePlaces](FinitePlaces.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 3 | [Assembly/ComparisonOfStatements](ComparisonOfStatements.lean) → [AbelianVarieties/Main](../../../AllFields/AbelianVarieties/Main.lean) |
 | GaussianModel | 3 | [Assembly/GeometricTheorems](GeometricTheorems.lean) → [RankTwo/CombinedTheorems](../../../../GaussianModel/RankTwo/CombinedTheorems.lean) |
 | Main.lean | 1 | [Assembly/ComparisonOfStatements](ComparisonOfStatements.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

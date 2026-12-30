@@ -16,17 +16,42 @@ One exit from this directory is [Limit](Limit.lean), imported by [Foundations/Ha
 
 [CurveContact/Limit](Limit.lean) → [HarderNarasimhan/ContactOfCurves](../ContactOfCurves.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L47) at line 47
+## Statement of `curveContact_le_inner`
 
-~~~lean
-theorem continuous_fib : Continuous fun ξ : CurveFiltration Λ M => ξ.fib s :=
-~~~
+In this directory, [CurveContact.Steps](Steps.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L117) at line 117
+The conclusion is
 
-~~~lean
-theorem continuous_contact_clip (A : ℝ≥0) : Continuous (CurveFiltration.con s (z.clip A) : CurveFiltration Λ M → ℝ) := by
-~~~
+$$
+\mathsf{Cv} . \mathsf{con} \thinspace s \thinspace z \thinspace x \le \mathsf{ip} \thinspace ( \mathsf{Fil} . \mathsf{ind} \thinspace ( x . 1 \thinspace s ) ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveContact_le_inner :
+    Cv.con s z x ≤ ip (Fil.ind (x.1 s)) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteCurves"]
+    m1["Steps"]
+    m2["Limit"]
+    m3["ContactOfCurves"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CurveContact.FiniteCurves](FiniteCurves.lean) · [CurveContact.Steps](Steps.lean) · [CurveContact.Limit](Limit.lean) · [HarderNarasimhan.ContactOfCurves](../ContactOfCurves.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ContactOfCurves.lean | 1 | [CurveContact/Limit](Limit.lean) → [HarderNarasimhan/ContactOfCurves](../ContactOfCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

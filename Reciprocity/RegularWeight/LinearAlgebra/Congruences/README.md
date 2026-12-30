@@ -16,17 +16,54 @@ One exit from this directory is [ConjugateCongruentToOne](ConjugateCongruentToOn
 
 [Congruences/ConjugateCongruentToOne](ConjugateCongruentToOne.lean) → [LocalGlobalCompatibility/ParametricShiftingStatements](../../Statements/LocalGlobalCompatibility/ParametricShiftingStatements.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateCongruentToOne.lean](ConjugateCongruentToOne.lean#L27) at line 27
+## Statement of `inv_mem_of_val`
 
-~~~lean
-theorem cong_one {δ : Type} [Fintype δ] [DecidableEq δ] {d : ℕ} (b N K : ℕ) (hK : b + 2 * N ≤ K)
-~~~
+In this directory, [Congruences.IntegralEigenvalues](IntegralEigenvalues.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralEigenvalues.lean](IntegralEigenvalues.lean#L129) at line 129
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem prod_split {M : Type} [CommMonoid M] {N m : ℕ} (hm : N = 2 * m) (f : Fin N → M) :
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( x : \mathsf{Ql} \thinspace p )$
+
+- $( h : ( \mathsf{Valued} . v : \mathsf{Valuation} \thinspace ( \mathsf{Ql} \thinspace p ) \thinspace \mathsf{NNReal} ) \thinspace x = 1 )$
+
+The conclusion is
+
+$$
+x^{-1} \in \mathsf{Ol} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_of_val
+    {p : ℕ}
+    [Fact p.Prime]
+    (x : Ql p)
+    (h : (Valued.v : Valuation (Ql p) NNReal) x = 1) :
+    x⁻¹ ∈ Ol p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnisotropicGroup"]
+    m1["IntegralEigenvalues"]
+    m2["AnalyticCurves"]
+    m3["ProPIwahori"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitaryDefinitions.AnisotropicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryDefinitions/AnisotropicGroup.lean) · [Congruences.IntegralEigenvalues](IntegralEigenvalues.lean) · [LocalLiftingRings.AnalyticCurves](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/AnalyticCurves.lean) · [Parahorics.ProPIwahori](../../PadicGroups/Parahorics/ProPIwahori.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicGroups | 1 | [Congruences/IntegralEigenvalues](IntegralEigenvalues.lean) → [Parahorics/ProPIwahori](../../PadicGroups/Parahorics/ProPIwahori.lean) |
 | Statements | 1 | [Congruences/ConjugateCongruentToOne](ConjugateCongruentToOne.lean) → [LocalGlobalCompatibility/ParametricShiftingStatements](../../Statements/LocalGlobalCompatibility/ParametricShiftingStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

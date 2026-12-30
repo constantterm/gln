@@ -16,17 +16,52 @@ One exit from this directory is [GoodPrime](GoodPrime.lean), imported by [Boxes/
 
 [HalfBall/GoodPrime](GoodPrime.lean) → [Majorant/Flat](../Majorant/Flat.lean) → … 10 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [GoodPrime.lean](GoodPrime.lean#L145) at line 145
+## Statement of `capped_of_le`
 
-~~~lean
-theorem exists_lenses [Grand.Limit.Divisors P] {N o ε} {pr : P → Pair n} {A : Exact.TubeFamily N pr ε} (band : A.IsBand o ψ V) (smooth : ContDiff ℝ 1 ψ) (near : ∀ σ, ψ σ ≠ 0 → |σ| ≤ 1 / 5)
-~~~
+In this directory, [HalfBall.ThetaUnitSeries](ThetaUnitSeries.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaUnitSeries.lean](ThetaUnitSeries.lean#L80) at line 80
+- $( h : D \in \mathsf{capped} \thinspace c )$
 
-~~~lean
-theorem capped_pair (p : IsPair F G) (a : F 0 = 0) (b : G 0 = 0) : |fun q => (c q).G (squareFrame n • Test.cell F 0 1)| ∈ capped c := abs_mem_capped_of_rapid_decay two k fun K =>
-~~~
+- $( l : \forall p , \mathsf{IsFinite} \thinspace ( c \thinspace p ) \to E \thinspace p \le D \thinspace p )$
+
+The conclusion is
+
+$$
+E \in \mathsf{capped} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem capped_of_le
+    (h : D ∈ capped c)
+    (l : ∀ p, IsFinite (c p) → E p ≤ D p) :
+    E ∈ capped c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandPoles"]
+    m1["ThetaUnitSeries"]
+    m2["BandUnits"]
+    m3["GoodPrime"]
+    m4["RegularUnitSeries"]
+    m5["FlatBand"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Poles.BandPoles](../../../../../../FormsAtInfinity/Poles/BandPoles.lean) · [HalfBall.ThetaUnitSeries](ThetaUnitSeries.lean) · [Wild.BandUnits](../../../../Wild/BandUnits.lean) · [HalfBall.GoodPrime](GoodPrime.lean) · [Majorant.RegularUnitSeries](../Majorant/RegularUnitSeries.lean) · [Boxes.FlatBand](../FlatBand.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionSheavesShort | 2 | [HalfBall/GoodPrime](GoodPrime.lean) → [LocalComparison/HalfBallUnits](../../../../TorsionSheavesShort/LocalComparison/HalfBallUnits.lean) |
 | FlatBand.lean | 1 | [HalfBall/ThetaUnitSeries](ThetaUnitSeries.lean) → [Boxes/FlatBand](../FlatBand.lean) |
 | GlobalUnit.lean | 1 | [HalfBall/ThetaUnitSeries](ThetaUnitSeries.lean) → [Boxes/GlobalUnit](../GlobalUnit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

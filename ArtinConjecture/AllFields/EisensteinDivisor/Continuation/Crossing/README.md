@@ -16,17 +16,47 @@ One exit from this directory is [LocalCharacters](LocalCharacters.lean), importe
 
 [Crossing/LocalCharacters](LocalCharacters.lean) → [EdgeLemmas/Pure](../../../EveryField/RankInduction/Purity/EdgeLemmas/Pure.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalCharacters.lean](LocalCharacters.lean#L143) at line 143
+## Statement of `col_map`
 
-~~~lean
-theorem sep_of_chain {w} (m : w ∈ S.primes) (d : Deep w) : (P.map f).Sep w := fun i l ne => by
-~~~
+In this directory, [Crossing.TripleProduct](TripleProduct.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Step.lean](Step.lean#L130) at line 130
+- $( g )$
 
-~~~lean
-theorem exists_dL_notMem_collision (H : Imports F Th n) (sp : (z.comap 𝒜.ι).Special {v.1} i j.succ) (jordan : (z.comap 𝒜.ι).pt.Jordan v i)
-~~~
+The conclusion is
+
+$$
+( P . \mathsf{map} \thinspace f ) . \mathsf{col} \thinspace g = f \thinspace \circ P . \mathsf{col} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_map
+    (g) :
+    (P.map f).col g = f ∘ P.col g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugation"]
+    m1["TripleProduct"]
+    m2["JordanBlockPole"]
+    m3["MemLp"]
+    m4["SimplePole"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Crossing.Conjugation](Conjugation.lean) · [Crossing.TripleProduct](TripleProduct.lean) · [Crossing.JordanBlockPole](JordanBlockPole.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Crossing.SimplePole](SimplePole.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 1 | [Crossing/LocalCharacters](LocalCharacters.lean) → [EdgeLemmas/Pure](../../../EveryField/RankInduction/Purity/EdgeLemmas/Pure.lean) |
 | Theorems | 1 | [Crossing/Step](Step.lean) → [Theorems/Crossing](../Theorems/Crossing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

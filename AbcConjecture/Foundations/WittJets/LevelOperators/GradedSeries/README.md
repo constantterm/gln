@@ -16,11 +16,48 @@ One exit from this directory is [PowerSeries](PowerSeries.lean), imported by [Wi
 
 [GradedSeries/PowerSeries](PowerSeries.lean) → [LevelOperators/UnipotentOperators](../UnipotentOperators.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PowerSeries.lean](PowerSeries.lean#L207) at line 207
+## Statement of `fn_up`
 
-~~~lean
-theorem fn_diag (a : ℤ) : G.π a * G'.fn φ * G.π a = φ a • G.π a := by
-~~~
+In this directory, [GradedSeries.PowerSeries](PowerSeries.lean#L201) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : \mathbb{Z} \rbrace$
+
+- $( \mathsf{hab} : b \lt a )$
+
+The conclusion is
+
+$$
+G . \pi \thinspace a \cdot G^{\prime} . \mathsf{fn} \thinspace \varphi \cdot G . \pi \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_up
+    {a b : ℤ}
+    (hab : b < a) :
+    G.π a * G'.fn φ * G.π b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferUnit"]
+    m1["PowerSeries"]
+    m2["UnipotentOperators"]
+    m3["ExactJets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LoweringGroup.TransferUnit](../../../HarderNarasimhan/LoweringGroup/TransferUnit.lean) · [GradedSeries.PowerSeries](PowerSeries.lean) · [LevelOperators.UnipotentOperators](../UnipotentOperators.lean) · [AllDegrees.ExactJets](../../../../NumberFields/AllDegrees/ExactJets.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnipotentOperators.lean | 1 | [GradedSeries/PowerSeries](PowerSeries.lean) → [LevelOperators/UnipotentOperators](../UnipotentOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

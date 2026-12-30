@@ -16,17 +16,48 @@ One exit from this directory is [FactorOrders](FactorOrders.lean), imported by [
 
 [PoleOrders/FactorOrders](FactorOrders.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FactorOrders.lean](FactorOrders.lean#L30) at line 30
+## Statement of `mem_tR`
 
-~~~lean
-theorem main : ArchimedeanParameters.St_cs → ArchimedeanModels.PrincipalSeriesModelExists → ArchimedeanParameters.ModelWhittakerSquareIntegrability → ArchimedeanParameters.St_nz → ArchimedeanWhittaker.S…
-~~~
+In this directory, [PoleOrders.ProductOrder](ProductOrder.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) \rbrace$
 
-~~~lean
-theorem main : ArchimedeanParameters.St_cs → ArchimedeanModels.PrincipalSeriesModelExists → ArchimedeanWhittakerIntegrals.St_red → ArchimedeanModels.GodementJacquetEntireQuotient → St_quo → ReducedFacto…
-~~~
+- $\lbrace x : \mathbb{Z} \times \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{tR} \thinspace a \thinspace b \leftrightarrow \exists y \in a , \exists z \in b , y + z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tR
+    {a b : Multiset (ℤ × ℂ)}
+    {x : ℤ × ℂ} :
+    x ∈ tR a b ↔ ∃ y ∈ a, ∃ z ∈ b, y + z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unramified<br/>AdditiveCharacter"]
+    m1["ProductOrder"]
+    m2["LinearFactor"]
+    m3["PartialLFunction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArchimedeanConverse.UnramifiedAdditiveCharacter](../../../ArchimedeanConverse/UnramifiedAdditiveCharacter.lean) · [PoleOrders.ProductOrder](ProductOrder.lean) · [PoleOrders.LinearFactor](LinearFactor.lean) · [GammaPoleCount.PartialLFunction](../../GammaPoleCount/PartialLFunction.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaPoleCount | 4 | [PoleOrders/PoleCountAdditive](PoleCountAdditive.lean) → [GammaPoleCount/PartialLFunction](../../GammaPoleCount/PartialLFunction.lean) |
 | TwistedForms | 2 | [PoleOrders/Eigenform](Eigenform.lean) → [TwistedForms/TwistClasses](../TwistedForms/TwistClasses.lean) |
 | GammaFactors | 1 | [PoleOrders/PoleCountAdditive](PoleCountAdditive.lean) → [GammaFactors/ParameterSum](../GammaFactors/ParameterSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

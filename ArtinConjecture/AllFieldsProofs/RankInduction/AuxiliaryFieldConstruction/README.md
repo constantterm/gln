@@ -16,17 +16,46 @@ One exit from this directory is [Density](Density.lean), imported by [PotentialD
 
 [AuxiliaryFieldConstruction/Density](Density.lean) → [Connection/Main](../PotentialDiagonalizability/Connection/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Density.lean](Density.lean#L9) at line 9
+## Statement of `iP_mem_M0_of_mem_Acris0`
 
-~~~lean
-theorem dense5 (𝒦 : PField p) (π : PadicAlgCl p) (x : PadicHodge.Fl p) (h : CompatibleRootsHypotheses 𝒦 π x) (M : PField p)
-~~~
+In a related module on the import path, [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean#L232) gives the following theorem. Section variables and instances remain in scope.
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-theorem exists_plainTower_containsPrimeToPRoots (𝒦 : PField p) (π : PadicAlgCl p) (x : PadicHodge.Fl p) (h : CompatibleRootsHypotheses 𝒦 π x) :
-~~~
+$$
+\forall y \in \mathsf{Acris0} \thinspace p , \mathsf{iP} \thinspace p \thinspace A \thinspace y \in \mathsf{M0} \thinspace p \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iP_mem_M0_of_mem_Acris0 :
+    ∀ y ∈ Acris0 p, iP p A y ∈ M0 p A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BreuilKisin<br/>CrystallineLattices"]
+    m1["Defs"]
+    m2["SwissCheeseGaussNorms"]
+    m3["DomainFamiliesDefs"]
+    m4["Density"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [AuxiliaryFieldConstruction.Defs](Defs.lean) · [PotentialDiagonalisability.SwissCheeseGaussNorms](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SwissCheeseGaussNorms.lean) · [Automorphy.DomainFamiliesDefs](../../../AllFields/EveryField/Automorphy/DomainFamiliesDefs.lean) · [AuxiliaryFieldConstruction.Density](Density.lean) · [AuxiliaryFieldConstruction.Existence](Existence.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PotentialDiagonalizability | 25 | [AuxiliaryFieldConstruction/Density](Density.lean) → [Connection/Main](../PotentialDiagonalizability/Connection/Main.lean) |
 | AllFields | 2 | [AuxiliaryFieldConstruction/Density](Density.lean) → [Automorphy/FieldLemmas](../../../AllFields/EveryField/Automorphy/FieldLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

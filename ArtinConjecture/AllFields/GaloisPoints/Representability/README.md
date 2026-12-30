@@ -16,17 +16,49 @@ One exit from this directory is [CompleteNoetherian](CompleteNoetherian.lean), i
 
 [Representability/CompleteNoetherian](CompleteNoetherian.lean) → [Masses/Main](../../EisensteinDivisor/Ladder/Masses/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompleteNoetherian.lean](CompleteNoetherian.lean#L334) at line 334
+## Statement of `prime_mem`
 
-~~~lean
-theorem good : Good b S (upt n b S) ∧ (oIdeal b (upt n b S)).IsMaximal := by
-~~~
+In this directory, [Representability.LocalRingPoints](LocalRingPoints.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalRingPoints.lean](LocalRingPoints.lean#L128) at line 128
+- $\lbrace w : \mathsf{Place} \thinspace p \rbrace$
 
-~~~lean
-theorem tamePrimeCount_sdiff {J J' : Finset F.Prime} (l : J' ⊆ J) : tamePrimeCount (J \ J') + tamePrimeCount J' = tamePrimeCount J := by
-~~~
+The conclusion is
+
+$$
+F . \mathsf{prime} \thinspace w \in S . \mathsf{primes} \leftrightarrow w \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_mem
+    {w : Place p} :
+    F.prime w ∈ S.primes ↔ w ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteNoetherian"]
+    m1["LocalRingPoints"]
+    m2["MemLp"]
+    m3["FFinite"]
+    m4["Representability"]
+    m5["SelmerMatrix"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Representability.CompleteNoetherian](CompleteNoetherian.lean) · [Representability.LocalRingPoints](LocalRingPoints.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RigidSpaces.FFinite](../../RigidSpaces/FFinite.lean) · [GaloisPoints.Representability](../Representability.lean) · [GaloisPoints.SelmerMatrix](../SelmerMatrix.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinDivisor | 3 | [Representability/CompleteNoetherian](CompleteNoetherian.lean) → [Masses/Main](../../EisensteinDivisor/Ladder/Masses/Main.lean) |
 | Representability.lean | 1 | [Representability/LocalRingPoints](LocalRingPoints.lean) → [GaloisPoints/Representability](../Representability.lean) |
 | SelmerMatrix.lean | 1 | [Representability/LocalRingPoints](LocalRingPoints.lean) → [GaloisPoints/SelmerMatrix](../SelmerMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

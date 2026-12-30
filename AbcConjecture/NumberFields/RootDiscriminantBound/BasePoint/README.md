@@ -16,17 +16,56 @@ One exit from this directory is [AdmissibleMoves](AdmissibleMoves.lean), importe
 
 [BasePoint/AdmissibleMoves](AdmissibleMoves.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdmissibleMoves.lean](AdmissibleMoves.lean#L125) at line 125
+## Statement of `rename_app_comm`
 
-~~~lean
-theorem anchorMovesOf : AnchorMovesOf := by
-~~~
+In this directory, [BasePoint.SmallIntegerPoints](SmallIntegerPoints.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryPrimeLattice.lean](AuxiliaryPrimeLattice.lean#L34) at line 34
+- $\lbrace \sigma \thinspace \tau : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem latticeFactsOf : LatticeFactsOf := by
-~~~
+- $( g : \mathsf{GG} )$
+
+- $( \varphi : ( \sigma \to \mathbb{Z} ) \to \tau \to \mathbb{Z} )$
+
+- $( Z : \sigma \to \mathsf{IVar} )$
+
+The conclusion is
+
+$$
+\mathsf{mvF} \thinspace g \thinspace ( \mathsf{app} \thinspace \varphi \thinspace Z ) = \mathsf{app} \thinspace \varphi \thinspace ( \mathsf{mvF} \thinspace g \thinspace Z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rename_app_comm
+    {σ τ : Type}
+    (g : GG)
+    (φ : (σ → ℤ) → τ → ℤ)
+    (Z : σ → IVar) :
+    mvF g (app φ Z) = app φ (mvF g Z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerVariables.Main"]
+    m1["SmallIntegerPoints"]
+    m2["StageHypotheses"]
+    m3["UnitArithmetic"]
+    m4["RootDiscriminant<br/>Bound.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntegerVariables.Main](../../Effective/IntegerVariables/Main.lean) · [BasePoint.SmallIntegerPoints](SmallIntegerPoints.lean) · [RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [RootDiscriminantBound.UnitArithmetic](../UnitArithmetic.lean) · [RootDiscriminantBound.Main](../Main.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 10 | [BasePoint/AdmissibleMoves](AdmissibleMoves.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

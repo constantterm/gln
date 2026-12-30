@@ -16,17 +16,48 @@ One exit from this directory is [Unfolding](Unfolding.lean), imported by [LFunct
 
 [RankinSelbergGlobal/Unfolding](Unfolding.lean) → [RankinSelbergPairs/Main](../RankinSelbergPairs/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Unfolding.lean](Unfolding.lean#L40) at line 40
+## Statement of `cl_zero`
 
-~~~lean
-theorem s_unfold (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties K] : St_unfold K := by
-~~~
+In this directory, [RankinSelbergGlobal.RootExchangeColumns](RootExchangeColumns.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanColumnIntegral.lean](ArchimedeanColumnIntegral.lean#L61) at line 61
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem s_vector (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties K] : St_vector K := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+The conclusion is
+
+$$
+( \mathsf{el} \thinspace ( \mathsf{cl} \thinspace j \thinspace ( 0 : \mathsf{Fin} \thinspace m \to R ) ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_zero
+    {R : Type}
+    [CommRing R] :
+    (el (cl j (0 : Fin m → R)) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootExchangeStep"]
+    m1["RootExchangeColumns"]
+    m2["RootExchange"]
+    m3["PoissonPure<br/>TensorIntegrals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RankinSelbergGlobal.RootExchangeStep](RootExchangeStep.lean) · [RankinSelbergGlobal.RootExchangeColumns](RootExchangeColumns.lean) · [RankinSelbergGlobal.RootExchange](RootExchange.lean) · [RankinSelbergGlobal.PoissonPureTensorIntegrals](PoissonPureTensorIntegrals.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankinSelbergPairs | 8 | [RankinSelbergGlobal/ArchimedeanColumnIntegral](ArchimedeanColumnIntegral.lean) → [RankinSelbergPairs/Main](../RankinSelbergPairs/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

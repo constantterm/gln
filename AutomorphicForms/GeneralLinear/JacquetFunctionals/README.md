@@ -16,17 +16,49 @@ One exit from this directory is [InductiveStep](InductiveStep.lean), imported by
 
 [JacquetFunctionals/InductiveStep](InductiveStep.lean) → [Preliminaries/SmoothExtension](../Proofs/JacquetFunctionals/Preliminaries/SmoothExtension.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InductiveStep.lean](InductiveStep.lean#L13) at line 13
+## Statement of `G_rec`
 
-~~~lean
-def LoweredFirstRowIntegral {ι : Type} [Fintype ι] (w : ι → List (Fin (n + 1) × Fin (n + 1))) (k : ι → Fin (n + 1)) (p : ι → Polynomial ℂ) (L : List CharacterEntry) (A : ℕ) (f : GL (Fin (n + 1)) 𝕜 → ℂ) …
-~~~
+In a related module on the import path, [HolomorphicSections.ReciprocalGamma](../Proofs/JacquetFunctionals/HolomorphicSections/ReciprocalGamma.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaFlatSections.lean](IwasawaFlatSections.lean#L10) at line 10
+- $( u : \mathbb{C} )$
 
-~~~lean
-def ex {𝕜 : Type} [RCLike 𝕜] {n : ℕ} (X : Matrix (Fin n) (Fin n) 𝕜) : GL (Fin n) 𝕜 := (Matrix.isUnit_exp X).unit
-~~~
+The conclusion is
+
+$$
+G \thinspace u = u \cdot G \thinspace ( u + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma G_rec
+    (u : ℂ) :
+    G u = u * G (u + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleRootConstantBol"]
+    m1["ReciprocalGamma"]
+    m2["SimpleRootFunctional"]
+    m3["BruhatCellSections"]
+    m4["SwapConstant"]
+    m5["InvariantFields"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[JacquetFunctionals.SimpleRootConstantBol](SimpleRootConstantBol.lean) · [HolomorphicSections.ReciprocalGamma](../Proofs/JacquetFunctionals/HolomorphicSections/ReciprocalGamma.lean) · [JacquetFunctionals.SimpleRootFunctional](SimpleRootFunctional.lean) · [JacquetFunctionals.BruhatCellSections](BruhatCellSections.lean) · [Intertwining.SwapConstant](../Proofs/JacquetFunctionals/Intertwining/SwapConstant.lean) · [BolIdentity.InvariantFields](../Proofs/JacquetFunctionals/BolIdentity/InvariantFields.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [JacquetFunctionals/BruhatCellSections](BruhatCellSections.lean) → [ArchimedeanParameters/FactoredVectorLemmas](../ArchimedeanParameters/FactoredVectorLemmas.lean) |
 | ProductsFromTransfers | 1 | [JacquetFunctionals/WhittakerGrowth](WhittakerGrowth.lean) → [ProductsFromTransfers/SelfDualMeasure](../ProductsFromTransfers/SelfDualMeasure.lean) |
 | SphericalVectors | 1 | [JacquetFunctionals/SimpleRootFunctional](SimpleRootFunctional.lean) → [SphericalVectors/ArchimedeanLocal](../SphericalVectors/ArchimedeanLocal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

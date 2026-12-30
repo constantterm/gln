@@ -16,17 +16,50 @@ One exit from this directory is [CosetMass](CosetMass.lean), imported by [Infini
 
 [Cocycles/CosetMass](CosetMass.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CosetMass.lean](CosetMass.lean#L125) at line 125
+## Statement of `D_mem_translateSpan`
 
-~~~lean
-theorem mainStatement_of_hypotheses : RelativeTowerConditionsStatement := by
-~~~
+In this directory, [Cocycles.VanishingDescent](VanishingDescent.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantSpan.lean](DeterminantSpan.lean#L43) at line 43
+- $\lbrace w : \Gamma . M \rbrace$
 
-~~~lean
-theorem determinantSpan_saturatedLogarithmImplications : FloorPairingModuleConclusion := by
-~~~
+$$
+( h : w \in \mathsf{translateSpan}_{2} \thinspace \Gamma \thinspace \sigma )
+$$
+
+The conclusion is
+
+$$
+\Gamma . D \thinspace w \in \mathsf{translateSpan}_{2} \thinspace \Gamma \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D_mem_translateSpan
+    {w : Γ.M}
+    (h : w ∈ translateSpan₂ Γ σ) :
+    Γ.D w ∈ translateSpan₂ Γ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["VanishingDescent"]
+    m2["DeterminantSpan"]
+    m3["Preliminaries"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cocycles.Lemmas](Lemmas.lean) · [Cocycles.VanishingDescent](VanishingDescent.lean) · [Cocycles.DeterminantSpan](DeterminantSpan.lean) · [AffineAction.Preliminaries](../../Preliminaries.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Preliminaries.lean | 4 | [Cocycles/CosetMass](CosetMass.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) |
 | SecondKindRelation | 1 | [Cocycles/InducedCocycle](InducedCocycle.lean) → [SecondKindRelation/UnitLogarithm](../SecondKindRelation/UnitLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

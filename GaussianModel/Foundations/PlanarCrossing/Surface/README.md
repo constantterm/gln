@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [Surface/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L135) at line 135
+## Statement of `mem_legWords`
 
-~~~lean
-theorem surfaceClaim : SurfaceClaim := by
-~~~
+In this directory, [Surface.FillingIncidence](FillingIncidence.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FillingIncidence.lean](FillingIncidence.lean#L221) at line 221
+- $\lbrace b \thinspace z \thinspace k \thinspace y \rbrace$
 
-~~~lean
-lemma whole_legs (R : Multiset (P.Placed h w)) (l) : (.inl l, false) ∉ whole R := fun hl => by
-~~~
+The conclusion is
+
+$$
+( k , y ) \in \mathsf{legWords} \thinspace b \thinspace z \leftrightarrow k \lt b \land ( z \thinspace k ) . \mathsf{toNat} = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_legWords
+    {b z k y} :
+    (k, y) ∈ legWords b z ↔ k < b ∧ (z k).toNat = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Machines"]
+    m1["FillingIncidence"]
+    m2["Fillings"]
+    m3["LookupChain"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PlanarCrossing.Machines](../Machines.lean) · [Surface.FillingIncidence](FillingIncidence.lean) · [Surface.Fillings](Fillings.lean) · [UniversalSystem.LookupChain](../UniversalSystem/LookupChain.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniversalSystem | 2 | [Surface/Main](Main.lean) → [UniversalSystem/Description](../UniversalSystem/Description.lean) |
 | Main.lean | 1 | [Surface/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [Surface/Main](Main.lean) → [WireCrossingDiagonalArgument/UniversalSystem](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/UniversalSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

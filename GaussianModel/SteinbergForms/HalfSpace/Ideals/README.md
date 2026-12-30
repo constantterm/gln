@@ -16,17 +16,45 @@ One exit from this directory is [DiagonalWeight](DiagonalWeight.lean), imported 
 
 [Ideals/DiagonalWeight](DiagonalWeight.lean) → [Cells/CellKernels](../../Lamination/Cells/CellKernels.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalWeight.lean](DiagonalWeight.lean#L122) at line 122
+## Statement of `exists_crest`
 
-~~~lean
-theorem nef_gap (𝕜) : Nef 𝕜 fun z : Hs m × Hs m => canon z.1 * canon z.2 * gap z.1 z.2 := by
-~~~
+In this directory, [Ideals.PeakSets](PeakSets.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyNef.lean](LocallyNef.lean#L148) at line 148
+- $( z : \mathsf{Hs} \thinspace m )$
 
-~~~lean
-theorem semiNef_finprod {S : Type*} {g : S → P → ℝ≥0} (d : Domain 𝕜 Y) (f : ∀ j, IsFn 𝕜 (φ j)) (n : NefOn 𝕜 Y ω) (p : ∀ z ∈ Y, 0 < ω z)
-~~~
+The conclusion is
+
+$$
+\exists \gamma , z \in \mathsf{crest} \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_crest
+    (z : Hs m) :
+    ∃ γ, z ∈ crest γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalWeight"]
+    m1["PeakSets"]
+    m2["DiagonalWeight"]
+    m3["Generation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HalfSpace.CanonicalWeight](../CanonicalWeight.lean) · [Ideals.PeakSets](PeakSets.lean) · [Ideals.DiagonalWeight](DiagonalWeight.lean) · [ScalarSections.Generation](../../Frames/ScalarSections/Generation.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [Ideals/LocallyNef](LocallyNef.lean) → [Wronskians/CousinCutoff](../../Frames/Wronskians/CousinCutoff.lean) |
 | GraphIdeals.lean | 2 | [Ideals/LocallyNef](LocallyNef.lean) → [HalfSpace/GraphIdeals](../GraphIdeals.lean) |
 | Lamination | 2 | [Ideals/DiagonalWeight](DiagonalWeight.lean) → [Cells/CellKernels](../../Lamination/Cells/CellKernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

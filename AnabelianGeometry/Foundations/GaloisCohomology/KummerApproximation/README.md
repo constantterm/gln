@@ -16,17 +16,47 @@ One exit from this directory is [DigitHomomorphisms](DigitHomomorphisms.lean), i
 
 [KummerApproximation/DigitHomomorphisms](DigitHomomorphisms.lean) → [PlacesAndDivisors/NormStatement](../../Curves/PlacesAndDivisors/NormStatement.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DigitHomomorphisms.lean](DigitHomomorphisms.lean#L14) at line 14
+## Statement of `kummerClauseHolds`
 
-~~~lean
-theorem cyclotomicLayerHeckeCharacters_of_digits (RP : RepresentationClauseType) (h5 : DigitProductReciprocityStatement RP) (h6 : HeckeCharactersOfDigits) (hD : TwistedDigitSums.DigitSumSeparability) : …
-~~~
+In this directory, [KummerApproximation.HilbertNinety](HilbertNinety.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Character.lean](Character.lean#L35) at line 35
+- $( \mathsf{RP} : \mathbf{N1} )$
 
-~~~lean
-theorem crossedMapExists_of_galoisCharacters (RP : RepresentationClauseType) (hE : CyclotomicLayerGaloisCharactersExist RP) (hX : CrossedMapOfGaloisCharacters) : CrossedMapExists RP := by
-~~~
+Here $\mathbf{N1}$ denotes `RepresentationClauseType`, $\mathbf{N2}$ denotes `KummerClauseStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \mathsf{RP}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerClauseHolds
+    (RP : RepresentationClauseType) :
+    KummerClauseStatement RP
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerApproximation.Main"]
+    m1["HilbertNinety"]
+    m2["KummerUnits.Main"]
+    m3["PrimeToEllPart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerApproximation.Main](Main.lean) · [KummerApproximation.HilbertNinety](HilbertNinety.lean) · [KummerUnits.Main](../KummerUnits/Main.lean) · [KummerApproximation.PrimeToEllPart](PrimeToEllPart.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 1 | [KummerApproximation/Character](Character.lean) → [FunctionFieldCharacters/Statement](../../ClassFieldTheory/FunctionFieldCharacters/Statement.lean) |
 | Curves | 1 | [KummerApproximation/DigitHomomorphisms](DigitHomomorphisms.lean) → [PlacesAndDivisors/NormStatement](../../Curves/PlacesAndDivisors/NormStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

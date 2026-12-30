@@ -16,17 +16,49 @@ One exit from this directory is [MonodromyOverP/PolarisedBlocks](MonodromyOverP/
 
 [MonodromyOverP/PolarisedBlocks](MonodromyOverP/PolarisedBlocks.lean) → [BreakUnit/Frobenius](../../../ArtinConjecture/AllFieldsProofs/AdelicLevels/BreakUnit/Frobenius.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MonodromyOverP/PolarisedBlocks.lean](MonodromyOverP/PolarisedBlocks.lean#L8) at line 8
+## Statement of `vecTensor_zero_left`
 
-~~~lean
-theorem blkSOf_holds : T.BlkSOf :=
-~~~
+In this subtree, [MonodromyOverP.SL2Triples](MonodromyOverP/SL2Triples.lean#L188) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonodromyOverP/Statements.lean](MonodromyOverP/Statements.lean#L1253) at line 1253
+- $( b : \mathsf{Fin} \thinspace m \to K )$
 
-~~~lean
-theorem st_loc (hP : SemistableCompatibility.T.PurityLaws p) {ι : Ql p ≃+* ℂ} {H₀ : Subgroup (PadicHodge.Γ p)} {ρ : PadicHodge.LRep p 2}
-~~~
+The conclusion is
+
+$$
+\mathsf{kv} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to K ) \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vecTensor_zero_left
+    (b : Fin m → K) :
+    kv (0 : Fin n → K) b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["SL2Triples"]
+    m2["Main"]
+    m3["DecompositionGroup"]
+    m4["Statements"]
+    m5["CrystallineRankTwo"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [MonodromyOverP.SL2Triples](MonodromyOverP/SL2Triples.lean) · [TateModule.Main](../../../Functoriality/SmallRank/EllipticCurves/TateModule/Main.lean) · [AdmissibleRepresentations.DecompositionGroup](../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DecompositionGroup.lean) · [MonodromyOverP.Statements](MonodromyOverP/Statements.lean) · [WeightChangeAtP.CrystallineRankTwo](../PadicHodgeTheory/WeightChangeAtP/CrystallineRankTwo.lean)
 
 ## Subdirectories
 
@@ -58,5 +90,3 @@ theorem st_loc (hP : SemistableCompatibility.T.PurityLaws p) {ι : Ql p ≃+* �
 | Assembly | 2 | [MonodromyOverP/Main](MonodromyOverP/Main.lean) → [Reciprocity/AutomorphyFromChangeOfWeight](../Assembly/Reciprocity/AutomorphyFromChangeOfWeight.lean) |
 | ArtinConjecture | 1 | [MonodromyOverP/PolarisedBlocks](MonodromyOverP/PolarisedBlocks.lean) → [BreakUnit/Frobenius](../../../ArtinConjecture/AllFieldsProofs/AdelicLevels/BreakUnit/Frobenius.lean) |
 | AutomorphicForms | 1 | [CMBase/BoundedMatrixGroups](CMBase/BoundedMatrixGroups.lean) → [AutomorphyLifting/ComparisonPlaces](../AutomorphicForms/AutomorphyLifting/ComparisonPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

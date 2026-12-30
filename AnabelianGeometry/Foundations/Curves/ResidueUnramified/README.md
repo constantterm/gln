@@ -16,17 +16,51 @@ One exit from this directory is [StabilizerAssembly](StabilizerAssembly.lean), i
 
 [ResidueUnramified/StabilizerAssembly](StabilizerAssembly.lean) → [GoodReduction/Main](../GoodReduction/Main.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StabilizerAssembly.lean](StabilizerAssembly.lean#L38) at line 38
+## Statement of `inv_of_res`
 
-~~~lean
-theorem reductionFixedPlacesCountEqAtCusp_of_forward_backward (hF : CuspStabilizerReductionForward) (hB : CuspStabilizerReductionBackward) :
-~~~
+In this directory, [ResidueUnramified.CompositeValuation](CompositeValuation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StabilizerBackward.lean](StabilizerBackward.lean#L16) at line 16
+- $( W : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem cuspStabilizerReductionBackward_holds : CuspStabilizerReductionBackward := by
-~~~
+- $( z : W )$
+
+- $( \mathsf{hz} : \mathsf{IsLocalRing} . \mathsf{residue} \thinspace W \thinspace z \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists w : W , ( w : K ) = ( z : K )^{-1} \land \mathsf{IsLocalRing} . \mathsf{residue} \thinspace W \thinspace w = ( \mathsf{IsLocalRing} . \mathsf{residue} \thinspace W \thinspace z )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_of_res
+    (W : ValuationSubring K)
+    (z : W)
+    (hz : IsLocalRing.residue W z ≠ 0) :
+    ∃ w : W, (w : K) = (z : K)⁻¹ ∧ IsLocalRing.residue W w = (IsLocalRing.residue W z)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositeValuation"]
+    m1["StabilizerBackward"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ResidueUnramified.CompositeValuation](CompositeValuation.lean) · [ResidueUnramified.StabilizerBackward](StabilizerBackward.lean) · [GoodReduction.Main](../GoodReduction/Main.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [ResidueUnramified/EqualCount](EqualCount.lean) → [GoodReductionRankOne/Part08](../../Assembly/GoodReductionRankOne/Part08.lean) |
 | GoodReduction | 3 | [ResidueUnramified/StabilizerAssembly](StabilizerAssembly.lean) → [GoodReduction/Main](../GoodReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

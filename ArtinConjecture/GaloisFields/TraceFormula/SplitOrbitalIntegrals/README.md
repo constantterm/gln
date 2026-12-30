@@ -16,17 +16,57 @@ One exit from this directory is [StabiliserSection](StabiliserSection.lean), imp
 
 [SplitOrbitalIntegrals/StabiliserSection](StabiliserSection.lean) → [SplitLastOrbit/Iteration](../SplitLastOrbit/Iteration.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StabiliserSection.lean](StabiliserSection.lean#L14) at line 14
+## Statement of `unipotentRow_zero`
 
-~~~lean
-def nZS (n r j : ℕ) (z : Fin r × Fin (n - j - 1) → Q.x.K) : Matrix (Fin n) (Fin n) Q.x.K := of fun i c =>
-~~~
+In a related module on the import path, [SplitInductiveStep.ColumnUnipotent](../SplitInductiveStep/ColumnUnipotent.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnMove.lean](ColumnMove.lean#L12) at line 12
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-def ColMoveIntSt : Prop := ∀ (G : Glob F k) (Q : QS G) (n r j : ℕ), 2 * r < n → 0 < r → r < j → j < n → n < j + r →
-~~~
+- $( n \thinspace r \thinspace j : \mathbb{N} )$
+
+- $( \mathsf{hrj} : r \lt j )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`, $\mathbf{N2}$ denotes `lowerUnipotentRow`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace n \thinspace r \thinspace j \thinspace ( 0 : \mathsf{Fin} \thinspace r \to x . K ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentRow_zero
+    {x : LocalCorrespondence.LF}
+    (n r j : ℕ)
+    (hrj : r < j) :
+    lowerUnipotentRow n r j (0 : Fin r → x.K) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitOrbitalIntegrals.<br/>StabiliserSection"]
+    m1["ColumnUnipotent"]
+    m2["UnitaryCentralCharacter"]
+    m3["InertOrbitalIntegrals.<br/>StabiliserSection"]
+    m4["JointIntegrability"]
+    m5["Iteration"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[SplitOrbitalIntegrals.StabiliserSection](StabiliserSection.lean) · [SplitInductiveStep.ColumnUnipotent](../SplitInductiveStep/ColumnUnipotent.lean) · [LocalIdentity.UnitaryCentralCharacter](../../PadicGroups/LocalIdentity/UnitaryCentralCharacter.lean) · [InertOrbitalIntegrals.StabiliserSection](../InertOrbitalIntegrals/StabiliserSection.lean) · [SplitOrbitalIntegrals.JointIntegrability](JointIntegrability.lean) · [SplitLastOrbit.Iteration](../SplitLastOrbit/Iteration.lean)
 
 ## Files here
 
@@ -74,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ColumnMove | 3 | [SplitOrbitalIntegrals/ColumnMove](ColumnMove.lean) → [ColumnMove/ColumnReduction](../ColumnMove/ColumnReduction.lean) |
 | SplitInductiveStep | 3 | [SplitOrbitalIntegrals/ProductReduction](ProductReduction.lean) → [SplitInductiveStep/Main](../SplitInductiveStep/Main.lean) |
 | SplitLastOrbit | 3 | [SplitOrbitalIntegrals/StabiliserSection](StabiliserSection.lean) → [SplitLastOrbit/Iteration](../SplitLastOrbit/Iteration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ValuesOfPowers](ValuesOfPowers.lean), imported 
 
 [Riesz/ValuesOfPowers](ValuesOfPowers.lean) → [RigidSpaces/RieszPowers](../RieszPowers.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesOfPowers.lean](ValuesOfPowers.lean#L112) at line 112
+## Statement of `add`
 
-~~~lean
-theorem val_seq {x : A →+* B} (h : Cuts x z j) {y : (ℕ → B) →+* R} {f : ℕ → End Y} {v : ℕ → B} (hv : ∀ m, Val x z j (f m) (v m)) :
-~~~
+In this directory, [Riesz.RankModuloIdeal](RankModuloIdeal.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankModuloIdeal.lean](RankModuloIdeal.lean#L252) at line 252
+- $( h : \mathbf{N1} \thinspace f \thinspace F )$
 
-~~~lean
-theorem HasRankModIdealHomotopy.ghost {Y₀ W' : Cx A} {f : Y₀ ⟶ Y} {α : W ⟶ Y} {β : Y ⟶ W'}
-~~~
+- $( k : \mathbf{N1} \thinspace g \thinspace G )$
+
+Here $\mathbf{N1}$ denotes `CongruentModHomotopy`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( f + g ) \thinspace ( F + G )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add
+    (h : CongruentModHomotopy f F)
+    (k : CongruentModHomotopy g G) :
+    CongruentModHomotopy (f + g) (F + G)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorDefs"]
+    m1["RankModuloIdeal"]
+    m2["UniformRank"]
+    m3["Riesz"]
+    m4["NullEntries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RigidSpaces.OperatorDefs](../OperatorDefs.lean) · [Riesz.RankModuloIdeal](RankModuloIdeal.lean) · [Riesz.UniformRank](UniformRank.lean) · [RigidSpaces.Riesz](../Riesz.lean) · [Compression.NullEntries](../../PatchedComplexes/Compression/NullEntries.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 1 | [Riesz/UniformRank](UniformRank.lean) → [RankOpenness/PerfectComplexFibres](../../EveryField/Compressions/ThinPolynomials/RankOpenness/PerfectComplexFibres.lean) |
 | Lifts | 1 | [Riesz/RankModuloIdeal](RankModuloIdeal.lean) → [PrincipalSeries/Defs](../../Lifts/PrincipalSeries/Defs.lean) |
 | Riesz.lean | 1 | [Riesz/RankModuloIdeal](RankModuloIdeal.lean) → [RigidSpaces/Riesz](../Riesz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

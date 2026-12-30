@@ -16,17 +16,47 @@ One exit from this directory is [RankLemmas](RankLemmas.lean), imported by [Heig
 
 [RankEstimates/RankLemmas](RankLemmas.lean) → [EqualityCaseToChain/MeanIsometricRelation](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/MeanIsometricRelation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankLemmas.lean](RankLemmas.lean#L303) at line 303
+## Statement of `functionMatrix_id`
 
-~~~lean
-theorem indexMatrix_equiv_mul_eq_submatrix (e : κ ≃ μ) (A : Matrix κ ι R) : mx R e * A = A.submatrix e.symm id := by
-~~~
+In this directory, [RankEstimates.RankLemmas](RankLemmas.lean#L284) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L30) at line 30
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
 
-~~~lean
-structure LevelFreeData (Δ : Seeded n) where
-~~~
+The conclusion is
+
+$$
+\mathsf{mx} \thinspace R \thinspace ( \mathsf{id} : \iota \to \iota ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionMatrix_id
+    [DecidableEq ι] :
+    mx R (id : ι → ι) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RankLemmas"]
+    m2["MatrixApproximation"]
+    m3["MeanIsometricRelation"]
+    m4["AsymptoticRankAgreement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankEstimates.Defs](Defs.lean) · [RankEstimates.RankLemmas](RankLemmas.lean) · [RankEstimates.MatrixApproximation](MatrixApproximation.lean) · [EqualityCaseToChain.MeanIsometricRelation](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/MeanIsometricRelation.lean) · [ConeSystems.AsymptoticRankAgreement](../../../../PadicPeriodBound/ConeSystems/AsymptoticRankAgreement.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicPeriodBound | 9 | [RankEstimates/RankLemmas](RankLemmas.lean) → [EqualityCaseToChain/MeanIsometricRelation](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/MeanIsometricRelation.lean) |
 | NumberFields | 2 | [RankEstimates/MinorsModIdeal](MinorsModIdeal.lean) → [PrimeSets/RankDropPrimes](../../NumberFields/PrimeSets/RankDropPrimes.lean) |
 | Analysis | 1 | [RankEstimates/Defs](Defs.lean) → [SeriesPairing/Defs](../../Analysis/SeriesPairing/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

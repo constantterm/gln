@@ -16,17 +16,45 @@ One exit from this directory is [Mesh](Mesh.lean), imported by [RootDiscriminant
 
 [LeaveOneOut/Mesh](Mesh.lean) → [Words/IndexBound](../../../../NumberFields/RootDiscriminantBound/Words/IndexBound.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Mesh.lean](Mesh.lean#L57) at line 57
+## Statement of `hnCurve_fib_step_zero`
 
-~~~lean
-theorem onMesh_round (hϑ : 0 < ϑ) (hz : InRange z R) (hr : R ≤ r * ϑ) : OnMesh (z.round ϑ 0 hϑ) ϑ (r * ϑ) := by
-~~~
+In this directory, [LeaveOneOut.Fiber](Fiber.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Collisions.lean](Collisions.lean#L45) at line 45
+- $( s : K )$
 
-~~~lean
-theorem expect_collide (hν : Spread ν π) (k : ℕ) :
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{cur} \thinspace \mathsf{hM} \thinspace \mathsf{hc} \thinspace U ) . \mathsf{fib} \thinspace ( s , 1 ) ) . \mathsf{step} \thinspace 0 = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hnCurve_fib_step_zero
+    (s : K) :
+    ((cur hM hc U).fib (s, 1)).step 0 = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mesh"]
+    m1["Fiber"]
+    m2["Defs"]
+    m3["Exchange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeaveOneOut.Mesh](Mesh.lean) · [LeaveOneOut.Fiber](Fiber.lean) · [LeaveOneOut.Defs](Defs.lean) · [LeaveOneOut.Exchange](Exchange.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeaveOneOut.lean | 2 | [LeaveOneOut/Defs](Defs.lean) → [Lifts/LeaveOneOut](../LeaveOneOut.lean) |
 | NumberFields | 2 | [LeaveOneOut/Mesh](Mesh.lean) → [Words/IndexBound](../../../../NumberFields/RootDiscriminantBound/Words/IndexBound.lean) |
 | RationalCurve | 2 | [LeaveOneOut/Collisions](Collisions.lean) → [RationalCurve/NodeCounting](../RationalCurve/NodeCounting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

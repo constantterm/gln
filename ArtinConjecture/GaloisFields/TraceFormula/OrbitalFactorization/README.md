@@ -16,17 +16,52 @@ One exit from this directory is [AbsoluteValue](AbsoluteValue.lean), imported by
 
 [OrbitalFactorization/AbsoluteValue](AbsoluteValue.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbsoluteValue.lean](AbsoluteValue.lean#L8) at line 8
+## Statement of `mem_Am`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.hAbSplit_holds : ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.HAbSplit := by
-~~~
+In this directory, [OrbitalFactorization.InertAntifixedAdeles](InertAntifixedAdeles.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertMeasureSplitting.lean](InertMeasureSplitting.lean#L4) at line 4
+- $( g : \mathsf{GlobalChoices} \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.hOneSplitI_holds : ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.HOneSplitI := by
-~~~
+- $( x : \mathbf{N1} . \mathsf{Ad} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `AntiInvariantAdeles`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace g . c \leftrightarrow g . c \thinspace x = - x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Am
+    (g : GlobalChoices k)
+    (x : RamanujanSelberg.Ad k) :
+    x ∈ AntiInvariantAdeles g.c ↔ g.c x = -x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesAbove"]
+    m1["InertAntifixedAdeles"]
+    m2["FactorizationMeasure"]
+    m3["AdelicRingHomUniqueness"]
+    m4["InertLocalCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Characters.PlacesAbove](../../Adeles/Characters/PlacesAbove.lean) · [OrbitalFactorization.InertAntifixedAdeles](InertAntifixedAdeles.lean) · [LocalKernels.FactorizationMeasure](../../Statements/LocalKernels/FactorizationMeasure.lean) · [GaloisAction.AdelicRingHomUniqueness](../../Families/GaloisAction/AdelicRingHomUniqueness.lean) · [OrbitalFactorization.InertLocalCoordinates](InertLocalCoordinates.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [OrbitalFactorization/AbsoluteValue](AbsoluteValue.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

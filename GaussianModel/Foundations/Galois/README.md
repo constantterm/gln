@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Statement/Nullst
 
 [Galois/Main](Main.lean) → [Nullstellensatz/Types](../Statement/Nullstellensatz/Types.lean) → [LanglandsGroup/Statement](../../LanglandsGroup/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `fixedBy_apply`
 
-~~~lean
-theorem theorem_C {K L : Lin} [Tensor K] [Complete K] [Tensor L] [Complete L] {i : SitedFieldEmbedding K L} {G : Type} [Group G] [TopologicalSpace G]
-~~~
+In this directory, [Galois.Action](Action.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L93) at line 93
+- $\lbrace s : \mathsf{Set} \thinspace G \rbrace$
 
-~~~lean
-theorem fixed_action : E.action.fixed = K.preimage N.incl := by ext; simp [E.fixed_iff, ← incl_action]
-~~~
+The conclusion is
+
+$$
+\rho . \mathsf{fixedBy} \thinspace s \thinspace X \leftrightarrow \forall g \in s , \rho \thinspace g \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedBy_apply
+    {s : Set G} :
+    ρ.fixedBy s X ↔ ∀ g ∈ s, ρ g X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Field"]
+    m1["Action"]
+    m2["Defs"]
+    m3["ConstantFieldAxioms"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Galois.Field](Field.lean) · [Galois.Action](Action.lean) · [Label.Defs](Label/Defs.lean) · [Galois.ConstantFieldAxioms](ConstantFieldAxioms.lean) · [CompactGroups.Main](CompactGroups/Main.lean)
 
 ## Subdirectories
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 16 | [Galois/Quotient](Quotient.lean) → [Galois/MergingSites](../../RankTwo/SecondReduction/Orbits/Galois/MergingSites.lean) |
 | Lines | 10 | [Roots/Limit](Roots/Limit.lean) → [Closure/Chain](../Lines/Closure/Chain.lean) |
 | Moduli | 10 | [Galois/Main](Main.lean) → [Integers/Fields](../Moduli/Integers/Fields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

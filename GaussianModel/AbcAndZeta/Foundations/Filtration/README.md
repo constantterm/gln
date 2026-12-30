@@ -16,17 +16,49 @@ One exit from this directory is [LatticePairing](LatticePairing.lean), imported 
 
 [Filtration/LatticePairing](LatticePairing.lean) → [Pairing/AbstractPairings](../../../../Reciprocity/FontaineMazur/Ground/Pairing/AbstractPairings.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticePairing.lean](LatticePairing.lean#L96) at line 96
+## Statement of `translate_splits_iff`
 
-~~~lean
-theorem tendsto_degreeChange_ofTower {S} {A : ∀ n, L' n} {C : ℝ}
-~~~
+In this directory, [Filtration.Split](Split.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BusemannPairing.lean](BusemannPairing.lean#L207) at line 207
+- $\lbrace c : \mathbb{R} \rbrace$
 
-~~~lean
-theorem tendsto_atScales {x y : I → X} {ξ η} (hy : Represents y η) (hx : Represents x ξ) :
-~~~
+The conclusion is
+
+$$
+( n . \mathsf{translate} \thinspace c ) . \mathsf{Splits} \thinspace x \leftrightarrow n . \mathsf{Splits} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_splits_iff
+    {c : ℝ} :
+    (n.translate c).Splits x ↔ n.Splits x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Opposite"]
+    m1["Split"]
+    m2["Map"]
+    m3["Flat"]
+    m4["Events"]
+    m5["Laws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CatZeroCone.Opposite](../../../../ForMathlib/CatZeroCone/Opposite.lean) · [Filtration.Split](Split.lean) · [RealFiltration.Map](../../../../ForMathlib/ValuedLattice/RealFiltration/Map.lean) · [CatZeroCone.Flat](../../../../ForMathlib/CatZeroCone/Flat.lean) · [Filtration.Events](Events.lean) · [Model.Laws](../../Model/Gaussian/Model/Laws.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sections | 2 | [Filtration/LatticePairing](LatticePairing.lean) → [Sections/LocalDegree](../Sections/LocalDegree.lean) |
 | Lift | 1 | [Filtration/QuotientVolume](QuotientVolume.lean) → [Adelic/FiltrationHeight](../../Lift/Adelic/FiltrationHeight.lean) |
 | Model | 1 | [Filtration/Split](Split.lean) → [Model/Laws](../../Model/Gaussian/Model/Laws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

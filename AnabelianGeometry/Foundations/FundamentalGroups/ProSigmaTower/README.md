@@ -16,17 +16,46 @@ One exit from this directory is [UniquenessAndLifts](UniquenessAndLifts.lean), i
 
 [ProSigmaTower/UniquenessAndLifts](UniquenessAndLifts.lean) → [Sections/HyperbolicCurves](../../Statements/Sections/HyperbolicCurves.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniquenessAndLifts.lean](UniquenessAndLifts.lean#L12) at line 12
+## Statement of `sigmaDeckCompact_holds`
 
-~~~lean
-def IsSolutionOverOpenImage {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-~~~
+In this directory, [ProSigmaTower.Compactness](Compactness.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L102) at line 102
+Here $\mathbf{N1}$ denotes `SigmaDeckCompact`.
 
-~~~lean
-theorem sigmaMarkedIso_of_levelsWithCount_compact_limit (hLev : SigmaFiniteLevelsWithCount) (hCpt : SigmaDeckCompact) (hLim : SigmaLimitIso) : ProSigmaCurveRealization := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sigmaDeckCompact_holds :
+    SigmaDeckCompact
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Compactness"]
+    m2["GaloisLemmas"]
+    m3["FixedFieldLemmas"]
+    m4["PermutationStatement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProSigmaTower.Main](Main.lean) · [ProSigmaTower.Compactness](Compactness.lean) · [ProSigmaRigidity.GaloisLemmas](../ProSigmaRigidity/GaloisLemmas.lean) · [ProSigmaRigidity.FixedFieldLemmas](../ProSigmaRigidity/FixedFieldLemmas.lean) · [ProSigmaLevels.PermutationStatement](../ProSigmaLevels/PermutationStatement.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cusps | 1 | [ProSigmaTower/FrobeniusPower](FrobeniusPower.lean) → [Cusps/InertiaLemmas](../Cusps/InertiaLemmas.lean) |
 | ProSigmaModels | 1 | [ProSigmaTower/FrobeniusModInertia](FrobeniusModInertia.lean) → [ProSigmaModels/Main](../ProSigmaModels/Main.lean) |
 | ProSigmaRigidity | 1 | [ProSigmaTower/Compactness](Compactness.lean) → [ProSigmaRigidity/GaloisLemmas](../ProSigmaRigidity/GaloisLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

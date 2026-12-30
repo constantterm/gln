@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightOneForms/Main](Main.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `additive_map_conj_eq`
 
-~~~lean
-theorem weightOneForms_without_poles (p : ℕ) [Fact p.Prime] : Forms_Cut p :=
-~~~
+In this directory, [WeightOneForms.FormTransport](FormTransport.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormOnCurve.lean](FormOnCurve.lean#L13) at line 13
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem weightOneForms_of_towerProperty (hI : ProPCurveIsomorphisms.In p) (hCur : ProfiniteSurfaceGroupLocal.Cur_Cut) (hInj : LocalLinesDensityOne.Inj_Cut p) (hPl : Plc_Cut p) (hTw : TowerProperty p)
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $\lbrace w : F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( \mathsf{ha} : \forall v \thinspace v^{\prime} : F , w \thinspace ( v \cdot v^{\prime} ) = w \thinspace v + w \thinspace v^{\prime} )$
+
+- $( u \thinspace v : F )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+w \thinspace ( u \cdot v \cdot u^{-1} ) = w \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additive_map_conj_eq
+    {F : Type}
+    [Group F]
+    {w : F → ℂ_[p]}
+    (ha : ∀ v v' : F, w (v * v') = w v + w v')
+    (u v : F) :
+    w (u * v * u⁻¹) = w v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormInField"]
+    m1["FormTransport"]
+    m2["FormOnCurve"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeightOneForms.FormInField](FormInField.lean) · [WeightOneForms.FormTransport](FormTransport.lean) · [WeightOneForms.FormOnCurve](FormOnCurve.lean) · [WeightOneForms.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [WeightOneForms/Main](Main.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

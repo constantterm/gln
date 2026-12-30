@@ -16,17 +16,46 @@ One exit from this directory is [Statements](Statements.lean), imported by [Numb
 
 [PlaneModel/Statements](Statements.lean) → [AllDegrees/CurveHeights](../AllDegrees/CurveHeights.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L8) at line 8
+## Statement of `curveBoundAt`
 
-~~~lean
-structure Curve (Ω : Type) [Field Ω] [Algebra Qb Ω] where
-~~~
+In a related module on the import path, [CurveHeightBound.Main](../CurveHeightBound/Main.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-abbrev Qb := AlgebraicClosure ℚ
-~~~
+$$
+\mathsf{CurveBoundAt} \thinspace \mathsf{curveConst}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveBoundAt :
+    CurveBoundAt curveConst
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveHeightBound.Main"]
+    m1["CurveHeights"]
+    m2["Statements"]
+    m3["PlaneModel.Main"]
+    m4["Statement"]
+    m5["FromIntegralPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m2
+    m5 --> m0
+```
+
+[CurveHeightBound.Main](../CurveHeightBound/Main.lean) · [AllDegrees.CurveHeights](../AllDegrees/CurveHeights.lean) · [PlaneModel.Statements](Statements.lean) · [PlaneModel.Main](Main.lean) · [LinearHeightBound.Statement](../LinearHeightBound/Statement.lean) · [CurveHeightBound.FromIntegralPoint](../CurveHeightBound/FromIntegralPoint.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllDegrees | 1 | [PlaneModel/Statements](Statements.lean) → [AllDegrees/CurveHeights](../AllDegrees/CurveHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

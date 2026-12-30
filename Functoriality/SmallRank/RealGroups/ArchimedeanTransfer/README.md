@@ -16,17 +16,52 @@ One exit from this directory is [TwoTwists](TwoTwists.lean), imported by [LFunct
 
 [ArchimedeanTransfer/TwoTwists](TwoTwists.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoTwists.lean](TwoTwists.lean#L146) at line 146
+## Statement of `gammaQuotient_add`
 
-~~~lean
-theorem infChar_baseChange_and_induction (LG : GammaComparisonOverExtensions) (gl : Glob) (FE : RankinSelbergTheory.GlobalFunctionalEquation₂) (G : RankinSelbergTheory.GodementJacquetGammaFactor) (MS : …
-~~~
+In this directory, [ArchimedeanTransfer.CMCharacterTwists](CMCharacterTwists.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialCharacter.lean](TrivialCharacter.lean#L247) at line 247
+- $( X \thinspace Y : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem pPart_qPart_eq_of_isWeakInduction₂ (LG : GammaComparisonOverExtensions) (gl : Glob) (FE : RankinSelbergTheory.GlobalFunctionalEquation₂) (G : RankinSelbergTheory.GodementJacquetGammaFactor) (MS …
-~~~
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{gR} \thinspace ( X + Y ) \thinspace s = \mathsf{gR} \thinspace X \thinspace s \cdot \mathsf{gR} \thinspace Y \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gammaQuotient_add
+    (X Y : Multiset (ℤ × ℂ))
+    (s : ℂ) :
+    gR (X + Y) s = gR X s * gR Y s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaQuotient"]
+    m1["CMCharacterTwists"]
+    m2["Parameters"]
+    m3["AlgebraicProperties"]
+    m4["TwoTwists"]
+    m5["TrivialCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanTransfer.GammaQuotient](GammaQuotient.lean) · [ArchimedeanTransfer.CMCharacterTwists](CMCharacterTwists.lean) · [HeckeCharacters.Parameters](../../ClassFieldTheory/HeckeCharacters/Parameters.lean) · [AutomorphicLFunctions.AlgebraicProperties](../../LFunctions/AutomorphicLFunctions/AlgebraicProperties.lean) · [ArchimedeanTransfer.TwoTwists](TwoTwists.lean) · [ArchimedeanTransfer.TrivialCharacter](TrivialCharacter.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 5 | [ArchimedeanTransfer/ComplexParameters](ComplexParameters.lean) → [TotallyRealModularity/ChebotarevDegreeOne](../../EllipticCurves/TotallyRealModularity/ChebotarevDegreeOne.lean) |
 | Statements | 5 | [ArchimedeanTransfer/TrivialCharacter](TrivialCharacter.lean) → [ArchimedeanExactness/PairParameters](../../../Statements/ArchimedeanExactness/PairParameters.lean) |
 | GaloisRepresentations | 4 | [ArchimedeanTransfer/TwoTwists](TwoTwists.lean) → [HarrisTrick/BaseChangeSupport](../../GaloisRepresentations/HarrisTrick/BaseChangeSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

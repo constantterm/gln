@@ -16,17 +16,47 @@ One exit from this directory is [MatrixGroups/Theorems](MatrixGroups/Theorems.le
 
 [MatrixGroups/Theorems](MatrixGroups/Theorems.lean) → [Compact/Neat](../../Reciprocity/FontaineMazur/Character/Compact/Neat.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [MatrixGroups/Theorems.lean](MatrixGroups/Theorems.lean#L126) at line 126
+## Statement of `exists_mem_isMaximalTorus`
 
-~~~lean
-theorem closure_exp_eq (G : Subgroup Aˣ)
-~~~
+In this subtree, [Structure.Theorems](CompactGroups/Structure/Theorems.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactGroups/Structure/Theorems.lean](CompactGroups/Structure/Theorems.lean#L248) at line 248
+- $( g : G )$
 
-~~~lean
-theorem exists_finite_conj_of_center_eq_bot : ∃ s : Set (LieSubalgebra ℝ (Matrix n n ℝ)), s.Finite ∧
-~~~
+The conclusion is
+
+$$
+\exists T , \mathsf{IsMaximalTorus} \thinspace T \land g \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_isMaximalTorus
+    (g : G) :
+    ∃ T, IsMaximalTorus T ∧ g ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Centerless"]
+    m1["Structure.Theorems"]
+    m2["Conjugacy"]
+    m3["CompactGroups.Theorems"]
+    m4["Lie"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proof.Centerless](CompactGroups/Structure/Proof/Centerless.lean) · [Structure.Theorems](CompactGroups/Structure/Theorems.lean) · [Proof.Conjugacy](CompactGroups/Structure/Proof/Conjugacy.lean) · [CompactGroups.Theorems](CompactGroups/Theorems.lean) · [Transport.Lie](../../Reciprocity/FontaineMazur/Local/Transport/Lie.lean)
 
 ## Subdirectories
 
@@ -56,5 +86,3 @@ theorem exists_finite_conj_of_center_eq_bot : ∃ s : Set (LieSubalgebra ℝ (Ma
 | Reciprocity | 2 | [MatrixGroups/Theorems](MatrixGroups/Theorems.lean) → [Compact/Neat](../../Reciprocity/FontaineMazur/Character/Compact/Neat.lean) |
 | NumberTheory | 1 | [RootSystem/Defs](RootSystem/Defs.lean) → [Roots/Defs](../NumberTheory/SplitGroups/Roots/Defs.lean) |
 | RepresentationTheory | 1 | [Recoupling/Whitehead](Recoupling/Whitehead.lean) → [Proof/Lie](../RepresentationTheory/Reductivity/Proof/Lie.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

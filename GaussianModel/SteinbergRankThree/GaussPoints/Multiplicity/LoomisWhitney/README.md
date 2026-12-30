@@ -16,17 +16,48 @@ One exit from this directory is [SubexponentialGrowth](SubexponentialGrowth.lean
 
 [LoomisWhitney/SubexponentialGrowth](SubexponentialGrowth.lean) → [Ideals/SurfaceMultiplicities](../Ideals/SurfaceMultiplicities.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubexponentialGrowth.lean](SubexponentialGrowth.lean#L26) at line 26
+## Statement of `inner_mono`
 
-~~~lean
-theorem slow {X : Sys Ω} (o : X.Over v.const v.field) : Gauss.Slow v.const X := by
-~~~
+In this directory, [LoomisWhitney.Inequality](Inequality.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L66) at line 66
+- $( s : T \subseteq U )$
 
-~~~lean
-theorem exists_stable (y : Y.Good e) (slow : Slow V.const Y.toSys) (p : 0 < ε) : ∃ l : ℕ, ∃ δ > 0, ∀ X : LatticeSystem F E, X.Good e → ∀ u > 0,
-~~~
+- $( l : K \le K^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{inner} \thinspace T \thinspace K \le \mathsf{inner} \thinspace U \thinspace K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inner_mono
+    (s : T ⊆ U)
+    (l : K ≤ K') :
+    inner T K ≤ inner U K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupermodularMaximisers"]
+    m1["Inequality"]
+    m2["Hall"]
+    m3["TensorPower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.SupermodularMaximisers](../../../../MaassForms/RichFields/SupermodularMaximisers.lean) · [LoomisWhitney.Inequality](Inequality.lean) · [RichFields.Hall](../../../../MaassForms/RichFields/Hall.lean) · [LoomisWhitney.TensorPower](TensorPower.lean)
 
 ## Subdirectories
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [LoomisWhitney/GeneralSection](GeneralSection.lean) → [Sections/Division](../../../../AllRanks/Weight/Sections/Division.lean) |
 | Eigenvalues | 1 | [LoomisWhitney/Main](Main.lean) → [Eigenvalues/Main](../Eigenvalues/Main.lean) |
 | Ideals | 1 | [LoomisWhitney/SubexponentialGrowth](SubexponentialGrowth.lean) → [Ideals/SurfaceMultiplicities](../Ideals/SurfaceMultiplicities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

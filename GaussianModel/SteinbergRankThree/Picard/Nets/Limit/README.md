@@ -16,17 +16,47 @@ One exit from this directory is [Edges](Edges.lean), imported by [Picard/Modules
 
 [Limit/Edges](Edges.lean) → [Modules/RescalingLimit](../../Modules/RescalingLimit.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Edges.lean](Edges.lean#L60) at line 60
+## Statement of `degree_whole`
 
-~~~lean
-theorem D_wide (h : τ.Lim T U) (h' : τ.Lim T' U') (d : Disjoint U.sites U'.sites) {ψ : Profile 𝔾} (w : τ.S₀.bound * ψ.peak ≤ U.width ⊓ U'.width) :
-~~~
+In this directory, [Limit.Forests](Forests.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameLimits.lean](FrameLimits.lean#L98) at line 98
+- $( \mu : \mathsf{admissible} \thinspace \iota )$
 
-~~~lean
-theorem disjoint : Pairwise fun a b => Disjoint (𝒲.sites a) (𝒲.sites b) := 𝒲.roots_sites 0 ▸ (𝒲.roots 0).disjoint
-~~~
+The conclusion is
+
+$$
+\mathsf{degree} \thinspace ( \mathsf{whole} \thinspace \mu ) = \mathsf{degree} \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_whole
+    (μ : admissible ι) :
+    degree (whole μ) = degree μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Edges"]
+    m1["Forests"]
+    m2["LimitLeaves"]
+    m3["LimitTerms"]
+    m4["RegularComplex"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Limit.Edges](Edges.lean) · [Limit.Forests](Forests.lean) · [Limit.LimitLeaves](LimitLeaves.lean) · [Modules.LimitTerms](../../Modules/LimitTerms.lean) · [Limit.RegularComplex](RegularComplex.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MatchingNumbers.lean | 1 | [Limit/MatchingLine](MatchingLine.lean) → [Picard/MatchingNumbers](../../MatchingNumbers.lean) |
 | Modules | 1 | [Limit/Edges](Edges.lean) → [Modules/RescalingLimit](../../Modules/RescalingLimit.lean) |
 | Perturbation.lean | 1 | [Limit/SmallLinePerturbation](SmallLinePerturbation.lean) → [Picard/Perturbation](../../Perturbation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

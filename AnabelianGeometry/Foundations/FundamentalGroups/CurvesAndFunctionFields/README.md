@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [CurvesAndFunctionFields/Main](Main.lean) → [FiniteDeterminantTwist/Main](../../GaloisRepresentations/FiniteDeterminantTwist/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L3) at line 3
+## Statement of `trd`
 
-~~~lean
-theorem curveAsChartDictionary_holds : CurveAsChartDictionary := dic_of_equidistributionPlaceCorrespondence equidistributionPlaceCorrespondence_holds
-~~~
+In this directory, [CurvesAndFunctionFields.TranscendenceDegree](TranscendenceDegree.lean#L68) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConstantExtension.lean](ConstantExtension.lean#L6) at line 6
+The conclusion is
 
-~~~lean
-theorem equidistributionPlaceCorrespondence_holds : EquidistributionPlaceCorrespondence := by
-~~~
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace \mathsf{ka}^{\prime} \thinspace A = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trd :
+    Algebra.trdeg ka' A = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonvanishingLocus"]
+    m1["TranscendenceDegree"]
+    m2["ConstantExtension"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CurvesAndFunctionFields.NonvanishingLocus](NonvanishingLocus.lean) · [CurvesAndFunctionFields.TranscendenceDegree](TranscendenceDegree.lean) · [CurvesAndFunctionFields.ConstantExtension](ConstantExtension.lean) · [CurvesAndFunctionFields.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [CurvesAndFunctionFields/ConstantExtension](ConstantExtension.lean) → [UnramifiedCorrespondence/Part05](../../Assembly/UnramifiedCorrespondence/Part05.lean) |
 | AutomorphicForms | 2 | [CurvesAndFunctionFields/ConstantExtension](ConstantExtension.lean) → [CuspidalMatching/Main](../../AutomorphicForms/CuspidalMatching/Main.lean) |
 | GaloisRepresentations | 2 | [CurvesAndFunctionFields/Main](Main.lean) → [FiniteDeterminantTwist/Main](../../GaloisRepresentations/FiniteDeterminantTwist/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

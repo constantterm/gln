@@ -16,17 +16,47 @@ One exit from this directory is [Finite](Finite.lean), imported by [MainConjectu
 
 [Characters/Finite](Finite.lean) → [Descent/Characters](../Characters.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Finite.lean](Finite.lean#L57) at line 57
+## Statement of `ev_self`
 
-~~~lean
-theorem exists_range [IsCNL O] [Algebra ℤ_[p] O] [Module.Finite ℤ_[p] O] [IsScal p R] {P : Rep p n O} (f : O →+* R) {δ : _ → Q.H →* Rˣ} (nb : Numbers δ (P.map f)) :
-~~~
+In this directory, [Characters.Local](Local.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L124) at line 124
+- $( u )$
 
-~~~lean
-theorem eq_of_idele {v} (h : ∀ u, χ (lc 𝔫 S (Top.idele v u)) = ψ (lc 𝔫 S (Top.idele v u))) (g) : χ (S.loc (pr 𝔫 v).place g) = ψ (S.loc (pr 𝔫 v).place g) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{evU} \thinspace v \thinspace ( \mathsf{Top} . \mathsf{idele} \thinspace v \thinspace u ) = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_self
+    (u) :
+    evU v (Top.idele v u) = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Local"]
+    m2["IdelicWeights"]
+    m3["LatticeRankDefs"]
+    m4["Characters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [Characters.Local](Local.lean) · [EulerCycles.IdelicWeights](../../../Operators/EulerCycles/IdelicWeights.lean) · [CuspForms.LatticeRankDefs](../../../PatchedComplexes/CuspForms/LatticeRankDefs.lean) · [Descent.Characters](../Characters.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Characters.lean | 2 | [Characters/Finite](Finite.lean) → [Descent/Characters](../Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [RestrictionOfScalars](RestrictionOfScalars.lean
 
 [IntegralModels/RestrictionOfScalars](RestrictionOfScalars.lean) → [DeRhamComparison/FaltingsPadicFields](../../PadicHodgeTheory/DeRhamComparison/FaltingsPadicFields.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionOfScalars.lean](RestrictionOfScalars.lean#L134) at line 134
+## Statement of `double_inl`
 
-~~~lean
-theorem isVariety_restrict {X : Scheme.{0}} {f : X ⟶ Spec (.of F)} {d : ℕ} (h : IsVariety d f) :
-~~~
+In this directory, [IntegralModels.RestrictionOfScalars](RestrictionOfScalars.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveSpaceSmooth.lean](ProjectiveSpaceSmooth.lean#L111) at line 111
+- $\lbrace B : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_ideal {X P : Scheme.{0}} (e : X ⟶ P) [IsClosedImmersion e] {A : Type} [CommRing A] (x : Spec (.of A) ⟶ P) :
-~~~
+- $[ \mathsf{CommRing} \thinspace B ]$
+
+- $( b : B )$
+
+- $( a : \mathsf{Fin} \thinspace ( n + 1 ) \to B )$
+
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
+
+The conclusion is
+
+$$
+\mathsf{double} \thinspace \sigma \thinspace b \thinspace a \thinspace ( \sigma . \mathsf{symm} \thinspace ( . \mathsf{inl} \thinspace i ) ) = a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem double_inl
+    {B : Type}
+    [CommRing B]
+    (b : B)
+    (a : Fin (n + 1) → B)
+    (i : Fin (n + 1)) :
+    double σ b a (σ.symm (.inl i)) = a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectiveSpace"]
+    m1["RestrictionOfScalars"]
+    m2["FaltingsPadicFields"]
+    m3["UnionBaseChange"]
+    m4["FiniteExtensions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Bertini.ProjectiveSpace](../Bertini/ProjectiveSpace.lean) · [IntegralModels.RestrictionOfScalars](RestrictionOfScalars.lean) · [DeRhamComparison.FaltingsPadicFields](../../PadicHodgeTheory/DeRhamComparison/FaltingsPadicFields.lean) · [DeRham.UnionBaseChange](../../../../Results/AllFields/DeRham/UnionBaseChange.lean) · [DeRhamComparison.FiniteExtensions](../../PadicHodgeTheory/DeRhamComparison/FiniteExtensions.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 11 | [IntegralModels/FibrePowers](FibrePowers.lean) → [EtaleCharts/RationalCover](../../RigidGeometry/EtaleCharts/RationalCover.lean) |
 | PadicHodgeTheory | 7 | [IntegralModels/RestrictionOfScalars](RestrictionOfScalars.lean) → [DeRhamComparison/FaltingsPadicFields](../../PadicHodgeTheory/DeRhamComparison/FaltingsPadicFields.lean) |
 | Results | 4 | [IntegralModels/ProjectiveSpaceSmooth](ProjectiveSpaceSmooth.lean) → [DeRham/Double](../../../../Results/AllFields/DeRham/Double.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

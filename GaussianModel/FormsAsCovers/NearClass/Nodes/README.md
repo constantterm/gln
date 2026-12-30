@@ -16,11 +16,49 @@ One exit from this directory is [NodeClass](NodeClass.lean), imported by [NearSh
 
 [Nodes/NodeClass](NodeClass.lean) → [Cover/FlatDivisor](../../MainTheorem/NearSheaf/Cover/FlatDivisor.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NodeClass.lean](NodeClass.lean#L92) at line 92
+## Statement of `toChow_eq`
 
-~~~lean
-theorem eventually_share {z₀ : P → ℝ} {d : ℝ} (o : z₀ ∈ Y.Div) (unit : Y.FlatOn {p | 0 < B p} (z - d • z₀)) :
-~~~
+In a related module on the import path, [SheafTests.NullPolynomials](../../SheafTests/NullPolynomials.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \xi \rbrace$
+
+The conclusion is
+
+$$
+Y . \mathsf{toChow} \thinspace D \thinspace \zeta = Y . \mathsf{toChow} \thinspace D \thinspace \xi \leftrightarrow \zeta - \xi \in Y . \mathsf{null} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toChow_eq
+    {ξ} :
+    Y.toChow D ζ = Y.toChow D ξ ↔ ζ - ξ ∈ Y.null D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NullPolynomials"]
+    m1["NodeClass"]
+    m2["Restrictions"]
+    m3["FlatDivisor"]
+    m4["DegreeNorms"]
+    m5["ThetaVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[SheafTests.NullPolynomials](../../SheafTests/NullPolynomials.lean) · [Nodes.NodeClass](NodeClass.lean) · [CrossingNumbers.Restrictions](../../SheafTests/CrossingNumbers/Restrictions.lean) · [Cover.FlatDivisor](../../MainTheorem/NearSheaf/Cover/FlatDivisor.lean) · [SheafTests.DegreeNorms](../../SheafTests/DegreeNorms.lean) · [SheafTests.ThetaVanishing](../../SheafTests/ThetaVanishing.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 1 | [Nodes/NodeClass](NodeClass.lean) → [Cover/FlatDivisor](../../MainTheorem/NearSheaf/Cover/FlatDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

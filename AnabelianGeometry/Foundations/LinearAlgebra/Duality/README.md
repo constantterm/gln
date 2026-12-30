@@ -16,11 +16,52 @@ One exit from this directory is [ZModSelfInjective](ZModSelfInjective.lean), imp
 
 [Duality/ZModSelfInjective](ZModSelfInjective.lean) → [Places/SmallerCurve](../../Statements/Places/SmallerCurve.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZModSelfInjective.lean](ZModSelfInjective.lean#L5) at line 5
+## Type of `hv`
 
-~~~lean
-def LinearFormDualityZMod : Prop :=
-~~~
+In a related module on the import path, [CharacterSums.RootsModuloLevel](../../LFunctions/CharacterSums/RootsModuloLevel.lean#L18) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace F : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+The result has type
+
+$$
+\mathsf{Option} \thinspace F \to \mathsf{Fin} \thinspace 2 \to F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def hv
+    {F : Type}
+    [Field F] :
+    Option F → Fin 2 → F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsModuloLevel"]
+    m1["SmallerCurve"]
+    m2["ZModSelfInjective"]
+    m3["Reduction"]
+    m4["Defs"]
+    m5["ExactRoots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[CharacterSums.RootsModuloLevel](../../LFunctions/CharacterSums/RootsModuloLevel.lean) · [Places.SmallerCurve](../../Statements/Places/SmallerCurve.lean) · [Duality.ZModSelfInjective](ZModSelfInjective.lean) · [KummerReduction.Reduction](../../Assembly/KummerReduction/Reduction.lean) · [AffineTowerLinear.Defs](../../FundamentalGroups/AffineTowerLinear/Defs.lean) · [CharacterSums.ExactRoots](../../LFunctions/CharacterSums/ExactRoots.lean)
 
 ## Files here
 
@@ -37,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [Duality/ZModSelfInjective](ZModSelfInjective.lean) → [Places/SmallerCurve](../../Statements/Places/SmallerCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [PoissonSummation](PoissonSummation.lean), impor
 
 [ModularFunctions/PoissonSummation](PoissonSummation.lean) → [HodgeTate/MainStatement](../../PadicHodgeTheory/HodgeTate/MainStatement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoissonSummation.lean](PoissonSummation.lean#L12) at line 12
+## Statement of `isDomain_mvPowerSeries₂`
 
-~~~lean
-def dual {F : Type} [Field F] [NumberField F] (𝔞 : Ideal (𝓞 F)) : Set F :=
-~~~
+In this directory, [ModularFunctions.QuasimodularAlgebraicity](QuasimodularAlgebraicity.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierExpansions.lean](FourierExpansions.lean#L11) at line 11
+- $( \sigma \thinspace K : \mathsf{Type} )$
 
-~~~lean
-def eF {F : Type} [Field F] [NumberField F] (ν : F) (z : T F → ℂ) : ℂ :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+The conclusion is
+
+$$
+\mathsf{IsDomain} \thinspace ( \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDomain_mvPowerSeries₂
+    (σ K : Type)
+    [Field K] :
+    IsDomain (MvPowerSeries σ K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoissonSummation"]
+    m1["QuasimodularAlgebraicity"]
+    m2["Part03"]
+    m3["MainStatement"]
+    m4["Shifts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ModularFunctions.PoissonSummation](PoissonSummation.lean) · [ModularFunctions.QuasimodularAlgebraicity](QuasimodularAlgebraicity.lean) · [ProModularity.Part03](../ProModularity/Part03.lean) · [HodgeTate.MainStatement](../../PadicHodgeTheory/HodgeTate/MainStatement.lean) · [ProModularity.Shifts](../ProModularity/Shifts.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [ModularFunctions/PoissonSummation](PoissonSummation.lean) → [CompatibleSystems/Weight](../../GaloisRepresentations/CompatibleSystems/Weight.lean) |
 | HilbertModularity | 1 | [ModularFunctions/PoissonSummation](PoissonSummation.lean) → [HilbertModularity/PeriodicTwist](../HilbertModularity/PeriodicTwist.lean) |
 | PadicHodgeTheory | 1 | [ModularFunctions/PoissonSummation](PoissonSummation.lean) → [HodgeTate/MainStatement](../../PadicHodgeTheory/HodgeTate/MainStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

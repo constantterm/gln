@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Roo
 
 [Degree/Main](Main.lean) → [RootDiscriminantBound/SharpDegreeExistence](../SharpDegreeExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `traceForm_comm`
 
-~~~lean
-theorem existsSharpOver : ExistsSharpOver :=
-~~~
+In this subtree, [PlaneBasis.DualShearLattice](PlaneBasis/DualShearLattice.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SharpDegree.lean](SharpDegree.lean#L6) at line 6
+- $( u \thinspace v : \mathsf{mixedSpace} \thinspace F )$
 
-~~~lean
-theorem sharpDegreeOf : SharpDegreeOf := fun _A d _F _ _ _ω e _B he pw =>
-~~~
+The conclusion is
+
+$$
+\mathsf{traceForm} \thinspace F \thinspace u \thinspace v = \mathsf{traceForm} \thinspace F \thinspace v \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem traceForm_comm
+    (u v : mixedSpace F) :
+    traceForm F u v = traceForm F v u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceDual"]
+    m1["DualShearLattice"]
+    m2["HigherDegreeReducedBasis"]
+    m3["PlaneBasis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlaneBasis.TraceDual](PlaneBasis/TraceDual.lean) · [PlaneBasis.DualShearLattice](PlaneBasis/DualShearLattice.lean) · [PlaneBasis.HigherDegreeReducedBasis](PlaneBasis/HigherDegreeReducedBasis.lean) · [Degree.PlaneBasis](PlaneBasis.lean)
 
 ## Subdirectories
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SharpDegreeExistence.lean | 1 | [Degree/Main](Main.lean) → [RootDiscriminantBound/SharpDegreeExistence](../SharpDegreeExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

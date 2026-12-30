@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Restrictions/Main](Main.lean) → [DiscClasses/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `on_Tan`
 
-~~~lean
-theorem restriction_translation_and_continuity (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.PolydiscRestrictionOfUniqueness p := by
-~~~
+In this directory, [Restrictions.Tangency](Tangency.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tangency.lean](Tangency.lean#L7) at line 7
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem on_Tan (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.Tan_Cut p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `DiscClassDeformation`, $\mathbf{N3}$ denotes `Tan_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_Tan
+    (p : ℕ)
+    [Fact p.Prime] :
+    AbsoluteGrothendieck.DiscClassDeformation.Tan_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafForms"]
+    m1["Tangency"]
+    m2["Statement"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EulerOperator.LeafForms](../../SenOperatorWeights/EulerOperator/LeafForms.lean) · [Restrictions.Tangency](Tangency.lean) · [DiscClasses.Statement](../Statement.lean) · [DiscClasses.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Restrictions/Main](Main.lean) → [DiscClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

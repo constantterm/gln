@@ -16,17 +16,48 @@ One exit from this directory is [GeneralBase](GeneralBase.lean), imported by [Li
 
 [DiscsWithHoles/GeneralBase](GeneralBase.lean) → [PerfectoidPolydiscs/HoledDiscs](../HoledDiscs.lean) → … 29 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneralBase.lean](GeneralBase.lean#L64) at line 64
+## Statement of `exists_gauss`
 
-~~~lean
-theorem holds (h : IsDiscWithHoles Z ρ a r) : Holds Z ρ a r := by
-~~~
+In this directory, [DiscsWithHoles.StandardClasses](StandardClasses.lean#L162) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicallyClosedField.lean](AlgebraicallyClosedField.lean#L156) at line 156
+- $( a : H )$
 
-~~~lean
-theorem holds_base {ρ : ℝ} {a : ι → H} {r : ι → ℝ} (h : IsDiscWithHoles {base p H} ρ a r) : Holds {base p H} ρ a r := by
-~~~
+- $( \mathsf{r0} : 0 \lt r )$
+
+The conclusion is
+
+$$
+\exists y : \mathsf{Pt} \thinspace p \thinspace H [ X ] , \mathsf{Over} \thinspace y \land \mathsf{ds} \thinspace y \thinspace a = r \land \mathsf{rad} \thinspace y = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gauss
+    (a : H)
+    (r0 : 0 < r) :
+    ∃ y : Pt p H[X], Over y ∧ ds y a = r ∧ rad y = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamComplex"]
+    m1["StandardClasses"]
+    m2["AlgebraicallyClosedField"]
+    m3["GeneralBase"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DiscsWithHoles.DeRhamComplex](DeRhamComplex.lean) · [DiscsWithHoles.StandardClasses](StandardClasses.lean) · [DiscsWithHoles.AlgebraicallyClosedField](AlgebraicallyClosedField.lean) · [DiscsWithHoles.GeneralBase](GeneralBase.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HoledDiscs.lean | 1 | [DiscsWithHoles/GeneralBase](GeneralBase.lean) → [PerfectoidPolydiscs/HoledDiscs](../HoledDiscs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

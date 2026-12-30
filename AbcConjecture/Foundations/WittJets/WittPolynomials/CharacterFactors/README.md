@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusExpansion](FrobeniusExpansion.lean), i
 
 [CharacterFactors/FrobeniusExpansion](FrobeniusExpansion.lean) → [Characters/BlockCharacter](../../../../NumberFields/AllDegrees/Words/Characters/BlockCharacter.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrobeniusExpansion.lean](FrobeniusExpansion.lean#L129) at line 129
+## Statement of `mem_chars`
 
-~~~lean
-theorem exists_expand [Fintype ι] [DecidableEq ι] (hp : (p : A) = 0) {T : O A dep}
-~~~
+In this directory, [CharacterFactors.Isobaric](Isobaric.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isobaric.lean](Isobaric.lean#L152) at line 152
+- $\lbrace T : O \thinspace A \thinspace \mathsf{dep} \rbrace$
 
-~~~lean
-theorem coeff_linear_pow_dep (hp : (p : A) = 0) (h : IsWittGroupCharacter p T) (l : ι) (h0 : 0 < dep l) :
-~~~
+Here $\mathbf{N1}$ denotes `IsWittGroupCharacter`.
+
+The conclusion is
+
+$$
+T \in \mathsf{chars} \thinspace p \thinspace \mathsf{dep} \thinspace A \leftrightarrow \mathbf{N1} \thinspace p \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_chars
+    {T : O A dep} :
+    T ∈ chars p dep A ↔ IsWittGroupCharacter p T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomial<br/>Representations"]
+    m1["Isobaric"]
+    m2["CharacterFactorization"]
+    m3["Factors"]
+    m4["WronskianStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WittPolynomials.PolynomialRepresentations](../PolynomialRepresentations.lean) · [CharacterFactors.Isobaric](Isobaric.lean) · [WittPolynomials.CharacterFactorization](../CharacterFactorization.lean) · [BlockLift.Factors](../BlockLift/Factors.lean) · [WittPolynomials.WronskianStep](../WronskianStep.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CharacterFactorization.lean | 2 | [CharacterFactors/FrobeniusExpansion](FrobeniusExpansion.lean) → [WittPolynomials/CharacterFactorization](../CharacterFactorization.lean) |
 | NumberFields | 1 | [CharacterFactors/FrobeniusExpansion](FrobeniusExpansion.lean) → [Characters/BlockCharacter](../../../../NumberFields/AllDegrees/Words/Characters/BlockCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

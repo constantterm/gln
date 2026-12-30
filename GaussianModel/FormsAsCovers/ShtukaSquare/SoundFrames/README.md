@@ -16,17 +16,47 @@ One exit from this directory is [Shtukas](Shtukas.lean), imported by [FormsAsCov
 
 [SoundFrames/Shtukas](Shtukas.lean) → [ShtukaSquare/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shtukas.lean](Shtukas.lean#L25) at line 25
+## Statement of `exists_sub_box`
 
-~~~lean
-theorem true_hasFrames (lin : 𝔾 ≤ linearGL n) (det : ∀ g ∈ 𝔾, 𝔸.absDet g = 1) {c : ℝ} (hom : M.X.geometry.Uniform (ℕ → 𝔾) c)
-~~~
+In this directory, [SoundFrames.ThinProfiles](ThinProfiles.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvertibleSections.lean](InvertibleSections.lean#L112) at line 112
+- $( c : \mathsf{IsCompact} \thinspace B )$
 
-~~~lean
-theorem exists_sound {S : Set R} (sub : S ⊆ sec R t) (one : 1 ≤ t) (w₀ : 0 ≤ w) (T₀ : 0 ≤ T) (pos : 0 < η)
-~~~
+The conclusion is
+
+$$
+\exists r \gt 0 , \exists q \ne 0 , B \subseteq \mathsf{box} \thinspace r \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sub_box
+    (c : IsCompact B) :
+    ∃ r > 0, ∃ q ≠ 0, B ⊆ box r q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cells"]
+    m1["ThinProfiles"]
+    m2["Volumes"]
+    m3["ThinJets"]
+    m4["InvertibleTest"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Equation.Cells](../Equation/Cells.lean) · [SoundFrames.ThinProfiles](ThinProfiles.lean) · [Curves.Volumes](../Curves/Volumes.lean) · [Jets.ThinJets](../Jets/ThinJets.lean) · [SoundFrames.InvertibleTest](InvertibleTest.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Equation | 1 | [SoundFrames/InvertibleSections](InvertibleSections.lean) → [Equation/RemoteChains](../Equation/RemoteChains.lean) |
 | LineHeights | 1 | [SoundFrames/Shtukas](Shtukas.lean) → [LineHeights/Main](../LineHeights/Main.lean) |
 | Main.lean | 1 | [SoundFrames/Shtukas](Shtukas.lean) → [ShtukaSquare/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

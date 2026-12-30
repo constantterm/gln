@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/LawsOf
 
 [LHomomorphisms/Main](Main.lean) → [LawsOfLifts/Main](../LawsOfLifts/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L238) at line 238
+## Statement of `sum₂_iff`
 
-~~~lean
-theorem result : Result := ⟨words, lGroupsMore.2, criterion, conjugacy, composition, lifts, entriesOf, weightsOf⟩
-~~~
+In this directory, [LHomomorphisms.ChartLemmas](ChartLemmas.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Criterion.lean](Criterion.lean#L188) at line 188
+- $( h : \mathsf{Has} \thinspace \sigma \thinspace \psi \thinspace A )$
 
-~~~lean
-theorem conj {u' : ComplexLGroup k E'' n'' →* ComplexLGroup k E' n'} (h : ∀ i, k ≤ E i) (h' : ∀ i, k ≤ E' i) (h'' : ∀ i, k ≤ E'' i) (hu : IsLHomomorphism u) (hu' : IsLHomomorphism u')
-~~~
+- $( h^{\prime} : \mathsf{Has} \thinspace \sigma \thinspace \psi^{\prime} \thinspace B )$
+
+The conclusion is
+
+$$
+\mathsf{IsSum}_{2} \thinspace \psi \thinspace \psi^{\prime} \thinspace \chi \leftrightarrow \mathsf{Has} \thinspace \sigma \thinspace \chi \thinspace ( A + B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sum₂_iff
+    (h : Has σ ψ A)
+    (h' : Has σ ψ' B) :
+    IsSum₂ ψ ψ' χ ↔ Has σ χ (A + B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LawsOfLifts.Main"]
+    m1["ChartLemmas"]
+    m2["Lifts.Main"]
+    m3["WeilDeligne.Main"]
+    m4["TransferFinitePlaces"]
+    m5["BlockDiagonalEmbeddings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LawsOfLifts.Main](../LawsOfLifts/Main.lean) · [LHomomorphisms.ChartLemmas](ChartLemmas.lean) · [Lifts.Main](../Lifts/Main.lean) · [WeilDeligne.Main](../WeilDeligne/Main.lean) · [LHomomorphisms.TransferFinitePlaces](TransferFinitePlaces.lean) · [LHomomorphisms.BlockDiagonalEmbeddings](BlockDiagonalEmbeddings.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LGroups | 4 | [LHomomorphisms/ChartLemmas](ChartLemmas.lean) → [LGroups/AttachedRepresentations](../LGroups/AttachedRepresentations.lean) |
 | TensorInduction | 4 | [LHomomorphisms/ExamplesMain](ExamplesMain.lean) → [TensorInduction/Main](../TensorInduction/Main.lean) |
 | WeilDeligne | 2 | [LHomomorphisms/ChartLemmas](ChartLemmas.lean) → [WeilDeligne/BlockRepresentation](../WeilDeligne/BlockRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [GoodPoints](GoodPoints.lean), imported by [Patc
 
 [SuccessiveStalks/GoodPoints](GoodPoints.lean) → [Points/Sheet](../Points/Sheet.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoodPoints.lean](GoodPoints.lean#L131) at line 131
+## Statement of `Tri.both`
 
-~~~lean
-theorem smooth_good : a.Smooth s := by
-~~~
+In this directory, [SuccessiveStalks.MeasurePair](MeasurePair.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankStep.lean](RankStep.lean#L75) at line 75
+- $( h : \mathsf{Tri} \thinspace K \thinspace L \thinspace L^{\prime} \thinspace M \thinspace M^{\prime} )$
 
-~~~lean
-theorem subsequent_rank_step_regular (h : SmoothCrossing.Refl a v i ρ r) (lt : j < l) {X} (inv : SmoothCrossing.Inv a r e (l + 1) X) (agree : ∃ k : ℕ, a.bdry (l + 2) ^ k * SmoothCrossing.all a r (l + 2)…
-~~~
+The conclusion is
+
+$$
+L \in K \land L^{\prime} \in K \leftrightarrow M \in K \land M^{\prime} \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tri.both
+    (h : Tri K L L' M M') :
+    L ∈ K ∧ L' ∈ K ↔ M ∈ K ∧ M' ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["MeasurePair"]
+    m2["DerivativeCondition"]
+    m3["Defs"]
+    m4["RankStep"]
+    m5["Measures"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SuccessiveStalks.MeasurePair](MeasurePair.lean) · [SpecialPoints.DerivativeCondition](../SpecialPoints/DerivativeCondition.lean) · [SmoothCrossing.Defs](../SmoothCrossing/Defs.lean) · [SuccessiveStalks.RankStep](RankStep.lean) · [SmoothCrossing.Measures](../SmoothCrossing/Measures.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SmoothCrossing | 2 | [SuccessiveStalks/MeasurePair](MeasurePair.lean) → [SmoothCrossing/Measures](../SmoothCrossing/Measures.lean) |
 | Points | 1 | [SuccessiveStalks/GoodPoints](GoodPoints.lean) → [Points/Sheet](../Points/Sheet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

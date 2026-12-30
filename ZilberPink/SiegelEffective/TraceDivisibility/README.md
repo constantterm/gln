@@ -16,17 +16,45 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Zilb
 
 [TraceDivisibility/Conclusion](Conclusion.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L32) at line 32
+## Statement of `le_nextBound`
 
-~~~lean
-theorem lemNn : LemNn := fun ι _ _ R hR hι => by
-~~~
+In this directory, [TraceDivisibility.IntegralNullstellensatz](IntegralNullstellensatz.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralNullstellensatz.lean](IntegralNullstellensatz.lean#L306) at line 306
+- $( s : \mathbb{N} )$
 
-~~~lean
-theorem ans {σ : Type} [Fintype σ] (s : ℕ) (𝓔 : Set (MvPolynomial σ ℤ)) (f : MvPolynomial σ ℤ)
-~~~
+The conclusion is
+
+$$
+s \le \mathsf{nx} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_nextBound
+    (s : ℕ) :
+    s ≤ nx s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialSize"]
+    m1["IntegralNullstellensatz"]
+    m2["Main"]
+    m3["CuttingOut"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TraceDivisibility.PolynomialSize](PolynomialSize.lean) · [TraceDivisibility.IntegralNullstellensatz](IntegralNullstellensatz.lean) · [TraceDivisibility.Main](Main.lean) · [ThetaEquations.CuttingOut](../ThetaEquations/CuttingOut.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EffectiveBound.lean | 1 | [TraceDivisibility/Conclusion](Conclusion.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) |
 | ThetaEquations | 1 | [TraceDivisibility/IntegralNullstellensatz](IntegralNullstellensatz.lean) → [ThetaEquations/CuttingOut](../ThetaEquations/CuttingOut.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

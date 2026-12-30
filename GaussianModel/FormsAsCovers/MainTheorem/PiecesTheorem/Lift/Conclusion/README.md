@@ -16,17 +16,54 @@ One exit from this directory is [ErrorBounds](ErrorBounds.lean), imported by [Ma
 
 [Conclusion/ErrorBounds](ErrorBounds.lean) → [MainTheorem/LiftRates](../../../MainTheorem/LiftRates.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ErrorBounds.lean](ErrorBounds.lean#L36) at line 36
+## Statement of `exists_subgroup`
 
-~~~lean
-theorem lifts_of {z s Q} {K ε B : ℝ} {f g : flow (towerLevels j).labels → ℝ}
-~~~
+In this directory, [Conclusion.Main](Main.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanValue.lean](MeanValue.lean#L99) at line 99
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem LiftGrowthAndTest.lifts {z s v u e₁ e₂ Q} {g : _ → ℝ} (h : t.LiftGrowthAndTest fixed pos j z s v u e₁ e₂) (weights : ∀ k, |z k| * (2 * 𝒮.π.k) ≤ 𝒮.π.sides)
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace G ]$
+
+- $\lbrace s : \mathsf{Set} \thinspace G \rbrace$
+
+- $( c : s . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists \Lambda : \mathsf{AddSubgroup} \thinspace G , \mathsf{Countable} \thinspace \Lambda \land s \subseteq \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_subgroup
+    {G : Type}
+    [AddCommGroup G]
+    {s : Set G}
+    (c : s.Countable) :
+    ∃ Λ : AddSubgroup G, Countable Λ ∧ s ⊆ Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargestSubmodule"]
+    m1["Main"]
+    m2["OddEvenCopies"]
+    m3["CoveringRows"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Functor.LargestSubmodule](../Functor/LargestSubmodule.lean) · [Conclusion.Main](Main.lean) · [FirstTest.OddEvenCopies](../FirstTest/OddEvenCopies.lean) · [Quotients.CoveringRows](../Quotients/CoveringRows.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 2 | [Conclusion/ErrorBounds](ErrorBounds.lean) → [MainTheorem/LiftRates](../../../MainTheorem/LiftRates.lean) |
 | StrongRank | 2 | [Conclusion/AsymptoticTermLift](AsymptoticTermLift.lean) → [Labels/EventualTermValues](../../StrongRank/Labels/EventualTermValues.lean) |
 | Tests | 2 | [Conclusion/GenericHypotheses](GenericHypotheses.lean) → [Tests/FiniteTestHypotheses](../Tests/FiniteTestHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

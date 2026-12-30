@@ -16,17 +16,52 @@ One exit from this directory is [EquivariantMeans](EquivariantMeans.lean), impor
 
 [TateSen/EquivariantMeans](EquivariantMeans.lean) → [SenTheory/TateOperators](../SenTheory/TateOperators.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EquivariantMeans.lean](EquivariantMeans.lean#L174) at line 174
+## Statement of `fil_div`
 
-~~~lean
-theorem mem_closure_of_fixed (S : Submodule R (Ann p R J)) (fix : ∀ s ∈ S, ∀ g ∈ H, ia g s = s) {θ : ℝ} (t1 : θ < 1)
-~~~
+In this directory, [TateSen.WittCoordinates](WittCoordinates.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalLift.lean](CanonicalLift.lean#L151) at line 151
+- $( h : z \in \mathsf{fil} \thinspace x )$
 
-~~~lean
-theorem p_dvd_of_coeff {u : Unr p} (h : (lift u).coeff 0 = 0) : (p : Unr p) ∣ u := by
-~~~
+- $( k : \mathsf{red} \thinspace z = 0 )$
+
+The conclusion is
+
+$$
+\exists w \in \mathsf{fil} \thinspace x , z = p \cdot w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_div
+    (h : z ∈ fil x)
+    (k : red z = 0) :
+    ∃ w ∈ fil x, z = p * w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalLift"]
+    m1["WittCoordinates"]
+    m2["PeriodRings"]
+    m3["AnnulusCoordinates"]
+    m4["AxisCharacters"]
+    m5["Ends"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateSen.CanonicalLift](CanonicalLift.lean) · [TateSen.WittCoordinates](WittCoordinates.lean) · [Blocks.PeriodRings](../PeriodRings.lean) · [Blocks.AnnulusCoordinates](../AnnulusCoordinates.lean) · [PatchedFamilies.AxisCharacters](../../PatchedFamilies/AxisCharacters.lean) · [ContourIntegrals.Ends](../../PerfectoidPolydiscs/ContourIntegrals/Ends.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AcyclicCircles.lean | 1 | [TateSen/AcyclicAnnuli](AcyclicAnnuli.lean) → [Blocks/AcyclicCircles](../AcyclicCircles.lean) |
 | AllFieldsProofs | 1 | [TateSen/CanonicalLift](CanonicalLift.lean) → [UnramifiedEnlargement/RootsOfUnity](../../../../AllFieldsProofs/PotentialDiagonalizability/UnramifiedEnlargement/RootsOfUnity.lean) |
 | AnnulusCoordinates.lean | 1 | [TateSen/WittCoordinates](WittCoordinates.lean) → [Blocks/AnnulusCoordinates](../AnnulusCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

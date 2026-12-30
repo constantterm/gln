@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/GenericS
 
 [Bases/Main](Main.lean) → [GenericSurface/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `rat_of_tilt`
 
-~~~lean
-theorem GenericSurface.hasProducts (S : GenericSurface Ω) : S.HasProducts :=
-~~~
+In this directory, [Bases.YomdinInequality](YomdinInequality.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PresurfaceIsGeneric.lean](PresurfaceIsGeneric.lean#L65) at line 65
+- $( x : X . \mathsf{Over} \thinspace k \thinspace F )$
 
-~~~lean
-theorem Presurface.exists_genericSurface [Complete Ω] (P : Presurface Ω) : ∃ S : GenericSurface Ω, S.toPresurface = P := by
-~~~
+- $( t : \forall i , \forall \Lambda \ge 0 , ( h \thinspace i ) . \mathsf{tilt} \thinspace X \thinspace \Lambda \le d \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{Rat} \thinspace h \thinspace X \land \forall i , \mathsf{deg} \thinspace h \thinspace X \thinspace i \le d \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rat_of_tilt
+    (x : X.Over k F)
+    (t : ∀ i, ∀ Λ ≥ 0, (h i).tilt X Λ ≤ d i) :
+    Rat h X ∧ ∀ i, deg h X i ≤ d i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Layers"]
+    m1["YomdinInequality"]
+    m2["Boxes"]
+    m3["SpanningField"]
+    m4["FlagProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Bases.Layers](Layers.lean) · [Bases.YomdinInequality](YomdinInequality.lean) · [Degree.Boxes](../../../MaassForms/Variety/Degree/Boxes.lean) · [Bases.SpanningField](SpanningField.lean) · [Generic.FlagProduct](../../Multipliers/Balls/Generic/FlagProduct.lean)
 
 ## Subdirectories
 
@@ -84,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 7 | [Bases/PresurfaceIsGeneric](PresurfaceIsGeneric.lean) → [Frames/Main](../../Points/Balance/Frames/Main.lean) |
 | Descent | 6 | [Bases/EvenPowers](EvenPowers.lean) → [Pairing/Main](../../Descent/Pairing/Main.lean) |
 | MainComponent | 2 | [Bases/HullHomogeneity](HullHomogeneity.lean) → [Frames/Absorption](../../MainComponent/Frames/Absorption.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

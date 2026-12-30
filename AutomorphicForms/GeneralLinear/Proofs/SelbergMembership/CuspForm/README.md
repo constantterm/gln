@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [CuspForm/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `qs_eq_exp_neg_log_mul`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → RankinSelbergIntegrals.St_ok0 → ArchimedeanWhittakerIntegrals.GammaFactorsEntireGaussianDecay → WhittakerExponentBound.CharacterValuesI…
-~~~
+In this directory, [CuspForm.EulerFactors](EulerFactors.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerFactors.lean](EulerFactors.lean#L50) at line 50
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem core (hq1 : NumberFieldPlaces.St_q1) (h3 : NumberFieldPlaces.St_q3) (ok : RankinSelbergIntegrals.St_ok0) (heb : ArchimedeanWhittakerIntegrals.GammaFactorsEntireGaussianDecay) (hz : WhittakerExpo…
-~~~
+- $( \mathsf{hq} : 2 \le q \thinspace v )$
+
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{qs} \thinspace v \thinspace s = \mathsf{exp} \thinspace ( - ( \mathsf{Real} . \mathsf{log} \thinspace ( q \thinspace v ) \cdot s ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qs_eq_exp_neg_log_mul
+    (v : Pl k)
+    (hq : 2 ≤ q v)
+    (s : ℂ) :
+    qs v s = exp (-(Real.log (q v) * s))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanParameters"]
+    m1["EulerFactors"]
+    m2["FiniteOrder"]
+    m3["Part01"]
+    m4["Main"]
+    m5["PartialLFunctionIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspForm.ArchimedeanParameters](ArchimedeanParameters.lean) · [CuspForm.EulerFactors](EulerFactors.lean) · [FunctionalEquationLevel.FiniteOrder](../../FunctionalEquationLevel/FiniteOrder.lean) · [Growth.Part01](../../FunctionalEquationLevel/Growth/Part01.lean) · [CuspForm.Main](Main.lean) · [GammaPoleCount.PartialLFunctionIdentity](../../GammaPoleCount/PartialLFunctionIdentity.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [CuspForm/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GammaPoleCount | 1 | [CuspForm/EulerFactors](EulerFactors.lean) → [GammaPoleCount/PartialLFunctionIdentity](../../GammaPoleCount/PartialLFunctionIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

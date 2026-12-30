@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [GroupRingMinimalModel/Main](Main.lean) → [ChartFiniteness/GroupRingModelExistence](../../PatchedComplexes/ChartFiniteness/GroupRingModelExistence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L455) at line 455
+## Statement of `translate_sub_eq_difference`
 
-~~~lean
-theorem main {A : Type} [CommRing A] [IsLocalRing A] [IsArtinianRing A] {p : ℕ} [Fact p.Prime]
-~~~
+In this directory, [GroupRingMinimalModel.Nakayama](Nakayama.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFibreReduction.lean](ResidueFibreReduction.lean#L74) at line 74
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem lift_basis [IsArtinianRing A] {p : ℕ} [Fact p.Prime] (hp : IsNilpotent (p : A)) [Finite P] (pg : IsPGroup p P)
-~~~
+- $( g : P )$
+
+- $( w : P \to \mathsf{ZMod} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{trL} \thinspace g \thinspace w - w = \mathsf{tf} \thinspace g \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_sub_eq_difference
+    {p : ℕ}
+    (g : P)
+    (w : P → ZMod p) :
+    trL g w - w = tf g w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDefs"]
+    m1["Nakayama"]
+    m2["ResidueFibreReduction"]
+    m3["Main"]
+    m4["RankLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ChartFiniteness.BlockDefs](../../PatchedComplexes/ChartFiniteness/BlockDefs.lean) · [GroupRingMinimalModel.Nakayama](Nakayama.lean) · [GroupRingMinimalModel.ResidueFibreReduction](ResidueFibreReduction.lean) · [GroupRingMinimalModel.Main](Main.lean) · [ChartFiniteness.RankLifting](../../PatchedComplexes/ChartFiniteness/RankLifting.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [GroupRingMinimalModel/Main](Main.lean) → [ChartFiniteness/GroupRingModelExistence](../../PatchedComplexes/ChartFiniteness/GroupRingModelExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

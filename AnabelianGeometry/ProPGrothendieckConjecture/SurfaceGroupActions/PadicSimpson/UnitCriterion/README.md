@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSimpson/Ass
 
 [UnitCriterion/Main](Main.lean) → [Assembly/Part02](../Assembly/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mul_eq_mul_iff_eval_eq_on_sp`
 
-~~~lean
-theorem lp_b1 : W0 → FieldOnChart → NormOffFiniteFibres → RestrictionSmallCharts → FieldOnChart₂ → FirstAuxiliaryReduction → CornerRules → FX → LevelZeroOnSheet → B1 := by
-~~~
+In this directory, [UnitCriterion.LowerBound](LowerBound.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerBound.lean](LowerBound.lean#L88) at line 88
+- $( h : \mathbf{N1} \thinspace t \thinspace B \thinspace J \thinspace c \thinspace M \thinspace V \thinspace \rho \thinspace b \thinspace \varepsilon )$
 
-~~~lean
-theorem isUnit_of_norm_eval_lower_bound (w : W0) (hp : p ≠ 2) (fx : FX) (g : c.g = Polynomial.X) {U : M.A} (hU : ModelElementCondition c M U) {η : ℝ} (h0 : 0 < η) (y : Qb p)
-~~~
+- $\lbrace x \thinspace y : M . A \rbrace$
+
+Here $\mathbf{N1}$ denotes `ChartRingElementCondition`, $\mathbf{N2}$ denotes `SheetPlacesOverDisc`.
+
+The conclusion is
+
+$$
+\varepsilon \cdot x = \varepsilon \cdot y \leftrightarrow \forall W : c . Y , W . 1 \in \mathbf{N2} \thinspace X \thinspace t \thinspace V \thinspace \rho \thinspace b \to M . e \thinspace W \thinspace x = M . e \thinspace W \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_eq_mul_iff_eval_eq_on_sp
+    (h : ChartRingElementCondition t B J c M V ρ b ε)
+    {x y : M.A} :
+    ε * x = ε * y ↔ ∀ W : c.Y, W.1 ∈ SheetPlacesOverDisc X t V ρ b → M.e W x = M.e W y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivation"]
+    m1["LowerBound"]
+    m2["BoundedUnramified"]
+    m3["Solution"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Charts.Derivation](../Charts/Derivation.lean) · [UnitCriterion.LowerBound](LowerBound.lean) · [FixedRing.BoundedUnramified](../FixedRing/BoundedUnramified.lean) · [Sheets.Solution](../Sheets/Solution.lean) · [UnitCriterion.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [UnitCriterion/Main](Main.lean) → [Assembly/Part02](../Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Varieties/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `mem_fixed`
 
-~~~lean
-def FrobeniusCountsPoints : Prop := ∀ X, Tendsto (fun p => GaussianFoundations.Integers.placesOver Θ.primes p
-~~~
+In this subtree, [Tate.EulerProduct](Tate/EulerProduct.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pascal/Field.lean](Pascal/Field.lean#L86) at line 86
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem onOps_const (z x) : onOps (act z) (act_mem z) (const x) = const x :=
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{fixed} \thinspace U \leftrightarrow \forall h , U \thinspace ( 1 , h ) \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixed
+    {v} :
+    v ∈ fixed U ↔ ∀ h, U (1, h) v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EulerProduct"]
+    m2["SixExponentials"]
+    m3["Spectrum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Zeros.Statement](../Foundations/Zeros/Statement.lean) · [Tate.EulerProduct](Tate/EulerProduct.lean) · [ClassicalTheorems.SixExponentials](../Foundations/Motives/ClassicalTheorems/SixExponentials.lean) · [Tate.Spectrum](Tate/Spectrum.lean)
 
 ## Subdirectories
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 4 | [Pascal/Main](Pascal/Main.lean) → [BaseExistence/Transfer](../../Motives/AbelianVarieties/BaseExistence/Transfer.lean) |
 | PCurvature | 3 | [Pascal/Existence](Pascal/Existence.lean) → [Unit/Main](../../PCurvature/Hull/Unit/Main.lean) |
 | Results | 2 | [Pascal/Field](Pascal/Field.lean) → [Results/Definitions](../../Results/Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

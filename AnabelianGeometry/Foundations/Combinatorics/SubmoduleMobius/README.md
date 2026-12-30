@@ -16,17 +16,54 @@ One exit from this directory is [SubspaceSum](SubspaceSum.lean), imported by [As
 
 [SubmoduleMobius/SubspaceSum](SubspaceSum.lean) → [BaseChange/ConditionalLifting](../../Assembly/BaseChange/ConditionalLifting.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubspaceSum.lean](SubspaceSum.lean#L6) at line 6
+## Statement of `exists_not_and_succ`
 
-~~~lean
-theorem subspace_moebius_sum_holds : SubspaceSumOverFiniteField := by
-~~~
+In this directory, [SubmoduleMobius.Main](Main.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L160) at line 160
+- $\lbrace P : \mathbb{N} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem lattice_moebius_inversion : MoebiusInversionSemilinear := by
-~~~
+- $( \mathsf{h0} : \neg P \thinspace 0 )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : P \thinspace n )$
+
+The conclusion is
+
+$$
+\exists i , \neg P \thinspace i \land P \thinspace ( i + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_not_and_succ
+    {P : ℕ → Prop}
+    (h0 : ¬ P 0)
+    {n : ℕ}
+    (h : P n) :
+    ∃ i, ¬ P i ∧ P (i + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntervalSum"]
+    m1["Main"]
+    m2["Part03"]
+    m3["ConditionalLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SubmoduleMobius.IntervalSum](IntervalSum.lean) · [SubmoduleMobius.Main](Main.lean) · [BaseChange.Part03](../../Assembly/BaseChange/Part03.lean) · [BaseChange.ConditionalLifting](../../Assembly/BaseChange/ConditionalLifting.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [SubmoduleMobius/SubspaceSum](SubspaceSum.lean) → [BaseChange/ConditionalLifting](../../Assembly/BaseChange/ConditionalLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [PushforwardPullback](PushforwardPullback.lean),
 
 [DivisorPullbackPushforward/PushforwardPullback](PushforwardPullback.lean) → [CyclotomicCharacter/KummerTransport](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/KummerTransport.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PushforwardPullback.lean](PushforwardPullback.lean#L15) at line 15
+## Statement of `isDivOf_one_zero`
 
-~~~lean
-theorem pushforwardPullbackDegree_holds : PushforwardPullbackDegree := by
-~~~
+In this directory, [DivisorPullbackPushforward.DivisorOfProduct](DivisorOfProduct.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L56) at line 56
+The conclusion is
 
-~~~lean
-theorem divisorPullbackOfPrincipal_holds : DivisorPullbackOfPrincipal := by
-~~~
+$$
+B . \mathsf{IsDivOf} \thinspace k \thinspace L \thinspace 1 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDivOf_one_zero :
+    B.IsDivOf k L 1 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerPairs"]
+    m1["DivisorOfProduct"]
+    m2["DivisorOfNorm"]
+    m3["ConjugatePlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurvesAndJacobians.TowerPairs](../../Statements/CurvesAndJacobians/TowerPairs.lean) · [DivisorPullbackPushforward.DivisorOfProduct](DivisorOfProduct.lean) · [DivisorPullbackPushforward.DivisorOfNorm](DivisorOfNorm.lean) · [Correspondences.ConjugatePlaces](../Correspondences/ConjugatePlaces.lean)
 
 ## Files here
 
@@ -74,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 5 | [DivisorPullbackPushforward/DivisorClasses](DivisorClasses.lean) → [Correspondences/PullPushSum](../Correspondences/PullPushSum.lean) |
 | ConstantReduction | 1 | [DivisorPullbackPushforward/Pullback](Pullback.lean) → [ConstantReduction/DivisorReduction02](../ConstantReduction/DivisorReduction02.lean) |
 | ProPGrothendieckConjecture | 1 | [DivisorPullbackPushforward/PushforwardPullback](PushforwardPullback.lean) → [CyclotomicCharacter/KummerTransport](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/KummerTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

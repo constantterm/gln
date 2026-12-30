@@ -16,17 +16,49 @@ One exit from this directory is [PurityInvariance](PurityInvariance.lean), impor
 
 [JannsenWeightMonodromy/PurityInvariance](PurityInvariance.lean) → [PeriodRingComparison/CohomologyCuspForms](../../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/CohomologyCuspForms.lean) → [PeriodRingComparison/Applications](../../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/Applications.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PurityInvariance.lean](PurityInvariance.lean#L51) at line 51
+## Statement of `wd_smooth`
 
-~~~lean
-theorem IsPureAtP.conj {w : ℕ} (h : IsPureAtP H L' w) (X : GL (Fin r) (Qp p)) (e : ∀ g ∈ H, L g = X * L' g * X⁻¹) : IsPureAtP H L w := by
-~~~
+In this directory, [JannsenWeightMonodromy.FontaineOperators](FontaineOperators.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L14) at line 14
+- $( h : \mathbf{N1} \thinspace H \thinspace L \thinspace D \thinspace N )$
 
-~~~lean
-def PureAlongEmbeddings : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `IsWeilDeligneRepOf`.
+
+The conclusion is
+
+$$
+\exists U : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) , \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace ( \Gamma \thinspace p ) ) \land \forall g \in U , \mathsf{Deg} \thinspace g \thinspace 0 \thinspace 0 \to D \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_smooth
+    (h : IsWeilDeligneRepOf H L D N) :
+    ∃ U : Subgroup (Γ p), IsOpen (U : Set (Γ p)) ∧ ∀ g ∈ U, Deg g 0 0 → D g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fontaine<br/>OperatorsAbstract"]
+    m1["FontaineOperators"]
+    m2["WeilGroupDegree"]
+    m3["UnramifiedCrystalline"]
+    m4["WeilDeligne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JannsenWeightMonodromy.FontaineOperatorsAbstract](FontaineOperatorsAbstract.lean) · [JannsenWeightMonodromy.FontaineOperators](FontaineOperators.lean) · [JannsenWeightMonodromy.WeilGroupDegree](WeilGroupDegree.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [JannsenWeightMonodromy.WeilDeligne](WeilDeligne.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 8 | [JannsenWeightMonodromy/PurityAlongEmbedding](PurityAlongEmbedding.lean) → [WeilDeligne/Fontaine](../../../../Results/AllFields/WeilDeligne/Fontaine.lean) |
 | Assembly | 5 | [JannsenWeightMonodromy/Main](Main.lean) → [WeightMonodromy/AllPrimes](../../Assembly/WeightMonodromy/AllPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

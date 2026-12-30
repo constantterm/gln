@@ -16,17 +16,49 @@ One exit from this directory is [WeightChange/FramedBlocks](WeightChange/FramedB
 
 [WeightChange/FramedBlocks](WeightChange/FramedBlocks.lean) → [Statements/UniversalRing](../../../ArtinConjecture/AllFieldsProofs/DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightChange/FramedBlocks.lean](WeightChange/FramedBlocks.lean#L659) at line 659
+## Statement of `rightCosetClass_eq_iff`
 
-~~~lean
-theorem algHom_ext_of_map_family_eq {D : FramedDeformation.GlobalLiftingData p E m} (hOk : D.Ok) (polarization_condition : ¬ D.pol) {A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} (f f' : D.R₀.R…
-~~~
+In this subtree, [BoundaryCohomology.ChebotarevPrime](BoundaryCohomology/ChebotarevPrime.lean#L693) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classicality/StrictMapsAndIsogenies.lean](Classicality/StrictMapsAndIsogenies.lean#L46) at line 46
+- $\lbrace \sigma \thinspace \sigma^{\prime} : G \rbrace$
 
-~~~lean
-theorem conjugationCochainMap_val {N N' : Rep.{0} R Γ} (u : N ⟶ N') (g : Γ) (j : ℕ) (v : (uC π N).X j) (y) :
-~~~
+The conclusion is
+
+$$
+\mathsf{kc} \thinspace H \thinspace \sigma = \mathsf{kc} \thinspace H \thinspace \sigma^{\prime} \leftrightarrow \sigma \cdot \sigma^{\prime -1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightCosetClass_eq_iff
+    {σ σ' : G} :
+    kc H σ = kc H σ' ↔ σ * σ'⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPrime"]
+    m1["ChebotarevPrime"]
+    m2["CharacterDecomposition"]
+    m3["GrunwaldPrimeDegree"]
+    m4["DiagonalTorusAction"]
+    m5["TwistedDeterminant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BoundaryCohomology.SplitPrime](BoundaryCohomology/SplitPrime.lean) · [BoundaryCohomology.ChebotarevPrime](BoundaryCohomology/ChebotarevPrime.lean) · [WeilDeligne.CharacterDecomposition](../../../Functoriality/SmallRank/GaloisRepresentations/WeilDeligne/CharacterDecomposition.lean) · [CyclicExtensions.GrunwaldPrimeDegree](../../../Functoriality/SmallRank/ClassFieldTheory/CyclicExtensions/GrunwaldPrimeDegree.lean) · [UnitTorsion.DiagonalTorusAction](UnitTorsion/DiagonalTorusAction.lean) · [TorsionLimits.TwistedDeterminant](../GaloisRepresentations/TorsionLimits/TwistedDeterminant.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ theorem conjugationCochainMap_val {N N' : Rep.{0} R Γ} (u : N ⟶ N') (g : Γ) 
 | GaloisRepresentations | 83 | [Classicality/StrictMapsAndIsogenies](Classicality/StrictMapsAndIsogenies.lean) → [TorsionLimits/ResiduesSeparateBlocks](../GaloisRepresentations/TorsionLimits/ResiduesSeparateBlocks.lean) |
 | AutomorphicForms | 71 | [Classicality/StrictMapsAndIsogenies](Classicality/StrictMapsAndIsogenies.lean) → [SiegelParabolic/GlobalData](../AutomorphicForms/SiegelParabolic/GlobalData.lean) |
 | HomologicalAlgebra | 34 | [Classicality/StrictMapsAndIsogenies](Classicality/StrictMapsAndIsogenies.lean) → [CochainTowers/Statements](../HomologicalAlgebra/CochainTowers/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

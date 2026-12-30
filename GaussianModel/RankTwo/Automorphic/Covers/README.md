@@ -16,17 +16,47 @@ One exit from this directory is [Characters](Characters.lean), imported by [Fini
 
 [Covers/Characters](Characters.lean) → [CuspForms/UnitaryCharacters](../../../FiniteCovers/CuspForms/UnitaryCharacters.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L93) at line 93
+## Statement of `comm`
 
-~~~lean
-theorem exists_roots (h : IsChar 2 f) (g : G) : ∃ α β : ℂ, ‖α‖ = 1 ∧ ‖β‖ = 1 ∧ ∀ k : ℕ, f (g ^ k) = α ^ k + β ^ k := by
-~~~
+In this directory, [Covers.Characters](Characters.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve/InducedRepresentations.lean](Curve/InducedRepresentations.lean#L144) at line 144
+- $( g \thinspace k )$
 
-~~~lean
-theorem exists_untwisted [Nonempty ι] (irr : Schur ρ) : ∃ (σ : URep Z) (τ : ℝ), σ.dim = H.index * Fintype.card ι ∧
-~~~
+The conclusion is
+
+$$
+f \thinspace ( g \cdot k ) = f \thinspace ( k \cdot g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comm
+    (g k) :
+    f (g * k) = f (k * g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Characters"]
+    m2["InducedRepresentations"]
+    m3["CharacterExtension"]
+    m4["SymmetricPowers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Covers.Defs](Defs.lean) · [Covers.Characters](Characters.lean) · [Curve.InducedRepresentations](Curve/InducedRepresentations.lean) · [Covers.CharacterExtension](CharacterExtension.lean) · [Curve.SymmetricPowers](Curve/SymmetricPowers.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 5 | [Curve/InducedRepresentations](Curve/InducedRepresentations.lean) → [RepresentationOperations/Induction](../../../LanglandsGroup/AutomorphicForms/RepresentationOperations/Induction.lean) |
 | SteinbergForms | 5 | [Covers/CharacterExtension](CharacterExtension.lean) → [Patching/OpenSubgroups](../../../SteinbergForms/TrueCovers/Patching/OpenSubgroups.lean) |
 | FiniteCovers | 4 | [Covers/Characters](Characters.lean) → [CuspForms/UnitaryCharacters](../../../FiniteCovers/CuspForms/UnitaryCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

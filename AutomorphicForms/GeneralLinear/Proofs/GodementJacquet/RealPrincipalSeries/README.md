@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [RealPrincipalSeries/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `deg_bound`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreliminaries.St_r1 → ConverseTheoremPreliminaries.St_r2 → St_lcR → St_ext → Orthogona…
-~~~
+In this directory, [RealPrincipalSeries.RestrictionToOrthogonal](RestrictionToOrthogonal.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReproducingKernel.lean](ReproducingKernel.lean#L12) at line 12
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreliminaries.St_r2 → St_lcR → OrthogonalReproducingKernel₂ := by
-~~~
+- $( W : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{C} ) )$
+
+- $[ \mathbf{N1} \thinspace \mathbb{C} \thinspace W ]$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists d , \forall B \in W , B . \mathsf{totalDegree} \le d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_bound
+    {σ : Type}
+    (W : Submodule ℂ (MvPolynomial σ ℂ))
+    [FiniteDimensional ℂ W] :
+    ∃ d, ∀ B ∈ W, B.totalDegree ≤ d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomial<br/>GaussianTranslates"]
+    m1["RestrictionToOrthogonal"]
+    m2["FiniteVectors"]
+    m3["BlockIntegral"]
+    m4["Membership"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalTestFunctions.PolynomialGaussianTranslates](../LocalTestFunctions/PolynomialGaussianTranslates.lean) · [RealPrincipalSeries.RestrictionToOrthogonal](RestrictionToOrthogonal.lean) · [RealPrincipalSeries.FiniteVectors](FiniteVectors.lean) · [LocalTestFunctions.BlockIntegral](../LocalTestFunctions/BlockIntegral.lean) · [RealPrincipalSeries.Membership](Membership.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [RealPrincipalSeries/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

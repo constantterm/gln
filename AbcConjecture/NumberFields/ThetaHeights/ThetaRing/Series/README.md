@@ -16,17 +16,49 @@ One exit from this directory is [Moment](Moment.lean), imported by [ThetaRing/Va
 
 [Series/Moment](Moment.lean) → [Vanishing/Main](../Vanishing/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Moment.lean](Moment.lean#L122) at line 122
+## Statement of `levelRoot_mem_levelField`
 
-~~~lean
-theorem isThetaSeries_of_mem_momentAlgebra {M : ℕ} (hM : 0 < M) {F : BaseRing g} (hF : F ∈ momentAlgebra g M) :
-~~~
+In this directory, [Series.Moment](Moment.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L26) at line 26
+- $( M : \mathbb{N} )$
 
-~~~lean
-theorem IsThetaSeries.mul {L : Subfield ℂ} {M : ℕ} {F G : BaseRing g} (hF : IsThetaSeries L M F)
-~~~
+The conclusion is
+
+$$
+\mathsf{levelRoot} \thinspace M \in \mathsf{levelField} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelRoot_mem_levelField
+    (M : ℕ) :
+    levelRoot M ∈ levelField M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["Moment"]
+    m2["Moments"]
+    m3["Main"]
+    m4["Rational"]
+    m5["ExpansionTheta"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Series.Product](Product.lean) · [Series.Moment](Moment.lean) · [ThetaRing.Moments](../Moments.lean) · [Vanishing.Main](../Vanishing/Main.lean) · [ThetaRing.Rational](../Rational.lean) · [ThetaRelations.ExpansionTheta](../../ThetaRelations/ExpansionTheta.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fiber | 1 | [Series/Moment](Moment.lean) → [Fiber/Proper](../Fiber/Proper.lean) |
 | Rational.lean | 1 | [Series/Moment](Moment.lean) → [ThetaRing/Rational](../Rational.lean) |
 | Vanishing | 1 | [Series/Moment](Moment.lean) → [Vanishing/Main](../Vanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

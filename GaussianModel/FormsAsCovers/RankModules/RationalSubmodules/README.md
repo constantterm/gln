@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankModules/Kosz
 
 [RationalSubmodules/Main](Main.lean) → [Koszul/SectionAction](../Koszul/SectionAction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `Fits.exists_raises`
 
-~~~lean
-theorem nearly_regular {d : Op k}
-~~~
+In this directory, [RationalSubmodules.LowerPartClosure](LowerPartClosure.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantFormulas.lean](InvariantFormulas.lean#L15) at line 15
+- $( p : 0 \lt w )$
 
-~~~lean
-theorem exists_near (reg : W.Regular M) (hl : l ∈ Set.Icc (1 / 4) 4) (low : ∀ C : W.Good M, -γ ≤ W.tilt l C.obj / σ.rk 0 (W.total M))
-~~~
+The conclusion is
+
+$$
+\exists \eta \gt 0 , \forall \lbrace a \thinspace c : \mathbb{R} \rbrace , c \le a + \eta \to \sigma . \mathsf{Raises} \thinspace \sigma . \mathsf{toSlicing} \thinspace ( P . T \thinspace ( a - c ) ) . \mathsf{obj} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fits.exists_raises
+    (p : 0 < w) :
+    ∃ η > 0, ∀ {a c : ℝ}, c ≤ a + η → σ.Raises σ.toSlicing (P.T (a - c)).obj w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koszul"]
+    m1["LowerPartClosure"]
+    m2["RegularObjects"]
+    m3["CompleteConditions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Heart.Koszul](../Heart/Koszul.lean) · [RationalSubmodules.LowerPartClosure](LowerPartClosure.lean) · [Heart.RegularObjects](../Heart/RegularObjects.lean) · [RationalSubmodules.CompleteConditions](CompleteConditions.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Koszul | 1 | [RationalSubmodules/Main](Main.lean) → [Koszul/SectionAction](../Koszul/SectionAction.lean) |
 | NearlyInvariantSubobjects.lean | 1 | [RationalSubmodules/InvariantFormulas](InvariantFormulas.lean) → [RankModules/NearlyInvariantSubobjects](../NearlyInvariantSubobjects.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

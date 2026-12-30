@@ -16,17 +16,51 @@ One exit from this directory is [WittPolynomials/Elimination](WittPolynomials/El
 
 [WittPolynomials/Elimination](WittPolynomials/Elimination.lean) → [Foundations/LiouvilleRule](../../NumberFields/Foundations/LiouvilleRule.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WittPolynomials/Elimination.lean](WittPolynomials/Elimination.lean#L156) at line 156
+## Statement of `framePoint_eq_zero`
 
-~~~lean
-theorem mem_span_cofactor_degree_le_of_mem_DI {c γ δ : ℝ} {Q R : O K dep} (hQ : Q ∈ dEq p dep K 1 γ) (hR : R ∈ dEq p dep K 1 δ)
-~~~
+In this subtree, [LiouvillePoints.Frame](LiouvillePoints/Frame.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Definitions/RelativeDimension.lean](Definitions/RelativeDimension.lean#L10) at line 10
+$$
+\lbrace s \thinspace t : \mathsf{Blk} \thinspace R . n \to \mathbb{R}_{\ge 0} \rbrace
+$$
 
-~~~lean
-def pointOfZModPoint (p : ℕ) [Fact p.Prime] (K : Type) [CommRing K] {n : ℕ} (z : Pt (ZMod (p ^ n))) : WittPolynomials.Pt p (Fin 7) K :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pnt} \thinspace W \thinspace Z \thinspace y \thinspace s \thinspace t = 0 \leftrightarrow s = 0 \land t = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem framePoint_eq_zero
+    {s t : Blk R.n → ℝ≥0} :
+    pnt W Z y s t = 0 ↔ s = 0 ∧ t = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitStructures"]
+    m1["LiouvillePoints.Frame"]
+    m2["BlockFrames.Basic"]
+    m3["LiouvillePoints.Basic"]
+    m4["LimitStructure"]
+    m5["LiouvilleRule.Frame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Definitions.LimitStructures](Definitions/LimitStructures.lean) · [LiouvillePoints.Frame](LiouvillePoints/Frame.lean) · [BlockFrames.Basic](LiouvillePoints/BlockFrames/Basic.lean) · [LiouvillePoints.Basic](LiouvillePoints/Basic.lean) · [LiouvillePoints.LimitStructure](LiouvillePoints/LimitStructure.lean) · [LiouvilleRule.Frame](../../NumberFields/LiouvilleRule/Frame.lean)
 
 ## Subdirectories
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 167 | [Definitions/RelativeDimension](Definitions/RelativeDimension.lean) → [Foundations/LiouvilleRule](../../NumberFields/Foundations/LiouvilleRule.lean) |
 | AbelianVarieties | 2 | [Lifts/LevelFiltration](ExactJets/Lifts/LevelFiltration.lean) → [JetGap/Part02](../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

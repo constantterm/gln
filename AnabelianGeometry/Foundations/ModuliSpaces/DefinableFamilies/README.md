@@ -16,17 +16,45 @@ One exit from this directory is [OpenSubgroupFixedField](OpenSubgroupFixedField.
 
 [DefinableFamilies/OpenSubgroupFixedField](OpenSubgroupFixedField.lean) → [Specialization/InertiaFixesTower](../../Valuations/Specialization/InertiaFixesTower.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroupFixedField.lean](OpenSubgroupFixedField.lean#L54) at line 54
+## Statement of `exists_pow_ringExpChar_mem_separableClosure`
 
-~~~lean
-theorem finiteDimensional_fixedField_inf_separableClosure (hU : IsOpen (U : Set (A ≃ₐ[L] A))) :
-~~~
+In this directory, [DefinableFamilies.OpenSubgroupMembership](OpenSubgroupMembership.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformizerRoots.lean](UniformizerRoots.lean#L11) at line 11
+- $( x : A )$
 
-~~~lean
-def L4 : Prop := ∀ Φ : Fa, Φ.IsValidFamily → ∀ i (D : Set _), Set.range (Φ.X i).S ⊆ D → ∀ V ∈ D, ∃ t, IsUnif V t ∧
-~~~
+Here $\mathbf{N1}$ denotes `separableClosure`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , x^{\mathsf{ringExpChar}} \thinspace L^{n} \in \mathbf{N1} \thinspace L \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pow_ringExpChar_mem_separableClosure
+    (x : A) :
+    ∃ n : ℕ, x ^ ringExpChar L ^ n ∈ separableClosure L A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupMembership"]
+    m1["OpenSubgroupFixedField"]
+    m2["InertiaFixesTower"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DefinableFamilies.OpenSubgroupMembership](OpenSubgroupMembership.lean) · [DefinableFamilies.OpenSubgroupFixedField](OpenSubgroupFixedField.lean) · [Specialization.InertiaFixesTower](../../Valuations/Specialization/InertiaFixesTower.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Valuations | 3 | [DefinableFamilies/OpenSubgroupFixedField](OpenSubgroupFixedField.lean) → [Specialization/Centre](../../Valuations/Specialization/Centre.lean) |
 | FrobeniusMatching | 2 | [DefinableFamilies/UniformizerRoots](UniformizerRoots.lean) → [FrobeniusMatching/CanonicalElements](../FrobeniusMatching/CanonicalElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [CompactPairing](CompactPairing.lean), imported 
 
 [IdempotentRanks/CompactPairing](CompactPairing.lean) → [FlatSubspaces/Main](../FlatSubspaces/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactPairing.lean](CompactPairing.lean#L66) at line 66
+## Statement of `map_mem_submoduleSet`
 
-~~~lean
-theorem exists_agree {δ : ℝ} (pos : 0 < δ) : ∃ N, ∀ {L : Lin} [Tensor L] {I K : L.Sub Unit} {S : Set Site} {n} (X Y : Fin n → L.Sub Unit), N < n →
-~~~
+In this directory, [IdempotentRanks.MaximisingSubmodule](MaximisingSubmodule.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L48) at line 48
+- $( \sigma : \mathbf{N1} \thinspace L \thinspace L^{\prime} )$
 
-~~~lean
-theorem Alike.inf (closed : SeparablyClosed k) (a : Alike j M.ring P P') (h : M.IsSub j P) (h' : M.IsSub j P') (o : On M.sitesᶜ Q) :
-~~~
+- $( x : X \in \mathsf{subs} \thinspace I \thinspace K \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`.
+
+The conclusion is
+
+$$
+\sigma \thinspace X \in \mathsf{subs} \thinspace ( \sigma \thinspace I ) \thinspace ( \sigma \thinspace K ) \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_submoduleSet
+    (σ : SitedFieldEmbedding L L')
+    (x : X ∈ subs I K S) :
+    σ X ∈ subs (σ I) (σ K) S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactPairing"]
+    m1["MaximisingSubmodule"]
+    m2["SupermodularMaximisers"]
+    m3["SiteRelations"]
+    m4["ClosedField"]
+    m5["ShadowSubmodule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IdempotentRanks.CompactPairing](CompactPairing.lean) · [IdempotentRanks.MaximisingSubmodule](MaximisingSubmodule.lean) · [RichFields.SupermodularMaximisers](../../../MaassForms/RichFields/SupermodularMaximisers.lean) · [RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean) · [IdempotentRanks.ClosedField](ClosedField.lean) · [IdempotentRanks.ShadowSubmodule](ShadowSubmodule.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FlatSubspaces | 1 | [IdempotentRanks/CompactPairing](CompactPairing.lean) → [FlatSubspaces/Main](../FlatSubspaces/Main.lean) |
 | StableRankInvariance.lean | 1 | [IdempotentRanks/Main](Main.lean) → [SheavesAsTuples/StableRankInvariance](../StableRankInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

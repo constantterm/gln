@@ -16,17 +16,48 @@ One exit from this directory is [Generators](Generators.lean), imported by [Rank
 
 [ArtinianLimit/Generators](Generators.lean) → [ObstructionVanishing/ArtinianReduction](../ObstructionVanishing/ArtinianReduction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L9) at line 9
+## Statement of `im_anti`
 
-~~~lean
-theorem exists_gens {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {E : ImagQuad p} (F : Fld E) (n : ℕ)
-~~~
+In this directory, [ArtinianLimit.MittagLeffler](MittagLeffler.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MittagLeffler.lean](MittagLeffler.lean#L229) at line 229
+- $\lbrace k \thinspace j \thinspace j^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_good_of_quot (hu : ∀ i, g (u i) ∈ maximalIdeal C)
-~~~
+- $( \mathsf{hj} : j \le j^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Im} \thinspace g \thinspace N \thinspace s \thinspace K \thinspace l \thinspace k \thinspace j^{\prime} \subseteq \mathsf{Im} \thinspace g \thinspace N \thinspace s \thinspace K \thinspace l \thinspace k \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem im_anti
+    {k j j' : ℕ}
+    (hj : j ≤ j') :
+    Im g N s K l k j' ⊆ Im g N s K l k j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["MittagLeffler"]
+    m2["ClosedConditions"]
+    m3["ArtinianReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.Levels](../../../AllFields/EveryField/RankInduction/Levels.lean) · [ArtinianLimit.MittagLeffler](MittagLeffler.lean) · [Representability.ClosedConditions](../../../AllFields/EveryField/RankInduction/Representability/ClosedConditions.lean) · [ObstructionVanishing.ArtinianReduction](../ObstructionVanishing/ArtinianReduction.lean)
 
 ## Files here
 
@@ -52,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionVanishing | 2 | [ArtinianLimit/Generators](Generators.lean) → [ObstructionVanishing/ArtinianReduction](../ObstructionVanishing/ArtinianReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

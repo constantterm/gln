@@ -16,17 +16,55 @@ One exit from this directory is [RationalAdjunction](RationalAdjunction.lean), i
 
 [EffectiveSharp/RationalAdjunction](RationalAdjunction.lean) → [GenericPoint/RelativeLift](../../HeightInequalities/Effective/GenericPoint/RelativeLift.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalAdjunction.lean](RationalAdjunction.lean#L12) at line 12
+## Statement of `mul_le_of_good`
 
-~~~lean
-def subst {π ι F : Type} [CommRing F] (p : π → F) (f : MvPolynomial (π ⊕ ι) ℤ) : MvPolynomial ι F :=
-~~~
+In a related module on the import path, [GenericPoint.KernelVectorMinors](../../HeightInequalities/Effective/GenericPoint/KernelVectorMinors.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
 
-~~~lean
-def FramesSharpWith (e C : ℕ → ℕ) : Prop :=
-~~~
+- $( \mathsf{hG} : \mathsf{Good} \thinspace G )$
+
+- $( g : \mathbb{N} )$
+
+The conclusion is
+
+$$
+g \cdot ( g + g ) \le G \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_le_of_good
+    {G : ℕ → ℕ}
+    (hG : Good G)
+    (g : ℕ) :
+    g * (g + g) ≤ G g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalAdjunction"]
+    m1["KernelVectorMinors"]
+    m2["Charts"]
+    m3["RelativeLift"]
+    m4["Fibre"]
+    m5["EtaleRelations"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[EffectiveSharp.RationalAdjunction](RationalAdjunction.lean) · [GenericPoint.KernelVectorMinors](../../HeightInequalities/Effective/GenericPoint/KernelVectorMinors.lean) · [EffectiveSharp.Charts](Charts.lean) · [GenericPoint.RelativeLift](../../HeightInequalities/Effective/GenericPoint/RelativeLift.lean) · [TripleExponential.Fibre](../TripleExponential/Fibre.lean) · [GenericPoint.EtaleRelations](../../HeightInequalities/Effective/GenericPoint/EtaleRelations.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Effective | 1 | [EffectiveSharp/Statement](Statement.lean) → [LangVojta/Statement](../Effective/LangVojta/Statement.lean) |
 | SuperellipticCurves | 1 | [EffectiveSharp/Statement](Statement.lean) → [Statements/Family](../../SuperellipticCurves/ExplicitBounds/Statements/Family.lean) |
 | TripleExponential | 1 | [EffectiveSharp/RationalAdjunction](RationalAdjunction.lean) → [TripleExponential/Fibre](../TripleExponential/Fibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

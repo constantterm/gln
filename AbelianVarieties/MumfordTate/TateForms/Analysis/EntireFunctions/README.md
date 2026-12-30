@@ -16,17 +16,53 @@ One exit from this directory is [DenseNonvanishing](DenseNonvanishing.lean), imp
 
 [EntireFunctions/DenseNonvanishing](DenseNonvanishing.lean) → [KleinSystems/BasePoint](../../AbelianVarieties/KleinSystems/BasePoint.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DenseNonvanishing.lean](DenseNonvanishing.lean#L119) at line 119
+## Statement of `exists_real_ne`
 
-~~~lean
-theorem exists_open_dense_eval_ratio_ne_zero {J : Type} {f : J → (Fin g → ℂ) → ℂ} {o : (Fin g → ℂ) → ℂ}
-~~~
+In this directory, [EntireFunctions.ZeroSetNull](ZeroSetNull.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZeroSetNull.lean](ZeroSetNull.lean#L60) at line 60
+- $\lbrace F : ( \mathsf{Fin} \thinspace n \to \mathbb{C} ) \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_real_ne {F : (Fin n → ℂ) → ℂ} (hF : Differentiable ℂ F) (h : ∃ z, F z ≠ 0) :
-~~~
+- $( \mathsf{hF} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace F )$
+
+- $( h : \exists z , F \thinspace z \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x , F \thinspace ( \mathsf{rc} \thinspace x ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_real_ne
+    {F : (Fin n → ℂ) → ℂ}
+    (hF : Differentiable ℂ F)
+    (h : ∃ z, F z ≠ 0) :
+    ∃ x, F (rc x) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ZeroSetNull"]
+    m2["ThetaSystemExistence"]
+    m3["NormalisingFactor"]
+    m4["CauchyEstimate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaSystems.Defs](../../AbelianVarieties/ThetaSystems/Defs.lean) · [EntireFunctions.ZeroSetNull](ZeroSetNull.lean) · [KleinSystems.ThetaSystemExistence](../../AbelianVarieties/KleinSystems/ThetaSystemExistence.lean) · [ThetaSystems.NormalisingFactor](../../AbelianVarieties/ThetaSystems/NormalisingFactor.lean) · [ThetaGrowth.CauchyEstimate](../ThetaGrowth/CauchyEstimate.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 8 | [EntireFunctions/DenseNonvanishing](DenseNonvanishing.lean) → [KleinSystems/BasePoint](../../AbelianVarieties/KleinSystems/BasePoint.lean) |
 | PadicPeriodBound | 2 | [EntireFunctions/DenseNonvanishing](DenseNonvanishing.lean) → [Heights/AbelianHeightProperties](../../../../PadicPeriodBound/HeightLimitLattices/Heights/AbelianHeightProperties.lean) |
 | ThetaGrowth | 2 | [EntireFunctions/TorsionPointProportion](TorsionPointProportion.lean) → [ThetaGrowth/CauchyEstimate](../ThetaGrowth/CauchyEstimate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

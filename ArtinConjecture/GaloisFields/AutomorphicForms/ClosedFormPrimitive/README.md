@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ClosedFormPrimitive/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `kap_inv`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.exBotOf2_holds : ArtinGalois.HarmonicFormComparison.ExBotOf2 := by
-~~~
+In this directory, [ClosedFormPrimitive.MaximalCompact](MaximalCompact.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Differential.lean](Differential.lean#L23) at line 23
+- $( k : \mathsf{xPT} \thinspace D \thinspace j \to \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace D . N ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem key_ceR (ℓ : Module.Dual ℂ ℂ) (x : RamanujanSelberg.G D.K D.N) (Q : Finset (xIx D j)) (hQ : Q.card = n + 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{kap} \thinspace D \thinspace j \thinspace k^{-1} = ( \mathsf{kap} \thinspace D \thinspace j \thinspace k )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kap_inv
+    (k : xPT D j → GL (Fin D.N) ℂ) :
+    kap D j k⁻¹ = (kap D j k)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["MaximalCompact"]
+    m2["FrameForm"]
+    m3["FrameFormClosed"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ClosedFormPrimitive.Coordinates](Coordinates.lean) · [ClosedFormPrimitive.MaximalCompact](MaximalCompact.lean) · [ClosedFormPrimitive.FrameForm](FrameForm.lean) · [ClosedFormPrimitive.FrameFormClosed](FrameFormClosed.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SignLemma | 1 | [ClosedFormPrimitive/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

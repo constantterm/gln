@@ -16,17 +16,52 @@ One exit from this directory is [ExteriorDerivative](ExteriorDerivative.lean), i
 
 [WhitneyForms/ExteriorDerivative](ExteriorDerivative.lean) → [DeRhamTheorem/SurjectivityByWhitneyForms](../../Topology/DeRhamTheorem/SurjectivityByWhitneyForms.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExteriorDerivative.lean](ExteriorDerivative.lean#L84) at line 84
+## Statement of `hermitianActionCLM_apply`
 
-~~~lean
-theorem whitneyFormProperties_holds : WhF := by
-~~~
+In this directory, [WhitneyForms.PartitionAtComponent](PartitionAtComponent.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyFiniteSums.lean](LocallyFiniteSums.lean#L42) at line 42
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem locallyFiniteFormSums_holds : LocallyFiniteFormSums := by
-~~~
+- $( x : X . H )$
+
+Here $\mathbf{N1}$ denotes `hermitianActionCLM`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace X \thinspace g \thinspace x = X . \mathsf{act} \thinspace g \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianActionCLM_apply
+    (g : GL (Fin N) K)
+    (x : X.H) :
+    hermitianActionCLM X g x = X.act g x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PartitionAtComponent"]
+    m2["OnLists"]
+    m3["WhitneyForms"]
+    m4["FormOfCochain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WhitneyForms.Statement](Statement.lean) · [WhitneyForms.PartitionAtComponent](PartitionAtComponent.lean) · [StokesOnSimplices.OnLists](../StokesOnSimplices/OnLists.lean) · [DeRhamDuality.WhitneyForms](../../Statements/DeRhamDuality/WhitneyForms.lean) · [WhitneyForms.FormOfCochain](FormOfCochain.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeWhitneyForms | 4 | [WhitneyForms/KernelChainMap](KernelChainMap.lean) → [RelativeWhitneyForms/SimplexIntegrals](../RelativeWhitneyForms/SimplexIntegrals.lean) |
 | Topology | 3 | [WhitneyForms/ExteriorDerivative](ExteriorDerivative.lean) → [DeRhamTheorem/SurjectivityByWhitneyForms](../../Topology/DeRhamTheorem/SurjectivityByWhitneyForms.lean) |
 | SolubleLayers | 1 | [WhitneyForms/Main](Main.lean) → [CompactSupportClasses/AdaptedPartition](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/AdaptedPartition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

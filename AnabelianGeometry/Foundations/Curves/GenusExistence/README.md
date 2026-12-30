@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ConstantE
 
 [GenusExistence/Main](Main.lean) → [ConstantExtension/GenusInvariance](../ConstantExtension/GenusInvariance.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `exists_riemann_inequality`
 
-~~~lean
-theorem genusEx_holds : FunctionFieldHasGenus := by
-~~~
+In this directory, [GenusExistence.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearIndependence.lean](LinearIndependence.lean#L79) at line 79
+- $\lbrace \mathsf{ka} \thinspace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem up_mem (hK : IsFunField ka K) (D : HDiv ka K) (f : K) (hf : f ∈ LSp D) :
-~~~
+- $[ \mathsf{Field} \thinspace \mathsf{ka} ]$
+
+- $[ \mathsf{Finite} \thinspace \mathsf{ka} ]$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathsf{ka} \thinspace K ]$
+
+- $( \mathsf{hK} : \mathsf{IsFunField} \thinspace \mathsf{ka} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists \mathsf{g0} : \mathbb{Z} , \forall D : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K , \mathbf{N1} \thinspace \mathsf{ka} \thinspace ( \mathsf{LSp} \thinspace D ) \land D . \mathsf{deg} + 1 - \mathsf{g0} \le ( \mathsf{Module} . \mathsf{finrank} \thinspace \mathsf{ka} \thinspace ( \mathsf{LSp} \thinspace D ) : \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_riemann_inequality
+    {ka K : Type}
+    [Field ka]
+    [Finite ka]
+    [Field K]
+    [Algebra ka K]
+    (hK : IsFunField ka K) :
+    ∃ g0 : ℤ, ∀ D : HDiv ka K, FiniteDimensional ka (LSp D) ∧ D.deg + 1 - g0 ≤ (Module.finrank ka (LSp D) : ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearIndependence"]
+    m1["Main"]
+    m2["DegreeOfPlaces"]
+    m3["BasicProperties"]
+    m4["GenusInvariance"]
+    m5["FromModEll"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusExistence.LinearIndependence](LinearIndependence.lean) · [GenusExistence.Main](Main.lean) · [LPolynomialDegree.DegreeOfPlaces](../../LFunctions/LPolynomialDegree/DegreeOfPlaces.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [ConstantExtension.GenusInvariance](../ConstantExtension/GenusInvariance.lean) · [ModEllCongruence.FromModEll](../../LFunctions/ModEllCongruence/FromModEll.lean)
 
 ## Files here
 
@@ -57,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConstantExtension | 1 | [GenusExistence/Main](Main.lean) → [ConstantExtension/GenusInvariance](../ConstantExtension/GenusInvariance.lean) |
 | LFunctions | 1 | [GenusExistence/Main](Main.lean) → [ModEllCongruence/FromModEll](../../LFunctions/ModEllCongruence/FromModEll.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

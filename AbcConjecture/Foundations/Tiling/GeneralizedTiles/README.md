@@ -16,17 +16,45 @@ One exit from this directory is [DirectSum](DirectSum.lean), imported by [Founda
 
 [GeneralizedTiles/DirectSum](DirectSum.lean) → [Tiling/TileLimitContext](../TileLimitContext.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectSum.lean](DirectSum.lean#L95) at line 95
+## Statement of `who_mem_ends_iff_eq_none`
 
-~~~lean
-theorem eventually_stages (j₀ : ℕ) : ∀ᶠ p in stages, 0 < p.1 ∧ j₀ ≤ p.2 := by
-~~~
+In this directory, [GeneralizedTiles.EvenCover](EvenCover.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TermMaps.lean](TermMaps.lean#L179) at line 179
+- $\lbrace q : \mathsf{Option} \thinspace ( \kappa \times E ) \rbrace$
 
-~~~lean
-theorem val_cat (h0 : ∃ u, N.c u ≠ 0) (w : N.X → ℝ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{viewParty} \thinspace q \in \mathsf{ends} \thinspace E \leftrightarrow q = \mathsf{none}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem who_mem_ends_iff_eq_none
+    {q : Option (κ × E)} :
+    viewParty q ∈ ends E ↔ q = none
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["EvenCover"]
+    m2["UnitTensorValues"]
+    m3["UnitTensorProducts"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GeneralizedTiles.Basic](Basic.lean) · [GeneralizedTiles.EvenCover](EvenCover.lean) · [GeneralizedTiles.UnitTensorValues](UnitTensorValues.lean) · [GeneralizedTiles.UnitTensorProducts](UnitTensorProducts.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TileLaws | 3 | [GeneralizedTiles/DirectSum](DirectSum.lean) → [TileLaws/Limit](../TileLaws/Limit.lean) |
 | TileLimitContext.lean | 1 | [GeneralizedTiles/DirectSum](DirectSum.lean) → [Tiling/TileLimitContext](../TileLimitContext.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Complements/Line
 
 [GaloisRepresentations/Main](Main.lean) → [LinearMethod/Assembly](../Assembly.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `l61`
 
-~~~lean
-theorem whole_system_tie_map_algebraMap (hF : Main.FamilyTheorems) (h2 : Main.PartB2 Δ) (𝔰 : Fam.Source B) (hV : (𝔰.values M.setting.basic).Laws) {ρ} (hρ : R.IsRho M.Y ρ) (t b : Bool) :
-~~~
+In this directory, [GaloisRepresentations.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerBranch.lean](EulerBranch.lean#L25) at line 25
+- $( \mathsf{hF} : \mathsf{Main} . \mathsf{FamilyTheorems} )$
 
-~~~lean
-theorem euler_branch (b) {w} (n : w ∉ M.setting.pR) {φ : M.setting.GK} (hφ : w.IsFrob M.setting.K φ) : (M.lims hF).forms.Euler (br M.setting b) w
-~~~
+- $( \mathsf{h2} : \mathsf{Main} . \mathsf{PartB2} \thinspace \Delta )$
+
+The conclusion is
+
+$$
+R . \mathsf{HasRho} \thinspace M . Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l61
+    (hF : Main.FamilyTheorems)
+    (h2 : Main.PartB2 Δ) :
+    R.HasRho M.Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerBranch"]
+    m1["Galois<br/>Representations.Main"]
+    m2["SliceHypotheses"]
+    m3["Laws"]
+    m4["Assembly"]
+    m5["FixedPrimes.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisRepresentations.EulerBranch](EulerBranch.lean) · [GaloisRepresentations.Main](Main.lean) · [GaloisRepresentations.SliceHypotheses](SliceHypotheses.lean) · [Families.Laws](../Families/Laws.lean) · [LinearMethod.Assembly](../Assembly.lean) · [FixedPrimes.Main](../FixedPrimes/Main.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystalline | 2 | [GaloisRepresentations/EulerBranch](EulerBranch.lean) → [RootTower/LayerZeta](../Crystalline/RootTower/LayerZeta.lean) |
 | FixedPrimes | 2 | [GaloisRepresentations/EulerBranch](EulerBranch.lean) → [FixedPrimes/Main](../FixedPrimes/Main.lean) |
 | Assembly.lean | 1 | [GaloisRepresentations/Main](Main.lean) → [LinearMethod/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [NormalisedPolygon](NormalisedPolygon.lean), imp
 
 [TwistedTruncation/NormalisedPolygon](NormalisedPolygon.lean) → [TwistedAssembly/Main](../TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalisedPolygon.lean](NormalisedPolygon.lean#L290) at line 290
+## Statement of `exists_break`
 
-~~~lean
-theorem truncationInvariantCompactSupport_holds : TruncationInvariantCompactSupport := by
-~~~
+In this directory, [TwistedTruncation.PolygonInvariance](PolygonInvariance.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L1888) at line 1888
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem truncatedIntegralAsymptConstant' : TruncatedIntegralAsymptConstOneRate := truncatedIntegralAsymptConst_of_unfolding leviIntegrationByPartsTsupport_holds leviUnfolding_holds cts iwm
-~~~
+- $( h : \mathsf{bk} \thinspace I \thinspace b \lt \mathsf{bk} \thinspace I \thinspace a )$
+
+The conclusion is
+
+$$
+\exists j \in I , ( b : \mathbb{N} ) \lt j \land j \le ( a : \mathbb{N} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_break
+    {a b : Fin N}
+    (h : bk I b < bk I a) :
+    ∃ j ∈ I, (b : ℕ) < j ∧ j ≤ (a : ℕ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolygonsAlongFlow"]
+    m1["PolygonInvariance"]
+    m2["Compactness"]
+    m3["PolygonDifferentiability"]
+    m4["ChainMapBound"]
+    m5["LeviProjection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedTruncation.PolygonsAlongFlow](PolygonsAlongFlow.lean) · [TwistedTruncation.PolygonInvariance](PolygonInvariance.lean) · [AdelicLatticeDegree.Compactness](../../Lattices/AdelicLatticeDegree/Compactness.lean) · [TwistedTruncation.PolygonDifferentiability](PolygonDifferentiability.lean) · [TwistedTruncation.ChainMapBound](ChainMapBound.lean) · [TwistedTruncation.LeviProjection](LeviProjection.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeneralisedEigenfunctions | 4 | [TwistedTruncation/AdelicInvolution](AdelicInvolution.lean) → [GeneralisedEigenfunctions/PointwiseOperators](../GeneralisedEigenfunctions/PointwiseOperators.lean) |
 | Reciprocity | 4 | [TwistedTruncation/AdelicInvolution](AdelicInvolution.lean) → [GeneralLinearCohomology/CuspHeights](../../../../Reciprocity/RegularWeight/AutomorphicForms/GeneralLinearCohomology/CuspHeights.lean) |
 | TwistedAssembly | 4 | [TwistedTruncation/Main](Main.lean) → [TwistedAssembly/Main](../TwistedAssembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

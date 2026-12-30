@@ -16,17 +16,47 @@ One exit from this directory is [Tangent](Tangent.lean), imported by [Ladder/Sym
 
 [Family/Tangent](Tangent.lean) → [SymbolVanishing/CentralTwistLift](../../Ladder/SymbolVanishing/CentralTwistLift.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tangent.lean](Tangent.lean#L188) at line 188
+## Statement of `pair_fst`
 
-~~~lean
-theorem tangentDim_fibre (hS : S.Full) (deep : S.IsDeep) (std : b.ψ = 0) (sep : ∀ w ∈ S.primes, Deep w → Injective fun i => z.pt.χ i (frob w))
-~~~
+In this directory, [Family.Construction](Construction.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L270) at line 270
+- $( \kappa )$
 
-~~~lean
-theorem exists_up (fam : σ.Family b) (U : e.Up e') : ∃ (fam' : σ'.Family b) (h : fam'.A →+* fam.A), IsLocalHom h ∧ fam'.P.map h = fam.P ∧
-~~~
+The conclusion is
+
+$$
+( \mathsf{pair} \thinspace \sigma \thinspace \kappa ) . \mathsf{fst} = ( \mathsf{low} \thinspace \sigma ) . \mathsf{pull} \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_fst
+    (κ) :
+    (pair σ κ).fst = (low σ).pull κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["XiFunction"]
+    m1["Construction"]
+    m2["MemLp"]
+    m3["Sheet"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Family.XiFunction](XiFunction.lean) · [Family.Construction](Construction.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Continuation.Sheet](../Sheet.lean) · [Family.Existence](Existence.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 1 | [Family/XiFunction](XiFunction.lean) → [Crossing/TripleProduct](../Crossing/TripleProduct.lean) |
 | EveryField | 1 | [Family/XiFunction](XiFunction.lean) → [Sheet/XiMeasure](../../../EveryField/BlockStep/Sheet/XiMeasure.lean) |
 | Ladder | 1 | [Family/Tangent](Tangent.lean) → [SymbolVanishing/CentralTwistLift](../../Ladder/SymbolVanishing/CentralTwistLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [JetFunctionals](JetFunctionals.lean), imported 
 
 [CuspsJetsWeights/JetFunctionals](JetFunctionals.lean) → [IntegralWeights/JetFunctionals](../../AllJets/IntegralWeights/JetFunctionals.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetFunctionals.lean](JetFunctionals.lean#L60) at line 60
+## Statement of `action_map_mul`
 
-~~~lean
-theorem spd_jets_inter_of_PP_eq_zero (hF : PolyDifferenceFiniteDim p) (hG : GaloisActionStep p) (hL : DirectionalLeibnizRule p) (hQ : BidegreeSpanBasicFacts p) (hC : Ctx p ρ)
-~~~
+In this directory, [CuspsJetsWeights.JetFunctionals](JetFunctionals.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspDifference.lean](CuspDifference.lean#L27) at line 27
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem cuspDifferenceLowersWeight_of_jetSpacesBasicFacts (hZ : JetSpacesBasicFacts p) : CuspProperties p := by
-~~~
+- $( y \thinspace z : F )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`.
+
+The conclusion is
+
+$$
+\mathsf{ac} \thinspace p \thinspace \rho \thinspace \sigma \thinspace ( y \cdot z ) = \mathsf{ac} \thinspace p \thinspace \rho \thinspace \sigma \thinspace y \cdot \mathsf{ac} \thinspace p \thinspace \rho \thinspace \sigma \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem action_map_mul
+    (σ : padicInertiaSubgroup p)
+    (y z : F) :
+    ac p ρ σ (y * z) = ac p ρ σ y * ac p ρ σ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisStability"]
+    m1["CuspsJetsWeights.<br/>JetFunctionals"]
+    m2["DualityStatements"]
+    m3["CuspDifference"]
+    m4["HomologyWeights"]
+    m5["IntegralWeights.<br/>JetFunctionals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModuleJets.GaloisStability](../../ClosedSurfaceGroups/ModuleJets/GaloisStability.lean) · [CuspsJetsWeights.JetFunctionals](JetFunctionals.lean) · [FirstOrderJets.DualityStatements](../DualityStatements.lean) · [CuspsJetsWeights.CuspDifference](CuspDifference.lean) · [CuspsJetsWeights.HomologyWeights](HomologyWeights.lean) · [IntegralWeights.JetFunctionals](../../AllJets/IntegralWeights/JetFunctionals.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InnerNilpotentPart | 3 | [CuspsJetsWeights/CuspDifference](CuspDifference.lean) → [DerivativeBasics/FreeGroupCocycles](../../InnerNilpotentPart/DerivativeBasics/FreeGroupCocycles.lean) |
 | AtEveryPrime | 2 | [CuspsJetsWeights/JetFunctionals](JetFunctionals.lean) → [CuspsJetsWeights/JetFunctionals](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/CuspsJetsWeights/JetFunctionals.lean) |
 | CrossedHomomorphisms | 1 | [CuspsJetsWeights/JetFunctionals](JetFunctionals.lean) → [CrossedHomomorphisms/Main](../CrossedHomomorphisms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

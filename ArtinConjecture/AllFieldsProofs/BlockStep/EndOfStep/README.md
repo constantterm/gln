@@ -16,17 +16,68 @@ One exit from this directory is [DiscFaceFiniteness](DiscFaceFiniteness.lean), i
 
 [EndOfStep/DiscFaceFiniteness](DiscFaceFiniteness.lean) → [BlockStep/FiniteEnds](../../../AllFields/EveryField/BlockStep/FiniteEnds.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiscFaceFiniteness.lean](DiscFaceFiniteness.lean#L18) at line 18
+## Statement of `exists_endPart`
 
-~~~lean
-theorem betti_kernel_discRestriction (P : Step C 𝔯 n M) (𝔡 : Disc C 𝔯 𝔒) (disc : IsUnit (P.at_ 𝔡.f).disc) (b : Bool) :
-~~~
+In this directory, [EndOfStep.RestrictionToEnd](RestrictionToEnd.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaceBettiNumbers.lean](FaceBettiNumbers.lean#L10) at line 10
+- $( \mathsf{lev} : \mathsf{IsLev} \thinspace p \thinspace S )$
 
-~~~lean
-theorem face_betti (l : ArtinAllFields.Pat.IsLim StageUltrafilter₃ x) [NeZero n] [NeZero n'] {y : Datum (n + n') (StageRingProduct R) S} {y₁ : Datum n (StageRingProduct R) S} {y₂ : Datum n' (StageRingPr…
-~~~
+- $( \mathsf{pos} : n \ne 0 )$
+
+- $( \mathsf{pos}^{\prime} : n^{\prime} \ne 0 )$
+
+- $( \mathsf{ind} : \mathsf{IndCl} \thinspace X \thinspace S \thinspace \pi )$
+
+- $( b )$
+
+- $\lbrace s \thinspace f \rbrace$
+
+- $( \mathsf{ne} : s \ne [ ] )$
+
+- $( \mathsf{hf} : f \in ( \mathsf{ends} \thinspace X \thinspace S \thinspace \pi \thinspace E ) . \mathsf{sub} \thinspace s )$
+
+The conclusion is
+
+$$
+\exists f^{\prime} \in ( \mathsf{endPart} \thinspace X \thinspace S \thinspace b \thinspace \pi ) . \mathsf{sub} \thinspace s , \forall a \in X . \mathsf{alive} \thinspace ( X . \mathsf{allow} \thinspace S \thinspace ( \mathsf{types} \thinspace n \thinspace n^{\prime} \thinspace \lbrace b \rbrace ) ) \thinspace s , f^{\prime} \thinspace a = f \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_endPart
+    (lev : IsLev p S)
+    (pos : n ≠ 0)
+    (pos' : n' ≠ 0)
+    (ind : IndCl X S π)
+    (b)
+    {s f}
+    (ne : s ≠ [])
+    (hf : f ∈ (ends X S π E).sub s) :
+    ∃ f' ∈ (endPart X S b π).sub s, ∀ a ∈ X.alive (X.allow S (types n n' {b})) s, f' a = f a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackSplitting"]
+    m1["RestrictionToEnd"]
+    m2["TotalComplex"]
+    m3["ParabolicGroup"]
+    m4["SplitRestrictions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EndOfStep.PullbackSplitting](PullbackSplitting.lean) · [EndOfStep.RestrictionToEnd](RestrictionToEnd.lean) · [PatchedComplexes.TotalComplex](../../../AllFields/EveryField/PatchedComplexes/TotalComplex.lean) · [ParabolicInduction.ParabolicGroup](../../../AllFields/EveryField/PatchedComplexes/ParabolicInduction/ParabolicGroup.lean) · [EndOfStep.SplitRestrictions](SplitRestrictions.lean)
 
 ## Subdirectories
 
@@ -66,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [EndOfStep/DiscFaceFiniteness](DiscFaceFiniteness.lean) → [BlockStep/FiniteEnds](../../../AllFields/EveryField/BlockStep/FiniteEnds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

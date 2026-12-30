@@ -16,17 +16,49 @@ One exit from this directory is [DigitCone](DigitCone.lean), imported by [PadicP
 
 [WindowJets/DigitCone](DigitCone.lean) → [JetGap/Part02](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DigitCone.lean](DigitCone.lean#L135) at line 135
+## Statement of `sh_one`
 
-~~~lean
-theorem low_box_rest (hd : ∀ l ∈ Λ, ∀ l' ∈ Λ, l < l' → hi η l ≤ lo η l') :
-~~~
+In this directory, [WindowJets.Shear](Shear.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $\lbrace x \thinspace y : \mathbf{N1} \thinspace W \thinspace n \rbrace$
 
-~~~lean
-def comb₁ (T : ∀ l : Λ, Window D n η l) (a : Λ × Fin n → ℝ≥0) : UniformVariablePoint W n := fun E =>
-~~~
+Here $\mathbf{N1}$ denotes `UniformVariablePoint`.
+
+The conclusion is
+
+$$
+\mathsf{Sh} \thinspace 1 \thinspace x \thinspace y \leftrightarrow \mathsf{ShiftLe} \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_one
+    {x y : UniformVariablePoint W n} :
+    Sh 1 x y ↔ ShiftLe x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatCone"]
+    m1["Shear"]
+    m2["ProductOfCones"]
+    m3["ProfileIntegrals"]
+    m4["ShearCommutators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WindowJets.FlatCone](FlatCone.lean) · [WindowJets.Shear](Shear.lean) · [WindowJets.ProductOfCones](ProductOfCones.lean) · [ExactJets.ProfileIntegrals](../../WittJets/ExactJets/ProfileIntegrals.lean) · [JetProjection.ShearCommutators](../../WittJets/ExactJets/JetProjection/ShearCommutators.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittJets | 6 | [WindowJets/ProductOfCones](ProductOfCones.lean) → [ExactJets/Cone](../../WittJets/ExactJets/Cone.lean) |
 | FlatCone.lean | 2 | [WindowJets/Defs](Defs.lean) → [JetTheory/FlatCone](../FlatCone.lean) |
 | AbelianVarieties | 1 | [WindowJets/DigitCone](DigitCone.lean) → [JetGap/Part02](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [JacobianIdentityComponentGeometricallyConnected
 
 [AlgebraicGroupStructure/JacobianIdentityComponentGeometricallyConnected](JacobianIdentityComponentGeometricallyConnected.lean) → [GroupSchemes/KernelAndImage](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/KernelAndImage.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianIdentityComponentGeometricallyConnected.lean](JacobianIdentityComponentGeometricallyConnected.lean#L760) at line 760
+## Statement of `basicOpen_eq_top_iff`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [AlgebraicGroupStructure.JacobianAffineOfFaithfulRepresentation](JacobianAffineOfFaithfulRepresentation.lean#L1127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianSmoothIdentityComponentPerfectField.lean](JacobianSmoothIdentityComponentPerfectField.lean#L321) at line 321
+- $( s : \Gamma ( X , \top ) )$
 
-~~~lean
-theorem solution
-~~~
+The conclusion is
+
+$$
+X . \mathsf{basicOpen} \thinspace s = \top \leftrightarrow \mathsf{IsUnit} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem basicOpen_eq_top_iff
+    (s : Γ(X, ⊤)) :
+    X.basicOpen s = ⊤ ↔ IsUnit s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["JacobianAffineOf<br/>FaithfulRepresentation"]
+    m2["RelativeGroup<br/>LawBaseChange"]
+    m3["OpenCommand"]
+    m4["JacobianAffine<br/>OfFixedPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [AlgebraicGroupStructure.JacobianAffineOfFaithfulRepresentation](JacobianAffineOfFaithfulRepresentation.lean) · [GoodReductionJacobian.RelativeGroupLawBaseChange](../../../Definitions/GoodReductionJacobian/RelativeGroupLawBaseChange.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [PartialActions.JacobianAffineOfFixedPoint](../PartialActions/JacobianAffineOfFixedPoint.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PartialActions | 8 | [AlgebraicGroupStructure/JacobianAffineOfFaithfulRepresentation](JacobianAffineOfFaithfulRepresentation.lean) → [PartialActions/JacobianAffineOfFixedPoint](../PartialActions/JacobianAffineOfFixedPoint.lean) |
 | Motives | 5 | [AlgebraicGroupStructure/JacobianIdentityComponentGeometricallyConnected](JacobianIdentityComponentGeometricallyConnected.lean) → [NeronOggShafarevich/HenselianCase](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/HenselianCase.lean) |
 | Results | 4 | [AlgebraicGroupStructure/JacobianAffineNeighbourhoodOfFiniteSet](JacobianAffineNeighbourhoodOfFiniteSet.lean) → [GroupSchemes/QuotientIsogenyRank](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/QuotientIsogenyRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

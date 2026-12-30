@@ -16,17 +16,49 @@ One exit from this directory is [RankComparison](RankComparison.lean), imported 
 
 [FamilyThroughBasePoint/RankComparison](RankComparison.lean) → [FamilyThroughPoint/ExistenceUniqueness](../../Families/FamilyThroughPoint/ExistenceUniqueness.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankComparison.lean](RankComparison.lean#L12) at line 12
+## Statement of `N_pos`
 
-~~~lean
-def FamilyRankConstancy : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H : Type) (C : Cx D c H), C.FamilyComplexHypotheses → D.SatisfiesStandingConditions → D.IsGal →
-~~~
+In a related module on the import path, [FamilyThroughPoint.LimitPoint](../../Families/FamilyThroughPoint/LimitPoint.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parts.lean](Parts.lean#L10) at line 10
+- $( D : \mathsf{Datum} \thinspace B )$
 
-~~~lean
-def IsLocalFiniteAnchorFamily (C : Cx D c H) (χ0 : Arith D) (φ0 : RamanujanSelberg.G D.K D.N → ℂ) (Z : Cmp D c) : Prop :=
-~~~
+The conclusion is
+
+$$
+0 \lt D . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem N_pos
+    (D : Datum B) :
+    0 < D.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankComparison"]
+    m1["LimitPoint"]
+    m2["Parts"]
+    m3["IntermediateStatements"]
+    m4["FinitenessAndEtale"]
+    m5["ExistenceUniqueness"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[FamilyThroughBasePoint.RankComparison](RankComparison.lean) · [FamilyThroughPoint.LimitPoint](../../Families/FamilyThroughPoint/LimitPoint.lean) · [FamilyThroughBasePoint.Parts](Parts.lean) · [Statements.IntermediateStatements](../../Families/Statements/IntermediateStatements.lean) · [EtaleLocalStructure.FinitenessAndEtale](../EtaleLocalStructure/FinitenessAndEtale.lean) · [FamilyThroughPoint.ExistenceUniqueness](../../Families/FamilyThroughPoint/ExistenceUniqueness.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 14 | [FamilyThroughBasePoint/Parts](Parts.lean) → [FamilyThroughPoint/Assembly](../../Families/FamilyThroughPoint/Assembly.lean) |
 | Algebra | 1 | [FamilyThroughBasePoint/RankComparison](RankComparison.lean) → [EtaleAlgebras/LocallyDomain](../../Algebra/EtaleAlgebras/LocallyDomain.lean) |
 | Parts | 1 | [FamilyThroughBasePoint/Parts](Parts.lean) → [Parts/Part11](../../Parts/Part11.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

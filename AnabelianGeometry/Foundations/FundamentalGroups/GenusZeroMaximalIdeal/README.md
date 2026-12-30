@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [Famili
 
 [GenusZeroMaximalIdeal/Statement](Statement.lean) → [CurveModels/PositiveGenusReduction](../../Families/CurveModels/PositiveGenusReduction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L139) at line 139
+## Statement of `mem_unionSubring`
 
-~~~lean
-theorem block (p l : ℕ) (Km : ℕ → IntermediateField K (Cl K)) (hU : I.PlacesUnbounded) (h2 : I.O2)
-~~~
+In this directory, [GenusZeroMaximalIdeal.Statement](Statement.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesOverPoints.lean](PlacesOverPoints.lean#L56) at line 56
+- $( \mathsf{h3} : I . \mathsf{O3} )$
 
-~~~lean
-theorem plC_tPl (θ : k ≃+* k) (V : HPlace k (RatFunc k)) :
-~~~
+- $\lbrace \mathsf{ta} : I . U \to \mathsf{Cl} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{ta} \in I . \mathsf{UnionSubring} \leftrightarrow \exists m , \mathsf{ta} \in I . \mathsf{DF} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unionSubring
+    (h3 : I.O3)
+    {ta : I.U → Cl K} :
+    ta ∈ I.UnionSubring ↔ ∃ m, ta ∈ I.DF m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["Statement"]
+    m2["GeneratorPermutation"]
+    m3["GaloisAction"]
+    m4["PositiveGenusReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [GenusZeroMaximalIdeal.Statement](Statement.lean) · [GenusZeroMaximalIdeal.GeneratorPermutation](GeneratorPermutation.lean) · [GenusZeroMaximalIdeal.GaloisAction](GaloisAction.lean) · [CurveModels.PositiveGenusReduction](../../Families/CurveModels/PositiveGenusReduction.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [GenusZeroMaximalIdeal/Statement](Statement.lean) → [CurveModels/PositiveGenusReduction](../../Families/CurveModels/PositiveGenusReduction.lean) |
 | GenusZero | 1 | [GenusZeroMaximalIdeal/PlacesOverPoints](PlacesOverPoints.lean) → [GenusZero/CuspGroupInvariance](../GenusZero/CuspGroupInvariance.lean) |
 | Statements | 1 | [GenusZeroMaximalIdeal/Statement](Statement.lean) → [MarkedCurves/GenusZeroFrame](../../Statements/MarkedCurves/GenusZeroFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

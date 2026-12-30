@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [SmallPlaceValues/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `contEmbeddingEquiv_apply`
 
-~~~lean
-theorem ArtinGalois.Fam.HeckeValueAtP.n_join_holds : ArtinGalois.Fam.HeckeValueAtP.N_join := ArtinGaloisProofs.HeckeValueAtP.join
-~~~
+In this directory, [SmallPlaceValues.EmbeddingMatching](EmbeddingMatching.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weights.lean](Weights.lean#L14) at line 14
+- $( A : \mathsf{Fld} )$
 
-~~~lean
-theorem ArtinGalois.Fam.HeckeValueAtP.sumSmall_holds : ArtinGalois.Fam.HeckeValueAtP.SumSmall := by
-~~~
+- $[ \mathsf{NumberField} \thinspace A ]$
+
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace A )$
+
+- $( \sigma : \mathbf{N2} \thinspace A \thinspace v \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `CompletionContinuousEmbedding`, $\mathbf{N3}$ denotes `contEmbeddingEquiv`, $\mathbf{N4}$ denotes `restrictCompletionEmbedding`.
+
+The conclusion is
+
+$$
+( \mathbf{N3} \thinspace A \thinspace v \thinspace \sigma ) . 1 = \mathbf{N4} \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem contEmbeddingEquiv_apply
+    (A : Fld)
+    [NumberField A]
+    (v : RamanujanSelberg.Pl A)
+    (σ : CompletionContinuousEmbedding A v p) :
+    (contEmbeddingEquiv A v σ).1 = restrictCompletionEmbedding σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingCount"]
+    m1["EmbeddingMatching"]
+    m2["SmallEmbeddings"]
+    m3["WeightSum"]
+    m4["HypothesisFreePart"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FormBaseChange.EmbeddingCount](../../Families/FormBaseChange/EmbeddingCount.lean) · [SmallPlaceValues.EmbeddingMatching](EmbeddingMatching.lean) · [SmallPlaceValues.SmallEmbeddings](SmallEmbeddings.lean) · [SmallPlaceValues.WeightSum](WeightSum.lean) · [HidaFamilies.HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [SmallPlaceValues/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | AlgebraicHeckeCharacters | 1 | [SmallPlaceValues/Statement](Statement.lean) → [AlgebraicHeckeCharacters/ValueStatement](../AlgebraicHeckeCharacters/ValueStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

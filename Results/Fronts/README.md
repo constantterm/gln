@@ -16,17 +16,44 @@ One exit from this directory is [EigenvalueOneQuarter](EigenvalueOneQuarter.lean
 
 [Fronts/EigenvalueOneQuarter](EigenvalueOneQuarter.lean) → [MaassForms/Main](../Clauses/AutomorphicForms/MaassForms/Main.lean) → [MaassForms/ComplementsMain](../Clauses/AutomorphicForms/MaassForms/ComplementsMain.lean) → [Results/Main](../Main.lean) → [Results/All](../All.lean)
 
-From [EigenvalueOneQuarter.lean](EigenvalueOneQuarter.lean#L24) at line 24
+## Statement of `reciprocity_everyField_and_pureOverEveryField`
 
-~~~lean
-theorem galois_representations : _root_.FiniteCoverTheory.Statement.GaloisRepresentations := _root_.FiniteCoverTheory.Main.galois_representations
-~~~
+In this directory, [Fronts.TransfersAndConsequences](TransfersAndConsequences.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [TransfersAndConsequences.lean](TransfersAndConsequences.lean#L36) at line 36
+Here $\mathbf{N1}$ denotes `ReciprocityAllWeights`, $\mathbf{N2}$ denotes `PureOverEveryField`.
 
-~~~lean
-theorem weight_monodromy_of_geometric : ReciprocityAllWeights.WeightMonodromy₂.WeightMonodromy := ReciprocityAllWeights.MainTheorems₅.galois.1.2.1
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{EveryField} \land \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reciprocity_everyField_and_pureOverEveryField :
+    ReciprocityAllWeights.EveryField ∧ ReciprocityAllWeights.PureOverEveryField
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllTransferTheorems"]
+    m1["TransfersAndConsequences"]
+    m2["PeriodRingsAndGalois"]
+    m3["CombinedTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MainTheorems.AllTransferTheorems](../../Reciprocity/AllWeights/Assembly/MainTheorems/AllTransferTheorems.lean) · [Fronts.TransfersAndConsequences](TransfersAndConsequences.lean) · [MainTheorems.PeriodRingsAndGalois](../../Reciprocity/AllWeights/Assembly/MainTheorems/PeriodRingsAndGalois.lean) · [RankTwo.CombinedTheorems](../../GaussianModel/RankTwo/CombinedTheorems.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Clauses | 1 | [Fronts/EigenvalueOneQuarter](EigenvalueOneQuarter.lean) → [MaassForms/Main](../Clauses/AutomorphicForms/MaassForms/Main.lean) |
 | GaussianModel | 1 | [Fronts/TransfersAndConsequences](TransfersAndConsequences.lean) → [RankTwo/CombinedTheorems](../../GaussianModel/RankTwo/CombinedTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

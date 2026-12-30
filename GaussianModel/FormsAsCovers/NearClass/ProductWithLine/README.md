@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [CuspFormClass/Li
 
 [ProductWithLine/Main](Main.lean) → [Line/Tower](../../FormsAtInfinity/CuspFormClass/Line/Tower.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `exists_pairVal`
 
-~~~lean
-theorem exists_module (d : ℕ) : ∃ (L : ℝ) (s : RamanujanBound.Scale (d + 1 + 1)), s.b₀ = 0 ∧ ∀ {K P κ : Type} [OpField K] [Algebra ℚ K] [Meets d P] [Countable κ]
-~~~
+In this directory, [ProductWithLine.Slices](Slices.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Volumes.lean](Volumes.lean#L27) at line 27
+- $( G : \mathsf{Val} \thinspace ( E \times \mathbb{Q} ) )$
 
-~~~lean
-theorem hilbert_pt (dom : H.1 ∘ Prod.fst ∈ Space.under H') {V : PolyFun (Space.under H)} {V' : PolyFun (Space.under H')}
-~~~
+The conclusion is
+
+$$
+\exists G^{\prime} \thinspace \upsilon , \mathsf{pairVal} \thinspace G^{\prime} \thinspace \upsilon = G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pairVal
+    (G : Val (E × ℚ)) :
+    ∃ G' υ, pairVal G' υ = G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Slices"]
+    m2["Tower"]
+    m3["InverseImage"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProductWithLine.Defs](Defs.lean) · [ProductWithLine.Slices](Slices.lean) · [ProductWithLine.Tower](Tower.lean) · [ProductWithLine.InverseImage](InverseImage.lean) · [ProductWithLine.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 7 | [ProductWithLine/InverseImage](InverseImage.lean) → [Model/DirectImage](../../MainTheorem/Model/DirectImage.lean) |
 | FormsAtInfinity | 2 | [ProductWithLine/Main](Main.lean) → [Line/Tower](../../FormsAtInfinity/CuspFormClass/Line/Tower.lean) |
 | InverseImage | 1 | [ProductWithLine/Defs](Defs.lean) → [InverseImage/Defs](../InverseImage/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

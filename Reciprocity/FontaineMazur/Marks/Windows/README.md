@@ -16,17 +16,53 @@ One exit from this directory is [Galois](Galois.lean), imported by [FontaineMazu
 
 [Windows/Galois](Galois.lean) → [Marks/ModelWindows](../ModelWindows.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Galois.lean](Galois.lean#L123) at line 123
+## Statement of `single_small`
 
-~~~lean
-theorem exists_windows [IsGalois ℚ F] (A : FiltrationCone F) {N : ℕ} (hN : N ≠ 0) :
-~~~
+In this directory, [Windows.Sheets](Sheets.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Halving.lean](Halving.lean#L294) at line 294
+- $( k^{\prime} : \kappa )$
 
-~~~lean
-theorem sharp_height (B : ℕ) (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ l > 0,
-~~~
+- $( \mu : \mathbb{R} )$
+
+- $( \mathsf{lt} : \mu \gt l )$
+
+The conclusion is
+
+$$
+( ( \mathsf{Pi} . \mathsf{single} \thinspace k \thinspace ( \mathsf{rampOn} \thinspace l \thinspace 0 ) : \kappa \to \mathsf{Profile} ) \thinspace k^{\prime} \thinspace \mu : \mathbb{R} ) \le \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_small
+    (k' : κ)
+    (μ : ℝ)
+    (lt : μ > l) :
+    ((Pi.single k (rampOn l 0) : κ → Profile) k' μ : ℝ) ≤ μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Halving"]
+    m1["Sheets"]
+    m2["PrimeSums"]
+    m3["PairingPeriodic"]
+    m4["Galois"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Windows.Halving](Halving.lean) · [Windows.Sheets](Sheets.lean) · [Artin.PrimeSums](../../../../ForMathlib/LFunction/Artin/PrimeSums.lean) · [FixedPrime.PairingPeriodic](../../../../GaussianModel/AbcAndZeta/Zeta/FixedPrime/PairingPeriodic.lean) · [Windows.Galois](Galois.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Windows | 2 | [Windows/Galois](Galois.lean) → [Windows/Congruence](../../Windows/Congruence.lean) |
 | ModelWindows.lean | 1 | [Windows/Galois](Galois.lean) → [Marks/ModelWindows](../ModelWindows.lean) |
 | Separating.lean | 1 | [Windows/Galois](Galois.lean) → [Marks/Separating](../Separating.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

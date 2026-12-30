@@ -16,17 +16,48 @@ One exit from this directory is [CoefficientValue](CoefficientValue.lean), impor
 
 [CoefficientValues/CoefficientValue](CoefficientValue.lean) → [Continuation/MatrixCoefficients](../../../AllFields/EveryField/Analysis/Continuation/MatrixCoefficients.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientValue.lean](CoefficientValue.lean#L18) at line 18
+## Statement of `near_mul`
 
-~~~lean
-theorem coef_value (h : IsScal C F S P.s b ι l c (P.hiIn Λ)) (hι : IsPointWithWeightVariable K ι) (hb : P.big ≤ b) :
-~~~
+In this directory, [CoefficientValues.AdicContinuity](AdicContinuity.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarExistence.lean](ScalarExistence.lean#L20) at line 20
+- $\lbrace x \thinspace u : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K \rbrace$
 
-~~~lean
-theorem exists_scal (hι : IsPointWithWeightVariable K ι) (nil : IsNilpotent (algebraMap (NormalClosureIntegers K)[X] Λ .X)) :
-~~~
+- $( \mathsf{hu} : u \in \mathsf{lev} \thinspace K \thinspace N \thinspace h )$
+
+The conclusion is
+
+$$
+x \cdot u \in \mathsf{nearCen} \thinspace N \thinspace F \thinspace h \leftrightarrow x \in \mathsf{nearCen} \thinspace N \thinspace F \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_mul
+    {x u : GL (Fin N) K}
+    (hu : u ∈ lev K N h) :
+    x * u ∈ nearCen N F h ↔ x ∈ nearCen N F h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Overconvergence"]
+    m1["AdicContinuity"]
+    m2["Rules"]
+    m3["UnitMeasures"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CriticalModule.Overconvergence](../../../AllFields/EveryField/Analysis/CriticalModule/Overconvergence.lean) · [CoefficientValues.AdicContinuity](AdicContinuity.lean) · [Measure.Rules](../../../AllFields/EveryField/Analysis/Measure/Rules.lean) · [CoefficientValues.UnitMeasures](UnitMeasures.lean)
 
 ## Subdirectories
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [CoefficientValues/CoefficientValue](CoefficientValue.lean) → [Continuation/MatrixCoefficients](../../../AllFields/EveryField/Analysis/Continuation/MatrixCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

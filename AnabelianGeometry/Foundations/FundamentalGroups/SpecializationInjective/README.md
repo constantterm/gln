@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/GoodRed
 
 [SpecializationInjective/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `valuation_sub_lt_one_of_residue_eq`
 
-~~~lean
-theorem reducedSurjectionHasInverse_holds : ReducedSurjectionHasInverse :=
-~~~
+In this directory, [SpecializationInjective.EqualResidues](EqualResidues.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EqualResidues.lean](EqualResidues.lean#L6) at line 6
+- $\lbrace T : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem valuation_sub_lt_one_of_residue_eq {T : Type} [Field T] (W : ValuationSubring T) (a b : W)
-~~~
+- $[ \mathsf{Field} \thinspace T ]$
+
+- $( W : \mathbf{N1} \thinspace T )$
+
+- $( a \thinspace b : W )$
+
+- $( h : \mathsf{IsLocalRing} . \mathsf{residue} \thinspace W \thinspace a = \mathsf{IsLocalRing} . \mathsf{residue} \thinspace W \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace ( ( b : T ) - a ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_sub_lt_one_of_residue_eq
+    {T : Type}
+    [Field T]
+    (W : ValuationSubring T)
+    (a b : W)
+    (h : IsLocalRing.residue W a = IsLocalRing.residue W b) :
+    W.valuation ((b : T) - a) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EqualResidues"]
+    m1["Fixing"]
+    m2["FaithfulAssembly"]
+    m3["Main"]
+    m4["Faithful"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[SpecializationInjective.EqualResidues](EqualResidues.lean) · [SpecializationInjective.Fixing](Fixing.lean) · [ResiduePlaceStabilizer.FaithfulAssembly](../../Valuations/ResiduePlaceStabilizer/FaithfulAssembly.lean) · [SpecializationInjective.Main](Main.lean) · [ResiduePlaceStabilizer.Faithful](../../Valuations/ResiduePlaceStabilizer/Faithful.lean)
 
 ## Files here
 
@@ -72,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Valuations | 2 | [SpecializationInjective/EqualResidues](EqualResidues.lean) → [ResiduePlaceStabilizer/FaithfulAssembly](../../Valuations/ResiduePlaceStabilizer/FaithfulAssembly.lean) |
 | Assembly | 1 | [SpecializationInjective/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

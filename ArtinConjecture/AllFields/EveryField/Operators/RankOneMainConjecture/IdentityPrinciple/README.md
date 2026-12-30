@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Operators/RankOn
 
 [IdentityPrinciple/Main](Main.lean) → [RankOneMainConjecture/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `isPrincipalUnit_iff`
 
-~~~lean
-theorem exists_ident (md : Mod 𝔬.X S) (A : Rng p) : ∃ k, 20 ≤ k ∧ ∀ (𝒞 : L.Fam.Coef p) (c : (Iwasawa 𝒞.WW S.LevelClassGroup)ˣ) (a b : 𝔸 A.O S.LevelClassGroup),
-~~~
+In this directory, [IdentityPrinciple.FiniteOrderTwists](FiniteOrderTwists.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points.lean](Points.lean#L131) at line 131
+- $\lbrace a : R \rbrace$
 
-~~~lean
-theorem ident (𝔫 : Sh.Num F) (fx : ∀ w ∈ S, w.IsFixed) (A : Rng p) (ψ : S.LevelClassGroup →* A.O) (sm : ∀ g, IsResiduallyOne (ψ g)) (big : 20 ≤ k) (even : Even k) {χ}
-~~~
+Here $\mathbf{N1}$ denotes `IsResiduallyOne`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace a \leftrightarrow a - 1 \in \mathsf{maximalIdeal} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isPrincipalUnit_iff
+    {a : R} :
+    IsResiduallyOne a ↔ a - 1 ∈ maximalIdeal R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FiniteOrderTwists"]
+    m2["Integers"]
+    m3["Positive"]
+    m4["Points"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [IdentityPrinciple.FiniteOrderTwists](FiniteOrderTwists.lean) · [MainConjecture.Integers](../../../MainConjecture/Integers.lean) · [Ring.Positive](../../../MainConjecture/Ring/Positive.lean) · [IdentityPrinciple.Points](Points.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [IdentityPrinciple/Main](Main.lean) → [RankOneMainConjecture/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

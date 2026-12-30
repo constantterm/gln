@@ -16,17 +16,52 @@ One exit from this directory is [Flag](Flag.lean), imported by [EveryField/Paral
 
 [ParallelLoci/Flag](Flag.lean) → [ParallelLoci/InertiaFamily](../../ParallelLoci/InertiaFamily.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Flag.lean](Flag.lean#L208) at line 208
+## Statement of `frac_eq`
 
-~~~lean
-theorem of_isPlLoc (h : IsPlainLocalData 0 D.F Λ P l) (z : 𝔠.ideal O P = ⊥) : Flag 𝔠 O Λ P.t (ys P) ∧ par (ys P) = ys P ∧ flag P.t (ys P) = P := by
-~~~
+In this directory, [ParallelLoci.Summands](Summands.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericSummand.lean](GenericSummand.lean#L139) at line 139
+- $( I : \mathsf{Ideal} \thinspace R )$
 
-~~~lean
-theorem sub_z {𝔶 : Ideal (PlainUniversalRing O D Empty (n + n + 1))} (h : IsPBase 0 A 𝔶 (quiet D (a + (n + n + 1)))) (le : b + 2 * D.b ≤ n) : ∀ᶠ S in far A,
-~~~
+- $\lbrace x \thinspace y \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{frac} \thinspace I \thinspace x = \mathsf{frac} \thinspace I \thinspace y \leftrightarrow x - y \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frac_eq
+    (I : Ideal R)
+    {x y} :
+    frac I x = frac I y ↔ x - y ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["Summands"]
+    m2["Sum"]
+    m3["Summand"]
+    m4["GenericSummand"]
+    m5["BasePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParallelLoci.Local](Local.lean) · [ParallelLoci.Summands](Summands.lean) · [ParallelLoci.Sum](Sum.lean) · [Summands.Summand](../../RankInduction/Summands/Summand.lean) · [ParallelLoci.GenericSummand](GenericSummand.lean) · [Lifting.BasePoints](../Lifting/BasePoints.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 3 | [ParallelLoci/Flag](Flag.lean) → [Determinant/LubinTateCharacter](../../Automorphy/CriticalPoints/Determinant/LubinTateCharacter.lean) |
 | MainConjecture | 2 | [ParallelLoci/Local](Local.lean) → [MainConjecture/SheetLoci](../../MainConjecture/SheetLoci.lean) |
 | ParallelFoot | 2 | [ParallelLoci/GenericSummand](GenericSummand.lean) → [ParallelFoot/JetExtension](../ParallelFoot/JetExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

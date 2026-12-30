@@ -16,17 +16,52 @@ One exit from this directory is [Existence](Existence.lean), imported by [ClassF
 
 [ReciprocityCover/Existence](Existence.lean) → [Reciprocity/Main](../Reciprocity/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L52) at line 52
+## Statement of `exists_finite_normal_fixing_le_of_isOpen`
 
-~~~lean
-theorem separableCoverExists_holds : SeparableCoverExists := separableCoverExists_of stableSeparableCoverFiniteGalois_holds
-~~~
+In this directory, [ReciprocityCover.SeparablePart](SeparablePart.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamificationIndexOne.lean](RamificationIndexOne.lean#L47) at line 47
+- $( H : \mathsf{Subgroup} \thinspace ( \mathsf{GK} \thinspace K ) )$
 
-~~~lean
-theorem separableCoverNormOrder_holds : SeparableCoverNormOrder := by
-~~~
+- $( \mathsf{hO} : \mathsf{IsOpen} \thinspace ( H : \mathsf{Set} \thinspace ( \mathsf{GK} \thinspace K ) ) )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists E : \mathbf{N1} \thinspace K \thinspace ( \mathsf{Cl} \thinspace K ) , \mathbf{N2} \thinspace K \thinspace E \land \mathsf{Normal} \thinspace K \thinspace E \land \forall s : \mathsf{GK} \thinspace K , ( \forall x \in E , s \thinspace x = x ) \to s \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite_normal_fixing_le_of_isOpen
+    (H : Subgroup (GK K))
+    (hO : IsOpen (H : Set (GK K))) :
+    ∃ E : IntermediateField K (Cl K), FiniteDimensional K E ∧ Normal K E ∧ ∀ s : GK K, (∀ x ∈ E, s x = x) → s ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["SeparablePart"]
+    m2["FixedField"]
+    m3["Existence"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [ReciprocityCover.SeparablePart](SeparablePart.lean) · [ReciprocityCover.FixedField](FixedField.lean) · [ReciprocityCover.Existence](Existence.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityPrimePower | 6 | [ReciprocityCover/GeometricPowers](GeometricPowers.lean) → [ReciprocityPrimePower/ReductionToCover](../ReciprocityPrimePower/ReductionToCover.lean) |
 | Reciprocity | 2 | [ReciprocityCover/Existence](Existence.lean) → [Reciprocity/Main](../Reciprocity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

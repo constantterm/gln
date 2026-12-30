@@ -16,17 +16,52 @@ One exit from this directory is [Forms](Forms.lean), imported by [LinearMethod/C
 
 [Kurihara/Forms](Forms.lean) → [Crystalline/Kurihara](../Kurihara.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L242) at line 242
+## Statement of `InHalf.exists_mul`
 
-~~~lean
-theorem exists_isKur (s : Z.Seed) : ∃ K, Z.IsKurihara₂ L K := by
-~~~
+In this directory, [Kurihara.LeadingTermRelations](LeadingTermRelations.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chart.lean](Chart.lean#L170) at line 170
+- $\lbrace x : \mathsf{Position} \thinspace \delta \rbrace$
 
-~~~lean
-theorem exists_chart (h : L.geo.AreLines Q) {χ} (c : χ ∈ L.clean) : ∃ T, L.Covers Q T ∧ IsUnit (ev R.ι (Z.eul L Q T) χ) ∧
-~~~
+- $( h : \mathsf{InHalf} \thinspace B \thinspace t \thinspace x )$
+
+The conclusion is
+
+$$
+\exists u : A , \forall z : \mathsf{Multi} \thinspace \delta , \mathsf{Alt} \thinspace z \to z \thinspace x = u \cdot z \thinspace ( \mathsf{hPos} \thinspace B \thinspace t \thinspace \delta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem InHalf.exists_mul
+    {x : Position δ}
+    (h : InHalf B t x) :
+    ∃ u : A, ∀ z : Multi δ, Alt z → z x = u * z (hPos B t δ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTerm"]
+    m1["LeadingTermRelations"]
+    m2["Sections"]
+    m3["BoundaryValues"]
+    m4["Forms"]
+    m5["BoundaryPairDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Kurihara.LeadingTerm](LeadingTerm.lean) · [Kurihara.LeadingTermRelations](LeadingTermRelations.lean) · [Blocks.Sections](../../Blocks/Sections.lean) · [BoundaryRing.BoundaryValues](../../BoundaryRing/BoundaryValues.lean) · [Kurihara.Forms](Forms.lean) · [InitialGaloisForm.BoundaryPairDensity](../../Multivectors/InitialGaloisForm/BoundaryPairDensity.lean)
 
 ## Subdirectories
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Jets | 1 | [Kurihara/Artin](Artin.lean) → [Jets/GroundFields](../Jets/GroundFields.lean) |
 | Kurihara.lean | 1 | [Kurihara/Forms](Forms.lean) → [Crystalline/Kurihara](../Kurihara.lean) |
 | MultivectorDefs.lean | 1 | [Kurihara/LeadingTerm](LeadingTerm.lean) → [Crystalline/MultivectorDefs](../MultivectorDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

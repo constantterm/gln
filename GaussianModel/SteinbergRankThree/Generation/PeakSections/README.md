@@ -16,17 +16,45 @@ One exit from this directory is [BrianconSkoda](BrianconSkoda.lean), imported by
 
 [PeakSections/BrianconSkoda](BrianconSkoda.lean) → [Nakayama/NefWeightProducts](../Nakayama/NefWeightProducts.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BrianconSkoda.lean](BrianconSkoda.lean#L25) at line 25
+## Statement of `moved_mul`
 
-~~~lean
-theorem sec_sup_le (d : Domain 𝕜 Y) (h : ∀ ρ ∈ 𝓡, NefOn 𝕜 Y ρ) (k : ∀ a, NefOn 𝕜 Y (ω a)) : ∀ᶠ n : ℕ in atTop,
-~~~
+In this directory, [PeakSections.PolynomialDivision](PolynomialDivision.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L110) at line 110
+- $( b \thinspace c \thinspace y )$
 
-~~~lean
-theorem exists_imitation (R₀ M : ℕ) : ∃ (K : ℝ≥0) (w : ℕ), 0 < w ∧ ∀ (𝕜) (A B), Clusters K A B → ∀ (C : Finset _), ↑C ⊆ A ×ˢ B → ∀ R,
-~~~
+The conclusion is
+
+$$
+\mathsf{moved} \thinspace ( b \cdot c ) \thinspace y = \mathsf{moved} \thinspace b \thinspace ( \mathsf{moved} \thinspace c \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moved_mul
+    (b c y) :
+    moved (b * c) y = moved b (moved c y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafTests"]
+    m1["PolynomialDivision"]
+    m2["DiagonalWeight"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Generation.LeafTests](../LeafTests.lean) · [PeakSections.PolynomialDivision](PolynomialDivision.lean) · [Ideals.DiagonalWeight](../../PadicHalfSpace/Ideals/DiagonalWeight.lean) · [PeakSections.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GridTests | 1 | [PeakSections/Main](Main.lean) → [GridTests/OneTest](../GridTests/OneTest.lean) |
 | Nakayama | 1 | [PeakSections/BrianconSkoda](BrianconSkoda.lean) → [Nakayama/NefWeightProducts](../Nakayama/NefWeightProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

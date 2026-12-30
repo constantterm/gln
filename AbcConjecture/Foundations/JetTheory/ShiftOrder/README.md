@@ -16,17 +16,53 @@ One exit from this directory is [Variables](Variables.lean), imported by [JetMod
 
 [ShiftOrder/Variables](Variables.lean) → [Parts/Part07](../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/Parts/Part07.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Variables.lean](Variables.lean#L78) at line 78
+## Statement of `mem_stabOn`
 
-~~~lean
-theorem right (κ : Δ → Γ) : Free A (fun ω => D ω + κ (Z ω)) Z :=
-~~~
+In this directory, [ShiftOrder.Averages](Averages.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Averages.lean](Averages.lean#L116) at line 116
+- $\lbrace Z : \mathbf{N1} \to \Delta \rbrace$
 
-~~~lean
-theorem projLivesOn_box (hd : Disjoint I I') {x y : W.M.F} (hN : InInvariantPolarCone x) (hx : LivesOn I x) (hy : LivesOn I' y) :
-~~~
+- $\lbrace J : \mathsf{Finset} \thinspace \mathsf{Name} \rbrace$
+
+- $\lbrace g : \mathsf{Ren} \rbrace$
+
+Here $\mathbf{N1}$ denotes `NameSampleSpace`.
+
+The conclusion is
+
+$$
+g \in \mathsf{stabOn} \thinspace Z \thinspace J \leftrightarrow \mathsf{variableMap}_{2} \thinspace g \thinspace Z = Z \land \mathsf{Renaming} \thinspace g . 1 \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_stabOn
+    {Z : NameSampleSpace → Δ}
+    {J : Finset Name}
+    {g : Ren} :
+    g ∈ stabOn Z J ↔ variableMap₂ g Z = Z ∧ Renaming g.1 J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["Averages"]
+    m2["Order"]
+    m3["IndexSets"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ShiftOrder.Variables](Variables.lean) · [ShiftOrder.Averages](Averages.lean) · [JetTheory.Order](../Order.lean) · [CutMap.IndexSets](../CutMap/IndexSets.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [ShiftOrder/Variables](Variables.lean) → [Parts/Part07](../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/Parts/Part07.lean) |
 | CutAndMeetMaps.lean | 1 | [ShiftOrder/Variables](Variables.lean) → [JetTheory/CutAndMeetMaps](../CutAndMeetMaps.lean) |
 | CutMap | 1 | [ShiftOrder/Averages](Averages.lean) → [CutMap/IndexSets](../CutMap/IndexSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ExplicitLegs](ExplicitLegs.lean), imported by [
 
 [Sizes/ExplicitLegs](ExplicitLegs.lean) → [Limit/OneSetModule](../../Lift/NearModule/Limit/OneSetModule.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExplicitLegs.lean](ExplicitLegs.lean#L39) at line 39
+## Statement of `integral_le`
 
-~~~lean
-theorem mean_hull : ∃ C > 0, ∀ mean, IsUniform 0 1 mean → ∀ {ι : Type} [Finite ι] {i H H'} {X : E.Sub ι} {A Λ θ} {B : MainLog → F.Pt → F.K.Sub ι},
-~~~
+In this directory, [Sizes.LiouvilleInequality](LiouvilleInequality.lean#L210) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionField.lean](FunctionField.lean#L125) at line 125
+- $( \mathsf{one} : 1 \le r )$
 
-~~~lean
-theorem side_fn (g m t) : side Θ 0 (Y.fn g m) (posn t) = Y.member (.ofPoint g.g (.exp t) 1 g.sheet) m := HasMembers.mirror_fn_position Y g m Q (.exp t)
-~~~
+The conclusion is
+
+$$
+\exists C \ge 0 , \forall \theta \gt 0 , \exists b \ge 0 , \forall ( T : \mathsf{Trial} \thinspace \Theta ) \thinspace i \thinspace M , \mathsf{letI} \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integral_le
+    (one : 1 ≤ r) :
+    ∃ C ≥ 0, ∀ θ > 0, ∃ b ≥ 0, ∀ (T : Trial Θ) i M, letI σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanTestLimits"]
+    m1["LiouvilleInequality"]
+    m2["PrimeMeans"]
+    m3["TypicalFinePlace"]
+    m4["Reciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sizes.MeanTestLimits](MeanTestLimits.lean) · [Sizes.LiouvilleInequality](LiouvilleInequality.lean) · [Sizes.PrimeMeans](PrimeMeans.lean) · [Sizes.TypicalFinePlace](TypicalFinePlace.lean) · [Sizes.Reciprocity](Reciprocity.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exponents | 1 | [Sizes/Defs](Defs.lean) → [Exponents/SeparatingSubsystems](../Exponents/SeparatingSubsystems.lean) |
 | Frames | 1 | [Sizes/Defs](Defs.lean) → [Exact/ConcreteSurfaceFit](../Frames/Exact/ConcreteSurfaceFit.lean) |
 | Points | 1 | [Sizes/Main](Main.lean) → [Points/Consequences](../../Points/Consequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

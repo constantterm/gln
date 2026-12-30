@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Relations/Main](Main.lean) → [Count/Assembly](../Assembly.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `exists_map`
 
-~~~lean
-theorem conjugatesAreLocal : ConjugatesAreLocal := by
-~~~
+In this directory, [Relations.Fields](Fields.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cyclotomic.lean](Cyclotomic.lean#L62) at line 62
+- $( h : \mathsf{IsOver} \thinspace K \thinspace A )$
 
-~~~lean
-theorem exists_primitiveRoot [Fact p.Prime] {Ω : Mat g ℂ} {R : Summand Ω r} (h : R.IsCyclotomic p) :
-~~~
+The conclusion is
+
+$$
+\exists A^{\prime} : \mathsf{Matrix} \thinspace m \thinspace n \thinspace K , A^{\prime} . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace \mathbb{C} ) = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map
+    (h : IsOver K A) :
+    ∃ A' : Matrix m n K, A'.map (algebraMap K ℂ) = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Fields"]
+    m2["Model"]
+    m3["Specialisations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Count.Defs](../Defs.lean) · [Relations.Fields](Fields.lean) · [Relations.Model](Model.lean) · [Large.Specialisations](../../Index/Large/Specialisations.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Index | 2 | [Relations/Fields](Fields.lean) → [Large/Specialisations](../../Index/Large/Specialisations.lean) |
 | PrimeTwo | 2 | [Relations/Main](Main.lean) → [Forest/ShortLocalLinks](../../PrimeTwo/TranscendenceDegreeCount/Forest/ShortLocalLinks.lean) |
 | Assembly.lean | 1 | [Relations/Main](Main.lean) → [Count/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

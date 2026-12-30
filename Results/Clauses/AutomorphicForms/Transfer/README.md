@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Transfer/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `mem_gal`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.transfers_formal : MainClauses.ArithmeticGeometry.Transfer.Formal :=
-~~~
+In this directory, [Transfer.GaloisExtensions](GaloisExtensions.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalParameter.lean](GlobalParameter.lean#L300) at line 300
+- $\lbrace g : \mathsf{GQ} \rbrace$
 
-~~~lean
-theorem s_global : St_global := fun GR D hD k _ => by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {g : GQ} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["GaloisExtensions"]
+    m2["FinitePlaces"]
+    m3["PrincipalSeries<br/>QuadraticStep"]
+    m4["Main"]
+    m5["AsaiLifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Existence](Existence.lean) · [Transfer.GaloisExtensions](GaloisExtensions.lean) · [Transfer.FinitePlaces](FinitePlaces.lean) · [TowerBaseChange.PrincipalSeriesQuadraticStep](../../../../Functoriality/SmallRank/AutomorphicForms/TowerBaseChange/PrincipalSeriesQuadraticStep.lean) · [Transfer.Main](Main.lean) · [LGroup.AsaiLifts](../../GaloisRepresentations/LGroup/AsaiLifts.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 8 | [Transfer/CharacterMultiplicity](CharacterMultiplicity.lean) → [ZerosAndPoles/WeightMultiplicities](../../../AllFields/ZerosAndPoles/WeightMultiplicities.lean) |
 | LanglandsParameters | 8 | [Transfer/Main](Main.lean) → [LanglandsParameters/Main](../LanglandsParameters/Main.lean) |
 | TwistedDescent | 5 | [Transfer/Existence](Existence.lean) → [TwistedDescent/GeneralCase](../TwistedDescent/GeneralCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

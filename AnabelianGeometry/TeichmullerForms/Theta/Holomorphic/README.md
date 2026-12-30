@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Theta/Leaves/Mai
 
 [Holomorphic/Main](Main.lean) → [Leaves/Main](../Leaves/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L91) at line 91
+## Statement of `exists_eq_ofVector_add`
 
-~~~lean
-theorem ae_isThetaFunction (hF : IsPureComponent δ F) (hd : RatiosDependent F (Module.finrank ℚ_[p] U)) :
-~~~
+In this directory, [Holomorphic.Solenoid](Solenoid.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L34) at line 34
+- $( w : \mathsf{Solenoid} \thinspace \iota )$
 
-~~~lean
-structure IsSection : Prop where
-~~~
+The conclusion is
+
+$$
+\exists y \thinspace x , w = \mathsf{ofVector} \thinspace \iota \thinspace y + \mathsf{ofReal} \thinspace \iota \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_ofVector_add
+    (w : Solenoid ι) :
+    ∃ y x, w = ofVector ι y + ofReal ι x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealForm"]
+    m1["Solenoid"]
+    m2["Holomorphic.Main"]
+    m3["Leaves.Main"]
+    m4["Coordinates"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Holomorphic.RealForm](RealForm.lean) · [Holomorphic.Solenoid](Solenoid.lean) · [Holomorphic.Main](Main.lean) · [Leaves.Main](../Leaves/Main.lean) · [Leaves.Coordinates](../Leaves/Coordinates.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaves | 4 | [Holomorphic/Main](Main.lean) → [Leaves/Main](../Leaves/Main.lean) |
 | ProPReciprocityLaw | 1 | [Holomorphic/Fourier](Fourier.lean) → [Reduction/Fock](../../../ProPReciprocityLaw/Reduction/Fock.lean) |
 | Volume | 1 | [Holomorphic/Defs](Defs.lean) → [Volume/Main](../Volume/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

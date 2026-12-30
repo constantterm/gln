@@ -16,17 +16,49 @@ One exit from this directory is [UniformPoints](UniformPoints.lean), imported by
 
 [HeightUpperBound/UniformPoints](UniformPoints.lean) → [Heights/Basic](../../../../Reciprocity/FontaineMazur/Heights/Basic.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformPoints.lean](UniformPoints.lean#L341) at line 341
+## Statement of `digitFamily_apply`
 
-~~~lean
-theorem HasIsometricDigits.randomShiftPairing_le_inner (h' : HasIsometricDigits X γ t) :
-~~~
+In this directory, [HeightUpperBound.UniformPoints](UniformPoints.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tree/FamilyFibre.lean](Tree/FamilyFibre.lean#L88) at line 88
+- $( \mathsf{hD} : \mathsf{Uniform} \thinspace D )$
 
-~~~lean
-theorem fibre_balanced (hϖ : ϖ ≠ 0) {N : ℕ} {i u w} (card : Fintype.card ι = N + 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{digitFamily} \thinspace X \thinspace a \thinspace \varphi \thinspace D = \mathsf{digitPoint} \thinspace a \thinspace ( \varphi \thinspace \circ D )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem digitFamily_apply
+    (hD : Uniform D) :
+    digitFamily X a φ D = digitPoint a (φ ∘ D)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyOrder"]
+    m1["UniformPoints"]
+    m2["SmallCarry"]
+    m3["Rules"]
+    m4["FamilyFibre"]
+    m5["Parameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeightUpperBound.FamilyOrder](FamilyOrder.lean) · [HeightUpperBound.UniformPoints](UniformPoints.lean) · [Probability.SmallCarry](../../../../ForMathlib/Probability/SmallCarry.lean) · [FullNorm.Rules](../../Lift/FullNorm/Rules.lean) · [Tree.FamilyFibre](Tree/FamilyFibre.lean) · [HeightUpperBound.Parameters](Parameters.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 5 | [Tree/FamilyFibre](Tree/FamilyFibre.lean) → [Heights/Basic](../../../../Reciprocity/FontaineMazur/Heights/Basic.lean) |
 | CastelnuovoSeveri.lean | 1 | [HeightUpperBound/Main](Main.lean) → [Zeta/CastelnuovoSeveri](../CastelnuovoSeveri.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

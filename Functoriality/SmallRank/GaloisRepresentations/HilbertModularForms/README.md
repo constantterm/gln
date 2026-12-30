@@ -16,17 +16,54 @@ One exit from this directory is [Contragredient](Contragredient.lean), imported 
 
 [HilbertModularForms/Contragredient](Contragredient.lean) → [ConjugateSelfDual/ModelOverSubfield](../ConjugateSelfDual/ModelOverSubfield.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Contragredient.lean](Contragredient.lean#L827) at line 827
+## Statement of `T_surj`
 
-~~~lean
-theorem locK (gu : A.UnitaryGaloisCompatibilityAwayFromL) (bc : QuaternionJacquetLanglands.WeightTwoTotallyRealBaseChangeCuspidal) (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) (ue : Quatern…
-~~~
+In this directory, [HilbertModularForms.Contragredient](Contragredient.lean#L272) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( g : G )$
 
-~~~lean
-theorem main : Main := main_of_shimuraVariety TwistedShimuraGeometry.shVar
-~~~
+- $( \mathsf{hg} : g \in \mathbf{N1} . \mathsf{Gal} \thinspace L )$
+
+Here $\mathbf{N1}$ denotes `CharactersWithLocalConditions`.
+
+The conclusion is
+
+$$
+\exists \tau , T \thinspace e \thinspace E \thinspace h \thinspace \tau = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_surj
+    (g : G)
+    (hg : g ∈ CharactersWithLocalConditions.Gal L) :
+    ∃ τ, T e E h τ = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Contragredient"]
+    m2["MemLp"]
+    m3["Lemmas"]
+    m4["Unramified<br/>PrincipalSeries"]
+    m5["ModelOverSubfield"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HilbertModularForms.Statement](Statement.lean) · [HilbertModularForms.Contragredient](Contragredient.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RankOne.Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) · [HilbertModularForms.UnramifiedPrincipalSeries](UnramifiedPrincipalSeries.lean) · [ConjugateSelfDual.ModelOverSubfield](../ConjugateSelfDual/ModelOverSubfield.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FontaineMazurGL2 | 2 | [HilbertModularForms/Contragredient](Contragredient.lean) → [FontaineMazurGL2/SelfDualTwist](../FontaineMazurGL2/SelfDualTwist.lean) |
 | HilbertBaseChange | 2 | [HilbertModularForms/Contragredient](Contragredient.lean) → [HilbertBaseChange/InertPlace](../HilbertBaseChange/InertPlace.lean) |
 | ResiduallyIrreducible | 2 | [HilbertModularForms/Contragredient](Contragredient.lean) → [ResiduallyIrreducible/IntegralHeckeEigenvalues](../ResiduallyIrreducible/IntegralHeckeEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [AdicSymplecticBasis](AdicSymplecticBasis.lean),
 
 [WeilPairing/AdicSymplecticBasis](AdicSymplecticBasis.lean) → [FaltingsTheorems/IsogenyPrincipallyPolarised](../../AbelianVarieties/FaltingsTheorems/IsogenyPrincipallyPolarised.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdicSymplecticBasis.lean](AdicSymplecticBasis.lean#L97) at line 97
+## Statement of `pow_eq_iff`
 
-~~~lean
-theorem symplectic (ℓ : ℕ) [Fact ℓ.Prime] : LSymplectic ℓ := by
-~~~
+In this directory, [WeilPairing.RiemannForm](RiemannForm.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BettiCoordinates.lean](BettiCoordinates.lean#L150) at line 150
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem bettiCoord (ℓ : ℕ) [Fact ℓ.Prime] (_ : HomomorphismMatrix ℓ) : LBettiCoord ℓ := by
-~~~
+- $\lbrace z : k \rbrace$
+
+- $( \mathsf{hn} : n \ne 0 )$
+
+- $( h : \mathbf{N1} \thinspace z \thinspace n )$
+
+- $( a \thinspace b : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+z^{a} = z^{b} \leftrightarrow ( a : \mathsf{ZMod} \thinspace n ) = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_eq_iff
+    {n : ℕ}
+    {z : k}
+    (hn : n ≠ 0)
+    (h : IsPrimitiveRoot z n)
+    (a b : ℕ) :
+    z ^ a = z ^ b ↔ (a : ZMod n) = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RiemannForm"]
+    m2["VersalFamilies.Main"]
+    m3["AdicSymplecticBasis"]
+    m4["InAbelianSchemes.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[VersalFamily.Statements](../VersalFamily/Statements.lean) · [WeilPairing.RiemannForm](RiemannForm.lean) · [VersalFamilies.Main](../../ModuliSpaces/VersalFamilies/Main.lean) · [WeilPairing.AdicSymplecticBasis](AdicSymplecticBasis.lean) · [InAbelianSchemes.Main](../../Curves/InAbelianSchemes/Main.lean)
 
 ## Files here
 
@@ -67,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [WeilPairing/AdicSymplecticBasis](AdicSymplecticBasis.lean) → [HalfTwist/RationalSymplecticBasis](../../Motives/HalfTwist/RationalSymplecticBasis.lean) |
 | Heights | 1 | [WeilPairing/Existence](Existence.lean) → [CanonicalThetaHeight/IntegralTranslations](../../Heights/CanonicalThetaHeight/IntegralTranslations.lean) |
 | VersalFamily | 1 | [WeilPairing/ReductionSymplectic](ReductionSymplectic.lean) → [VersalFamily/WeilTheorems](../VersalFamily/WeilTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

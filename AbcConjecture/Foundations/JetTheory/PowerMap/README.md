@@ -16,17 +16,52 @@ One exit from this directory is [Rotation](Rotation.lean), imported by [Foundati
 
 [PowerMap/Rotation](Rotation.lean) → [JetTheory/PowerMap](../PowerMap.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rotation.lean](Rotation.lean#L55) at line 55
+## Statement of `fine_image`
 
-~~~lean
-theorem integrable_mul {m : Measure ℝ} [IsFiniteMeasure m] (h : m (Set.Ico 1 (p : ℝ))ᶜ = 0) {γ γ' : ℝ → ℝ≥0}
-~~~
+In this directory, [PowerMap.BlockPermutations](BlockPermutations.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HaarMeasure.lean](HaarMeasure.lean#L111) at line 111
+- $( S : \mathsf{Finset} \thinspace \mathbb{N} )$
 
-~~~lean
-theorem eq_logMeasure (h3 : 3 ≤ p) (m : Measure ℝ) [IsFiniteMeasure m] (h0 : m (Set.Ico 1 (p : ℝ))ᶜ = 0)
-~~~
+- $( \omega \thinspace \omega^{\prime} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `NameSampleSpace`.
+
+The conclusion is
+
+$$
+\mathsf{fine} \thinspace ( S . \mathsf{image} \thinspace ( \mathsf{nm} \thinspace p ) ) \thinspace \omega \thinspace \omega^{\prime} \leftrightarrow \forall l \in S , \mathsf{coord} \thinspace p \thinspace l \thinspace \omega = \mathsf{coord} \thinspace p \thinspace l \thinspace \omega^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fine_image
+    (S : Finset ℕ)
+    (ω ω' : NameSampleSpace) :
+    fine (S.image (nm p)) ω ω' ↔ ∀ l ∈ S, coord p l ω = coord p l ω'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalAction"]
+    m1["BlockPermutations"]
+    m2["Support"]
+    m3["Digits"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PowerMap.DiagonalAction](DiagonalAction.lean) · [PowerMap.BlockPermutations](BlockPermutations.lean) · [ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean) · [JetTheory.Digits](../Digits.lean) · [PowerMap.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PowerMap.lean | 3 | [PowerMap/HaarMeasure](HaarMeasure.lean) → [JetTheory/PowerMap](../PowerMap.lean) |
 | WittJets | 1 | [PowerMap/HaarMeasure](HaarMeasure.lean) → [StepFunctionDensity/GeometricGrid](../../WittJets/ExactJets/StepFunctionDensity/GeometricGrid.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

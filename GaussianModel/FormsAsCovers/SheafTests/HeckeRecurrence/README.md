@@ -16,17 +16,49 @@ One exit from this directory is [ShtukaSatakeRecurrence](ShtukaSatakeRecurrence.
 
 [HeckeRecurrence/ShtukaSatakeRecurrence](ShtukaSatakeRecurrence.lean) → [Local/DisjointFibres](../../Period/Local/DisjointFibres.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShtukaSatakeRecurrence.lean](ShtukaSatakeRecurrence.lean#L137) at line 137
+## Statement of `nonneg`
 
-~~~lean
-theorem satake {φ α} (t : IsTame N φ) (hα : RamanujanBound.Statement.HasSatake G.v φ α) {ψ : ℝ → ℂ} (l : LocallyLipschitz ψ) (s : ψ.support ⊆ Metric.closedBall σ (1 / 4)) :
-~~~
+In this directory, [HeckeRecurrence.Main](Main.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialFibreAngles.lean](SpecialFibreAngles.lean#L217) at line 217
+- $( h : \mathsf{Places} \thinspace \Omega \thinspace c \thinspace \tau )$
 
-~~~lean
-theorem IsLeg.hasAngles {u'} (h : K.IsLeg u) (h' : K.IsLeg u') (d : (u ⊔ 0) ⊓ (u' ⊔ 0) ∈ (K.sheaves reg R).Div) :
-~~~
+The conclusion is
+
+$$
+0 \le G . Z \thinspace \Omega \thinspace c \land 0 \le G . Z^{\prime} \thinspace \Omega \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg
+    (h : Places Ω c τ) :
+    0 ≤ G.Z Ω c ∧ 0 ≤ G.Z' Ω c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SheafSlices"]
+    m1["Main"]
+    m2["FirstLinePairing"]
+    m3["SpecialFibreTests"]
+    m4["CuspDecayRecurrence"]
+    m5["AdaptedCoordinateChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeRecurrence.SheafSlices](SheafSlices.lean) · [HeckeRecurrence.Main](Main.lean) · [HeckeRecurrence.FirstLinePairing](FirstLinePairing.lean) · [HeckeRecurrence.SpecialFibreTests](SpecialFibreTests.lean) · [HeckeRecurrence.CuspDecayRecurrence](CuspDecayRecurrence.lean) · [Hecke.AdaptedCoordinateChange](../../MainTheorem/PiecesTheorem/Hecke/AdaptedCoordinateChange.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TotalSpace | 2 | [HeckeRecurrence/ShtukaSatakeRecurrence](ShtukaSatakeRecurrence.lean) → [TotalSpace/FormalSheaf](../TotalSpace/FormalSheaf.lean) |
 | Boundary | 1 | [HeckeRecurrence/Defs](Defs.lean) → [NearlyFlatSheaves/DivisorEquations](../../Boundary/NearlyFlatSheaves/DivisorEquations.lean) |
 | Cover | 1 | [HeckeRecurrence/SpecialFibreTests](SpecialFibreTests.lean) → [Model/Tropical](../../Cover/Model/Tropical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

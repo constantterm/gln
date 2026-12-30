@@ -16,17 +16,47 @@ One exit from this directory is [SquareZero](SquareZero.lean), imported by [Ambi
 
 [WittVectors/SquareZero](SquareZero.lean) → [LinearShtukas/WittDisc](../../../ArthurParameters/AmbientVariety/LinearShtukas/WittDisc.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SquareZero.lean](SquareZero.lean#L105) at line 105
+## Statement of `isUnit_matrix_iff`
 
-~~~lean
-theorem Φ_inv {g : (ParahoricSubring ι T)ˣ} (h : Tiny J X) (e : g.1.1 = 1 + X) : s.Φ g⁻¹.1 = 1 - s.conj T X := by
-~~~
+In this directory, [WittVectors.Parahoric](Parahoric.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parahoric.lean](Parahoric.lean#L103) at line 103
+- $\lbrace h : \mathsf{Matrix} \thinspace I \thinspace I \thinspace ( \mathsf{Witt} \thinspace \iota ) \rbrace$
 
-~~~lean
-theorem map_conj (s' : Step ι' κ' e) (g : R →+* S) (a : ∀ c, g (ι c) = ι' c) (b : ∀ c, g (κ c) = κ' c) (h : Matrix I I (Witt ι)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace h \leftrightarrow \mathsf{IsUnit} \thinspace ( h . \mathsf{map} \thinspace \mathsf{res} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_matrix_iff
+    {h : Matrix I I (Witt ι)} :
+    IsUnit h ↔ IsUnit (h.map res)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DigitFiltration"]
+    m1["Parahoric"]
+    m2["SquareZero"]
+    m3["DisplayLeg"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WittVectors.DigitFiltration](DigitFiltration.lean) · [WittVectors.Parahoric](Parahoric.lean) · [WittVectors.SquareZero](SquareZero.lean) · [Components.DisplayLeg](../Components/DisplayLeg.lean) · [Display.Defs](../Display/Defs.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Components | 1 | [WittVectors/Parahoric](Parahoric.lean) → [Components/DisplayLeg](../Components/DisplayLeg.lean) |
 | Lattice | 1 | [WittVectors/Perfect](Perfect.lean) → [Lattice/Defs](../../Lattice/Defs.lean) |
 | LocalFieldExists.lean | 1 | [WittVectors/LocalField](LocalField.lean) → [Tube/LocalFieldExists](../LocalFieldExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

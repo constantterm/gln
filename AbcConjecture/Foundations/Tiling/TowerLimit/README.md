@@ -16,17 +16,48 @@ One exit from this directory is [CenteredFiltration](CenteredFiltration.lean), i
 
 [TowerLimit/CenteredFiltration](CenteredFiltration.lean) → [Tiling/TowerLimit](../TowerLimit.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CenteredFiltration.lean](CenteredFiltration.lean#L25) at line 25
+## Statement of `ent_nonneg`
 
-~~~lean
-theorem mean_eq_zero {K : Type} [Field K] {M : FiniteLengthSystem.{u} K} {Q : LeveledPartitionParty N → Prop} {F : LeveledPartitionParty N → M.F}
-~~~
+In this directory, [TowerLimit.CenteredFiltration](CenteredFiltration.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltrafilterLimit.lean](UltrafilterLimit.lean#L134) at line 134
+- $( I : \mathsf{Finset} \thinspace N )$
 
-~~~lean
-theorem towers_limFun {P : ι → Finset ℕ} (primes : ∀ ℓ : ℕ, ℓ.Prime → ∀ᶠ a in (U : Filter ι), ℓ ∈ P a)
-~~~
+- $( Y : \mathsf{Var} \thinspace N )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{ent} \thinspace I \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ent_nonneg
+    (I : Finset N)
+    (Y : Var N) :
+    0 ≤ ent I Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationModel"]
+    m1["CenteredFiltration"]
+    m2["JointLaws"]
+    m3["TowerLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Models.FiltrationModel](../../Models/FiltrationModel.lean) · [TowerLimit.CenteredFiltration](CenteredFiltration.lean) · [Filtrations.JointLaws](../../Preliminaries/Filtrations/JointLaws.lean) · [Tiling.TowerLimit](../TowerLimit.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TowerLimit.lean | 2 | [TowerLimit/CenteredFiltration](CenteredFiltration.lean) → [Tiling/TowerLimit](../TowerLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

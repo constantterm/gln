@@ -16,17 +16,54 @@ One exit from this directory is [FiniteExtension](FiniteExtension.lean), importe
 
 [DerivationsRegularForms/FiniteExtension](FiniteExtension.lean) → [TowersToLine/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteExtension.lean](FiniteExtension.lean#L15) at line 15
+## Statement of `valuation_lt_one_iff_mem_and_inv_notMem₃`
 
-~~~lean
-theorem finiteSetInFiniteExtension_of_in (p : ℕ) [Fact p.Prime] (h : In p) : FiniteSetInFiniteExtension p := by
-~~~
+In this directory, [DerivationsRegularForms.ValuationSubrings](ValuationSubrings.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussFieldPrimitiveElement.lean](GaussFieldPrimitiveElement.lean#L8) at line 8
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_primitive_element_gaussField {p : ℕ} [Fact p.Prime] {n : ℕ} (G : AbsoluteGrothendieck.L0.GaussField₂ p n) (H0 : Subfield G.CC) (hH0 : H0 ≤ G.FF)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $( a : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a \in A \land ( a \ne 0 \to a^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_notMem₃
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    (a : K) :
+    A.valuation a < 1 ↔ a ∈ A ∧ (a ≠ 0 → a⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationSubrings"]
+    m1["RegularForms"]
+    m2["CurveSum"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DerivationsRegularForms.ValuationSubrings](ValuationSubrings.lean) · [CuspClasses.RegularForms](../CuspClasses/RegularForms.lean) · [CuspClasses.CurveSum](../CuspClasses/CurveSum.lean)
 
 ## Subdirectories
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [DerivationsRegularForms/FiniteExtension](FiniteExtension.lean) → [DerivationsRegularForms/FiniteExtension](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersToLine/DerivationsRegularForms/FiniteExtension.lean) |
 | HodgeTateWeights | 1 | [DerivationsRegularForms/GaussFieldPrimitiveElement](GaussFieldPrimitiveElement.lean) → [GaussPoints/AlgebraicPointSection](../../HodgeTateWeights/GaussPoints/AlgebraicPointSection.lean) |
 | Main.lean | 1 | [DerivationsRegularForms/FiniteExtension](FiniteExtension.lean) → [TowersToLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

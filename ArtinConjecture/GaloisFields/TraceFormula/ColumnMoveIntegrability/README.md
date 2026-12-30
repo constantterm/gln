@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ColumnMoveIntegrability/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `cMat_inv`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xColMoveInt_holds : ArtinGalois.EllipticWhittakerLocal.XColMoveInt := by
-~~~
+In this directory, [ColumnMoveIntegrability.SquareZero](SquareZero.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MovedIntegrand.lean](MovedIntegrand.lean#L18) at line 18
+- $\lbrace a \thinspace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem mixedIntegrand_columnMove (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ) (a₁ a₂ : Matrix (Fin r) (Fin r) Q.x.K)
-~~~
+- $( c : \mathsf{Fin} \thinspace a \to Q . x . K )$
+
+The conclusion is
+
+$$
+\mathsf{cMat} \thinspace Q \thinspace r \thinspace ( - c ) \cdot \mathsf{cMat} \thinspace Q \thinspace r \thinspace c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cMat_inv
+    {a r : ℕ}
+    (c : Fin a → Q.x.K) :
+    cMat Q r (-c) * cMat Q r c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SquareZero"]
+    m2["BlockUnipotent"]
+    m3["Stabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ColumnMoveIntegrability.Defs](Defs.lean) · [ColumnMoveIntegrability.SquareZero](SquareZero.lean) · [WhittakerInversion.BlockUnipotent](../../PadicGroups/WhittakerInversion/BlockUnipotent.lean) · [ColumnMoveIntegrability.Stabiliser](Stabiliser.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ColumnMoveIntegrability/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

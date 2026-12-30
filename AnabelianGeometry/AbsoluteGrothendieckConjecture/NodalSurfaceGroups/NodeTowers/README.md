@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [NodeTowers/Main](Main.lean) → [NodalSurfaceGroups/NodeTower](../NodeTower.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `tw_up`
 
-~~~lean
-theorem tow_of (h : NodalTheoremClosed p) : ClosedSurfaceTowers.N.NodalStatement p := by
-~~~
+In this directory, [NodeTowers.HomomorphismExtension](HomomorphismExtension.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveTower.lean](CurveTower.lean#L64) at line 64
+- $\lbrace D : \mathsf{Subgroup} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_curveTower_cusp_fixes_place (hP : ProPCurveIsomorphisms.Plc_Cut p) {X : Base p} {A : Arith X} [IsTopologicalGroup (galoisSemidirect A.ρ1)]
-~~~
+- $\lbrace V : \mathsf{Subgroup} \thinspace D \rbrace$
+
+- $\lbrace l : D \to \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
+
+- $( \mathsf{hl} : \mathsf{IsHom} \thinspace p \thinspace V \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists L : K \to \mathbb{Z} \mathbf{N1} [ p ] , \mathsf{IsHom} \thinspace p \thinspace ( V . \mathsf{map} \thinspace D . \mathsf{subtype} ) \thinspace L \land \forall d : D , L \thinspace d = l \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_up
+    {D : Subgroup K}
+    {V : Subgroup D}
+    {l : D → ℤ_[p]}
+    (hl : IsHom p V l) :
+    ∃ L : K → ℤ_[p], IsHom p (V.map D.subtype) L ∧ ∀ d : D, L d = l d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspValues"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalSurfaceGroups.NodeTowers.HomomorphismExtension"]
+    m2["CappedGroup.<br/>HomomorphismExtension"]
+    m3["RetractSubgroups"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Nodal<br/>SurfaceGroups.NodeTowers.HomomorphismExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodeTowers.CuspValues](CuspValues.lean) · [NodeTowers.HomomorphismExtension](HomomorphismExtension.lean) · [CappedGroup.HomomorphismExtension](../../ClosedSurfaceGroups/CappedGroup/HomomorphismExtension.lean) · [VertexGroupAction.RetractSubgroups](../../ProPTrees/VertexGroupAction/RetractSubgroups.lean) · [NodeTowers.Main](Main.lean) · [NodeTowers.HomomorphismExtension](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalSurfaceGroups/NodeTowers/HomomorphismExtension.lean)
 
 ## Files here
 
@@ -64,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 8 | [NodeTowers/Main](Main.lean) → [NodeTowers/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalSurfaceGroups/NodeTowers/Main.lean) |
 | NodeTower.lean | 1 | [NodeTowers/Main](Main.lean) → [NodalSurfaceGroups/NodeTower](../NodeTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

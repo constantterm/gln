@@ -16,17 +16,52 @@ One exit from this directory is [Separation](Separation.lean), imported by [Shtu
 
 [Contact/Separation](Separation.lean) → [Equation/Contact](../Equation/Contact.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Separation.lean](Separation.lean#L65) at line 65
+## Statement of `mem_lat_graph`
 
-~~~lean
-theorem diagonal_congruence {U} (m : U ∈ (Sht.line (matrices L) n).frames) (α : Profile (FarGroup n)) (J : Type) [Fintype J] (p : 0 < ε) :
-~~~
+In this directory, [Contact.Operators](Operators.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Faithful.lean](Faithful.lean#L123) at line 123
+- $\lbrace a : E \rbrace$
 
-~~~lean
-theorem Trivial.commute (t : Trivial L g) (m : g ∈ linearGL n) {k} (l : k ∈ linearGL n) : Commute g k := by
-~~~
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{lat} \thinspace ( \mathsf{toOp} \thinspace E \thinspace a ) . \mathsf{graph} \leftrightarrow a \cdot x \thinspace ( . \mathsf{inl} \thinspace ( ) ) = x \thinspace ( . \mathsf{inr} \thinspace ( ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lat_graph
+    {a : E}
+    {x} :
+    x ∈ lat (toOp E a).graph ↔ a * x (.inl ()) = x (.inr ())
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit"]
+    m1["Operators"]
+    m2["Main"]
+    m3["ThickDiagonal.Defs"]
+    m4["ThickPoint.Defs"]
+    m5["ApproximateVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Contact.Limit](Limit.lean) · [Contact.Operators](Operators.lean) · [Rescaling.Main](../../../QuaternionForms/ValuedFieldLimits/Rescaling/Main.lean) · [ThickDiagonal.Defs](../ThickDiagonal/Defs.lean) · [ThickPoint.Defs](../ThickPoint/Defs.lean) · [ReductionRules.ApproximateVanishing](../ThickPoint/ReductionRules/ApproximateVanishing.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussPoints | 2 | [Contact/FinitePairs](FinitePairs.lean) → [GaussPoints/Centre](../GaussPoints/Centre.lean) |
 | ThickDiagonal | 2 | [Contact/Faithful](Faithful.lean) → [ThickDiagonal/Separation](../ThickDiagonal/Separation.lean) |
 | Equation | 1 | [Contact/Separation](Separation.lean) → [Equation/Contact](../Equation/Contact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

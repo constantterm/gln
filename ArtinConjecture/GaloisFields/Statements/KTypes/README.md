@@ -16,17 +16,52 @@ One exit from this directory is [WithoutMultiplicityOne](WithoutMultiplicityOne.
 
 [KTypes/WithoutMultiplicityOne](WithoutMultiplicityOne.lean) → [KTypes/Injectivity](../../RealGroups/KTypes/Injectivity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WithoutMultiplicityOne.lean](WithoutMultiplicityOne.lean#L8) at line 8
+## Statement of `k_poly`
 
-~~~lean
-def PiParN : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) (j : DworkFamily.St.Qb →+* ℂ)
-~~~
+In a related module on the import path, [SymmetricSpaces.CayleyTransform](../../../../Functoriality/SmallRank/RealGroups/SymmetricSpaces/CayleyTransform.lean#L686) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WithMultiplicityOne.lean](WithMultiplicityOne.lean#L7) at line 7
+- $\lbrace k : M \thinspace n \rbrace$
 
-~~~lean
-def KTypeInjectiveOfMultiplicityOne : Prop := ArtinGalois.Fam.StrongMultiplicityOneHypothesis → CochainMapInjective
-~~~
+- $( \mathsf{hs} : ( k \cdot k ) . \mathsf{charpoly} . \mathsf{Separable} )$
+
+The conclusion is
+
+$$
+\exists p : \mathbb{C} [ X ] , \mathsf{aeval} \thinspace ( k \cdot k ) \thinspace p = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k_poly
+    {k : M n}
+    (hs : (k * k).charpoly.Separable) :
+    ∃ p : ℂ[X], aeval (k * k) p = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CayleyTransform"]
+    m1["HighestWeightLocal"]
+    m2["AscentDescent"]
+    m3["SymmetricSpace"]
+    m4["FrobeniusReciprocity02"]
+    m5["FactorParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymmetricSpaces.CayleyTransform](../../../../Functoriality/SmallRank/RealGroups/SymmetricSpaces/CayleyTransform.lean) · [KTypes.HighestWeightLocal](HighestWeightLocal.lean) · [UnitaryBaseChange.AscentDescent](../../../../Functoriality/SmallRank/TraceFormula/UnitaryBaseChange/AscentDescent.lean) · [MatrixLatticeDatum.SymmetricSpace](../../../../Functoriality/SmallRank/TraceFormula/MatrixLatticeDatum/SymmetricSpace.lean) · [KTypes.FrobeniusReciprocity02](FrobeniusReciprocity02.lean) · [LocalFactors.FactorParameters](../../AutomorphicForms/LocalFactors/FactorParameters.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 2 | [KTypes/Basic](Basic.lean) → [TorusWeights/DualSpannedByWeights](../../RepresentationTheory/TorusWeights/DualSpannedByWeights.lean) |
 | AllFieldsProofs | 1 | [KTypes/FrobeniusReciprocity02](FrobeniusReciprocity02.lean) → [HarmonicCochains/InvariantCochainBoundStatement](../../../AllFieldsProofs/AutomorphicForms/HarmonicCochains/InvariantCochainBoundStatement.lean) |
 | GaloisRepresentations | 1 | [KTypes/FrobeniusReciprocity02](FrobeniusReciprocity02.lean) → [Frobenius/InertiaFrobenius](../../GaloisRepresentations/Frobenius/InertiaFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

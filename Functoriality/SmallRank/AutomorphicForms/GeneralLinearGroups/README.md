@@ -16,17 +16,49 @@ One exit from this directory is [StrongMultiplicityOne](StrongMultiplicityOne.le
 
 [GeneralLinearGroups/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [LocalGlobalCompatibility/FormParameters](../../../../Reciprocity/AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/FormParameters.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L66) at line 66
+## Statement of `add_mem_segmentPoints_iff`
 
-~~~lean
-theorem strongMultiplicityOne_of_isobaric₂ (J : JacquetShalikaIsobaricClassification) : StrongMultiplicityOne₃ := LocalHarmonicAnalysis.strongMultiplicityOne_of_isobaric F P.ht (isobaricStrongMultiplici…
-~~~
+In this directory, [GeneralLinearGroups.ZelevinskyTheorems](ZelevinskyTheorems.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticExtensions.lean](QuadraticExtensions.lean#L441) at line 441
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem All.automorphicInductionCM_of_hypotheses (A : All) (H : SymmetricPowerDeduction.Hyp W0) : AutomorphicInductionCM := CM.automorphicInductionCM_of_C1 A.X (SymmetricPowerDeduction.main_C1 H)
-~~~
+The conclusion is
+
+$$
+( a , s + i ) \in \mathsf{SegmentPoints} \thinspace a \thinspace s \thinspace k \leftrightarrow i \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_mem_segmentPoints_iff
+    {i : ℕ} :
+    (a, s + i) ∈ SegmentPoints a s k ↔ i ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalStatements"]
+    m1["ZelevinskyTheorems"]
+    m2["GaloisTransport"]
+    m3["CuspidalTransport"]
+    m4["Main"]
+    m5["MaximalParabolic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneralLinearGroups.LocalStatements](LocalStatements.lean) · [GeneralLinearGroups.ZelevinskyTheorems](ZelevinskyTheorems.lean) · [LocalLanglands.GaloisTransport](../../PadicGroups/LocalLanglands/GaloisTransport.lean) · [ModelComparison.CuspidalTransport](../ModelComparison/CuspidalTransport.lean) · [SquareIntegrable.Main](../../PadicGroups/SquareIntegrable/Main.lean) · [LocalRankinSelberg.MaximalParabolic](../../LFunctions/LocalRankinSelberg/MaximalParabolic.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 5 | [GeneralLinearGroups/ZelevinskyTheorems](ZelevinskyTheorems.lean) → [BernsteinZelevinsky/UnlinkedSegments](../../PadicGroups/BernsteinZelevinsky/UnlinkedSegments.lean) |
 | LFunctions | 4 | [GeneralLinearGroups/ZelevinskyTheorems](ZelevinskyTheorems.lean) → [LocalRankinSelberg/MaximalParabolic](../../LFunctions/LocalRankinSelberg/MaximalParabolic.lean) |
 | Reciprocity | 3 | [GeneralLinearGroups/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [LocalGlobalCompatibility/FormParameters](../../../../Reciprocity/AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/FormParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

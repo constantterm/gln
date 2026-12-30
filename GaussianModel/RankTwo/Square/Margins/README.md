@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Square/M
 
 [Margins/Main](Main.lean) → [Square/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_of_plateauOn`
 
-~~~lean
-instance inst {L : Lin} [World L] [Sheaves L] [Places L] {Θ : Integers.Theta L} (Q : Square Θ) : Q.Margins := by
-~~~
+In this directory, [Margins.SmoothProfiles](SmoothProfiles.lean#L281) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothProfiles.lean](SmoothProfiles.lean#L352) at line 352
+- $( n : \mathsf{plateauOn} \thinspace U \thinspace d \thinspace \sigma \ne 0 )$
 
-~~~lean
-theorem Profile.exists_gentle_le (p : Profile φ) (c : Continuous φ) {ε : ℝ} (e : 0 < ε) : ∃ ψ R M, Gentle R M ψ ∧ ψ ≤ φ ∧ ∀ σ, φ σ - ε ≤ ψ σ := by
-~~~
+The conclusion is
+
+$$
+\exists y \in U , \mathsf{dist} \thinspace \sigma \thinspace y \lt d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_plateauOn
+    (n : plateauOn U d σ ≠ 0) :
+    ∃ y ∈ U, dist σ y < d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SmoothProfiles"]
+    m2["Profile"]
+    m3["FiniteDimensional<br/>Envelope"]
+    m4["Basic"]
+    m5["SmallHeightLayer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Margins.Defs](Defs.lean) · [Margins.SmoothProfiles](SmoothProfiles.lean) · [Kernels.Profile](../Kernels/Profile.lean) · [Margins.FiniteDimensionalEnvelope](FiniteDimensionalEnvelope.lean) · [Margins.Basic](Basic.lean) · [TaylorLayers.SmallHeightLayer](../../Heights/TaylorLayers/SmallHeightLayer.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 3 | [Margins/Basic](Basic.lean) → [TaylorLayers/SmallHeightLayer](../../Heights/TaylorLayers/SmallHeightLayer.lean) |
 | FarImages | 1 | [Margins/Basic](Basic.lean) → [FarImages/PrimePowerScalar](../FarImages/PrimePowerScalar.lean) |
 | Main.lean | 1 | [Margins/Main](Main.lean) → [Square/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [LocalParameters/ArchimedeanPlace](LocalParamete
 
 [LocalParameters/ArchimedeanPlace](LocalParameters/ArchimedeanPlace.lean) → [BaseChange/ParametersAllPlaces](../Assembly/BaseChange/ParametersAllPlaces.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalParameters/ArchimedeanPlace.lean](LocalParameters/ArchimedeanPlace.lean#L135) at line 135
+## Statement of `hermitianMatrix_zero₃`
 
-~~~lean
-theorem archN_holds : ArtinGalois.ArchimedeanStandardDatum.ArchimedeanStatementTotallyComplex := fun hP hL E _ _ n _ _ l u Pi hw => ArtinGaloisProofs.ArchimedeanPlaceParameters.arch hP hL u hw
-~~~
+In this subtree, [GindikinIntegral.KernelEntries](GindikinIntegral/KernelEntries.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanParameter/Existence.lean](ArchimedeanParameter/Existence.lean#L7) at line 7
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.TopN2.nParEx_holds : ArtinGalois.TopN2.NParEx := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_zero₃
+    (N : ℕ) :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositiveDefiniteCone"]
+    m1["KernelEntries"]
+    m2["FactorAtEmbedding"]
+    m3["KernelExponent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GindikinIntegral.PositiveDefiniteCone](GindikinIntegral/PositiveDefiniteCone.lean) · [GindikinIntegral.KernelEntries](GindikinIntegral/KernelEntries.lean) · [GindikinIntegral.FactorAtEmbedding](GindikinIntegral/FactorAtEmbedding.lean) · [HermitianConeKernel.KernelExponent](../Analysis/HermitianConeKernel/KernelExponent.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ theorem ArtinGalois.TopN2.nParEx_holds : ArtinGalois.TopN2.NParEx := by
 | SolubleLayers | 13 | [LocalParameters/ArchimedeanPlace](LocalParameters/ArchimedeanPlace.lean) → [ClozelRationality/Franke](../../SolubleLayers/AutomorphicForms/ClozelRationality/Franke.lean) |
 | Families | 7 | [PositiveHermitianCone/Cell](PositiveHermitianCone/Cell.lean) → [CohomologyFiniteness/ResolutionFromGeometry](../Families/CohomologyFiniteness/ResolutionFromGeometry.lean) |
 | TraceFormula | 5 | [SymmetricSpaceMinors/CornerMinors](SymmetricSpaceMinors/CornerMinors.lean) → [IrrelevantOrbits/Stability](../TraceFormula/IrrelevantOrbits/Stability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

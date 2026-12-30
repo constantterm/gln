@@ -16,17 +16,61 @@ One exit from this directory is [Conjugation](Conjugation.lean), imported by [Si
 
 [LogarithmicDerivative/Conjugation](Conjugation.lean) → [Assembly/Main](../../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conjugation.lean](Conjugation.lean#L126) at line 126
+## Statement of `mem_of_forall_dual`
 
-~~~lean
-theorem B2_of_holds : B2_of := by
-~~~
+In this directory, [LogarithmicDerivative.LieSpan](LieSpan.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantBlockDirections.lean](ConstantBlockDirections.lean#L30) at line 30
+- $\lbrace n : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem constant_block_directions_implication : B3a_of := by
-~~~
+- $[ \mathsf{Fintype} \thinspace n ]$
+
+- $( S : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{C} ) )$
+
+- $( M : \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{C} )$
+
+$$
+( h : \forall f : \mathsf{Module} . \mathsf{Dual} \thinspace \mathbb{C} \thinspace ( \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{C} ) , ( \forall x \in S , f \thinspace x = 0 ) \to f \thinspace M = 0 )
+$$
+
+The conclusion is
+
+$$
+M \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_of_forall_dual
+    {n : Type}
+    [Fintype n]
+    (S : Submodule ℂ (Matrix n n ℂ))
+    (M : Matrix n n ℂ)
+    (h : ∀ f : Module.Dual ℂ (Matrix n n ℂ), (∀ x ∈ S, f x = 0) → f M = 0) :
+    M ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["LieSpan"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["ThetaModel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part04](../../Statements/Part04.lean) · [LogarithmicDerivative.LieSpan](LieSpan.lean) · [Assembly.Main](../../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [Statements.ThetaModel](../../Statements/ThetaModel.lean)
 
 ## Files here
 
@@ -58,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 8 | [LogarithmicDerivative/Conjugation](Conjugation.lean) → [Assembly/Main](../../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

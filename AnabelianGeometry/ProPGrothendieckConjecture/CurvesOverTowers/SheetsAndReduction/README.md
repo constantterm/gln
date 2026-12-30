@@ -16,17 +16,51 @@ One exit from this directory is [Levels](Levels.lean), imported by [CurvesOverTo
 
 [SheetsAndReduction/Levels](Levels.lean) → [PadicSeriesOnSheets/OrbitOfCusps](../PadicSeriesOnSheets/OrbitOfCusps.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Levels.lean](Levels.lean#L191) at line 191
+## Statement of `exists_level_group_eq_of_op`
 
-~~~lean
-theorem levelsRanksParameters_holds : LevelsRanksParameters := fun _ _ _ hp A => ⟨fun _ => exists_level_group_eq_of_op hp, fun _ l => ⟨le_antisymm (le_sInf fun _ o _ m => (Subgroup.mem_sInf.1 m _ (op_in…
-~~~
+In this directory, [SheetsAndReduction.Levels](Levels.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Residues.lean](Residues.lean#L186) at line 186
+- $( o : A . \mathbf{N1} \thinspace H )$
 
-~~~lean
-theorem eulerRankExistsUnique_of_levelsRanksParameters (lv : LevelsRanksParameters) : EulerRankExistsUnique := by
-~~~
+Here $\mathbf{N1}$ denotes `IsCoveringGroup`, $\mathbf{N2}$ denotes `IsCoveringWithSameCusps`.
+
+The conclusion is
+
+$$
+\exists A_{1} , A . \mathbf{N2} \thinspace A_{1} \land A_{1} . J = H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_level_group_eq_of_op
+    (o : A.IsCoveringGroup H) :
+    ∃ A₁, A.IsCoveringWithSameCusps A₁ ∧ A₁.J = H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SheetUnits"]
+    m1["Levels"]
+    m2["SplitCovering"]
+    m3["MemLp"]
+    m4["OrbitOfCusps"]
+    m5["ProPKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SheetsAndReduction.SheetUnits](SheetUnits.lean) · [SheetsAndReduction.Levels](Levels.lean) · [SheetsAndReduction.SplitCovering](SplitCovering.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PadicSeriesOnSheets.OrbitOfCusps](../PadicSeriesOnSheets/OrbitOfCusps.lean) · [OpenMaps.ProPKernel](../OpenMaps/ProPKernel.lean)
 
 ## Subdirectories
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 7 | [AdditiveMaps/Main](AdditiveMaps/Main.lean) → [Lemmas/Part10](../../LemmasTwo/Part20/Part01/Lemmas/Part10.lean) |
 | KummerClasses | 6 | [SheetsAndReduction/SplitCovering](SplitCovering.lean) → [Corner/KummerClass](../KummerClasses/Corner/KummerClass.lean) |
 | AllIsomorphisms | 5 | [SheetsAndReduction/Levels](Levels.lean) → [AllIsomorphisms/InvarianceNearIdentity](../AllIsomorphisms/InvarianceNearIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

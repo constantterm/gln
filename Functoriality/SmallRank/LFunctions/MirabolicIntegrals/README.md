@@ -16,17 +16,47 @@ One exit from this directory is [ConjugationBasic](ConjugationBasic.lean), impor
 
 [MirabolicIntegrals/ConjugationBasic](ConjugationBasic.lean) → [Asai/IdeleInclusion](../Asai/IdeleInclusion.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationBasic.lean](ConjugationBasic.lean#L492) at line 492
+## Statement of `exists_mem_plOv`
 
-~~~lean
-theorem CMBaseChange.conj : CMBaseChange.Conj := RankinSelbergTheory.AsC.conjAll
-~~~
+In this directory, [MirabolicIntegrals.ConjugationBasic](ConjugationBasic.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicCharacters.lean](AdelicCharacters.lean#L253) at line 253
+- $( v : \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem intZ_of_cmp_of_conj (hC : Cmp) (hJ : Conj) : AsaiMirabolicConvergence := by
-~~~
+The conclusion is
+
+$$
+\exists w : \mathsf{Pl} \thinspace L , w \in \mathsf{placesOver}_{3} \thinspace L \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_plOv
+    (v : Pl K) :
+    ∃ w : Pl L, w ∈ placesOver₃ L v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ConjugationBasic"]
+    m2["IdeleInclusion"]
+    m3["FlickerIntegral"]
+    m4["GlobalIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Asai.Statement](../Asai/Statement.lean) · [MirabolicIntegrals.ConjugationBasic](ConjugationBasic.lean) · [Asai.IdeleInclusion](../Asai/IdeleInclusion.lean) · [Asai.FlickerIntegral](../Asai/FlickerIntegral.lean) · [Asai.GlobalIdentity](../Asai/GlobalIdentity.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExteriorSquare | 5 | [MirabolicIntegrals/AdelicCharacters](AdelicCharacters.lean) → [ExteriorSquare/GlobalIntegral](../ExteriorSquare/GlobalIntegral.lean) |
 | AutomorphicForms | 3 | [MirabolicIntegrals/MirabolicSubgroup](MirabolicSubgroup.lean) → [GL2BaseChangeTori/CentraliserConjugation](../../AutomorphicForms/GL2BaseChangeTori/CentraliserConjugation.lean) |
 | ConverseTheorem | 3 | [MirabolicIntegrals/ConjugationBasic](ConjugationBasic.lean) → [ConverseTheorem/Convergence](../ConverseTheorem/Convergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

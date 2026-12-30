@@ -16,17 +16,43 @@ One exit from this directory is [IteratedKernels](IteratedKernels.lean), importe
 
 [Convolution/IteratedKernels](IteratedKernels.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IteratedKernels.lean](IteratedKernels.lean#L14) at line 14
+## Statement of `groupConvolution_comm`
 
-~~~lean
-theorem main : ModulusCharacterKernelRules → FactorKernelDecayContourShift → KernelMellinTransforms → UnitsConvolutionRules → St_kl := by
-~~~
+In this directory, [Convolution.Associativity](Associativity.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelWeight.lean](KernelWeight.lean#L39) at line 39
+- $( a \thinspace b : G \to \mathbb{C} )$
 
-~~~lean
-theorem main : ModulusCharacterKernelRules → UnitsIntegralIsHaar → ListKernelWeight := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cv} \thinspace \nu \thinspace a \thinspace b = \mathsf{cv} \thinspace \nu \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem groupConvolution_comm
+    (a b : G → ℂ) :
+    cv ν a b = cv ν b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Associativity"]
+    m1["Integrability"]
+    m2["Properties"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Convolution.Associativity](Associativity.lean) · [Convolution.Integrability](Integrability.lean) · [Convolution.Properties](Properties.lean)
 
 ## Files here
 
@@ -62,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [Convolution/IteratedKernels](IteratedKernels.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | MellinTransform | 1 | [Convolution/Integrability](Integrability.lean) → [MellinTransform/Entirety](../MellinTransform/Entirety.lean) |
 | TateIntegrals | 1 | [Convolution/ProductIntegrability](ProductIntegrability.lean) → [TateIntegrals/Convergence](../TateIntegrals/Convergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [LineFamilies](LineFamilies.lean), imported by [
 
 [Projectors/LineFamilies](LineFamilies.lean) → [GradedMatrixComparison/Main](../GradedMatrixComparison/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LineFamilies.lean](LineFamilies.lean#L17) at line 17
+## Statement of `boundaryRowMatrix_mul_cuspVectorMatrix_atEveryPrime`
 
-~~~lean
-theorem graded_matrix_family_of_lines_atEveryPrime (H : IsCuspSplittingDataAtEveryPrime p n act N U T δ ρ lam) {io : ℂ_[p] →+* CC} {ζ : Fin h → ℂ_[p]} (hζ : IsPrimePowerTorsionPoint p ζ) {I : Type}
-~~~
+In this directory, [Projectors.TorsionPointFibres](TorsionPointFibres.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineRestriction.lean](LineRestriction.lean#L17) at line 17
+- $( H : \mathbf{N1} \thinspace p \thinspace n \thinspace \mathsf{act} \thinspace N \thinspace U \thinspace T \thinspace \delta \thinspace \rho \thinspace \mathsf{lam} )$
 
-~~~lean
-theorem dL_dotProduct_wL_eq_zero_atEveryPrime {act : OpenInertiaAction p h} {N : Matrix (Fin h) (Fin h) ℂ_[p]}
-~~~
+Here $\mathbf{N1}$ denotes `IsCuspSplittingDataAtEveryPrime`, $\mathbf{N2}$ denotes `boundaryRowMatrix`, $\mathbf{N3}$ denotes `cuspVectorMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \delta \cdot \mathbf{N3} \thinspace \rho = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundaryRowMatrix_mul_cuspVectorMatrix_atEveryPrime
+    (H : IsCuspSplittingDataAtEveryPrime p n act N U T δ ρ lam) :
+    boundaryRowMatrix δ * cuspVectorMatrix ρ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.Projectors.TorsionPointFibres"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.Projectors.TorsionPointFibres"]
+    m2["SplittingStatements"]
+    m3["LineFamilies"]
+    m4["LineRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Projectors.TorsionPointFibres](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/Projectors/TorsionPointFibres.lean) · [Projectors.TorsionPointFibres](TorsionPointFibres.lean) · [ClosedGroupsModuloCusps.SplittingStatements](../SplittingStatements.lean) · [Projectors.LineFamilies](LineFamilies.lean) · [Projectors.LineRestriction](LineRestriction.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GradedMatrixComparison | 2 | [Projectors/LineFamilies](LineFamilies.lean) → [GradedMatrixComparison/Main](../GradedMatrixComparison/Main.lean) |
 | ClassTheorems.lean | 1 | [Projectors/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

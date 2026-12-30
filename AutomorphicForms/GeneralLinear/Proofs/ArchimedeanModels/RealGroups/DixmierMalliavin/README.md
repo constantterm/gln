@@ -16,17 +16,47 @@ One exit from this directory is [Euclidean](Euclidean.lean), imported by [Genera
 
 [DixmierMalliavin/Euclidean](Euclidean.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Euclidean.lean](Euclidean.lean#L41) at line 41
+## Statement of `continuous_besselSymbol`
 
-~~~lean
-theorem main : LaplacianPowerFundamentalSolution := by
-~~~
+In this directory, [DixmierMalliavin.BesselPotential](BesselPotential.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralLinear.lean](GeneralLinear.lean#L33) at line 33
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem main : LaplacianPowerFundamentalSolution → DixmierMalliavinFactorisation₂ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{pk} \thinspace m : E \to \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_besselSymbol
+    (m : ℕ) :
+    Continuous (pk m : E → ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalSolution"]
+    m1["BesselPotential"]
+    m2["Euclidean"]
+    m3["SymmetricBumpOperator"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanModels.FundamentalSolution](../../../../ArchimedeanModels/FundamentalSolution.lean) · [DixmierMalliavin.BesselPotential](BesselPotential.lean) · [DixmierMalliavin.Euclidean](Euclidean.lean) · [ArchimedeanModels.SymmetricBumpOperator](../../../../ArchimedeanModels/SymmetricBumpOperator.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Admissibility | 1 | [DixmierMalliavin/SmoothCoefficients](SmoothCoefficients.lean) → [Admissibility/BumpFunctions](../Admissibility/BumpFunctions.lean) |
 | ArchimedeanBounds | 1 | [DixmierMalliavin/SmoothCoefficients](SmoothCoefficients.lean) → [ArchimedeanBounds/HaarMeasure](../../../ArchimedeanBounds/HaarMeasure.lean) |
 | ArchimedeanParameters | 1 | [DixmierMalliavin/SmoothCoefficients](SmoothCoefficients.lean) → [LocalParameter/CapelliTransposeInverse](../../../ArchimedeanParameters/LocalParameter/CapelliTransposeInverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

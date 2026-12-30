@@ -16,17 +16,55 @@ One exit from this directory is [DegreeBound](DegreeBound.lean), imported by [Al
 
 [PolynomialFunctions/DegreeBound](DegreeBound.lean) → [LeadingFormRealization/Main](../../AllJets/LeadingFormRealization/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeBound.lean](DegreeBound.lean#L46) at line 46
+## Statement of `poly_hom_cm`
 
-~~~lean
-theorem SS_totalDegreeBelow_subset_Pol (V : Subgroup F) (j : ℕ) : BidegreeFunctionals p ρ V (TotalDegreeBelow j) ⊆ Pol p V (j + 1) := by
-~~~
+In this directory, [PolynomialFunctions.DifferenceOperator](DifferenceOperator.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L47) at line 47
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem continuous_of_mem_bidegreeProductSpan (V : Subgroup F) (D : Set (ℕ × ℕ)) {h : V → ℂ_[p]} (hh : h ∈ BidegreeProductSpan p ρ V D) : Continuous h := by
-~~~
+- $\lbrace \varphi : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( h : \mathbf{N2} \thinspace p \thinspace V \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `isContinuousHomToCp`.
+
+The conclusion is
+
+$$
+\forall a \thinspace b , \varphi \thinspace ( a \cdot b ) = \varphi \thinspace ( b \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poly_hom_cm
+    (V : Subgroup F)
+    {φ : V → ℂ_[p]}
+    (h : isContinuousHomToCp p V φ) :
+    ∀ a b, φ (a * b) = φ (b * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Differences"]
+    m1["DifferenceOperator"]
+    m2["MonomialDifferences"]
+    m3["Restriction"]
+    m4["IteratedDifferences"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PolynomialFunctions.Differences](Differences.lean) · [PolynomialFunctions.DifferenceOperator](DifferenceOperator.lean) · [PolynomialFunctions.MonomialDifferences](MonomialDifferences.lean) · [PolynomialFunctions.Restriction](Restriction.lean) · [Polynomial.IteratedDifferences](../../FirstOrderJets/PolynomialDifferences/Polynomial/IteratedDifferences.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [PolynomialFunctions/Main](Main.lean) → [Assembly/Part03](../Assembly/Part03.lean) |
 | AtEveryPrime | 2 | [PolynomialFunctions/BidegreeFiltration](BidegreeFiltration.lean) → [PolynomialFunctions/BidegreeFiltration](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/PolynomialFunctions/BidegreeFiltration.lean) |
 | TowerOfLevels | 2 | [PolynomialFunctions/Restriction](Restriction.lean) → [StabilizerIndex/WeightOneDivisibility](../../TowerOfLevels/StabilizerIndex/WeightOneDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

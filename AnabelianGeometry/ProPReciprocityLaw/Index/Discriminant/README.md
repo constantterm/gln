@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Discriminant/Main](Main.lean) → [Index/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L169) at line 169
+## Statement of `traceForm_apply`
 
-~~~lean
-theorem discriminantBound_of :
-~~~
+In this directory, [Discriminant.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stable.lean](Stable.lean#L92) at line 92
+- $( a \thinspace b : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbb{R} )$
 
-~~~lean
-theorem exists_stable_sublattice [FiniteDimensional ℝ E] (hT : ThickPartConnected)
-~~~
+The conclusion is
+
+$$
+\mathsf{traceForm} \thinspace \iota \thinspace a \thinspace b = ( a \cdot b ) . \mathsf{trace}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem traceForm_apply
+    (a b : Matrix ι ι ℝ) :
+    traceForm ι a b = (a * b).trace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stable"]
+    m1["Discriminant.Main"]
+    m2["Index.Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Discriminant.Stable](Stable.lean) · [Discriminant.Main](Main.lean) · [Index.Main](../Main.lean) · [ProPReciprocityLaw.Assembly](../../Assembly.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Discriminant/Main](Main.lean) → [Index/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

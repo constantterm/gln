@@ -16,17 +16,45 @@ One exit from this directory is [ZeroDifferences](ZeroDifferences.lean), importe
 
 [ThetaLift/ZeroDifferences](ZeroDifferences.lean) → [CuspForms/Main](../CuspForms/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ZeroDifferences.lean](ZeroDifferences.lean#L30) at line 30
+## Statement of `exists_transform`
 
-~~~lean
-theorem not_zeros (l : 2 ≤ n) (c : IsCuspForm f) (d : ∀ s, Grows s f) (u : ∀ᶠ p in cofinite, IsUnramified p f) (a : ∀ F, IsBruhat F → IsZero f F s)
-~~~
+In this directory, [ThetaLift.TwoVariableTestFunctions](TwoVariableTestFunctions.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Poisson.lean](Poisson.lean#L96) at line 96
+- $( b : \mathsf{Bruhat} \thinspace F )$
 
-~~~lean
-theorem IsBalanced.theta_le (b : IsBalanced Φ) (A : ℝ) : ∃ B ≥ 0, ∃ K, ∀ g h, ‖theta Φ g h‖ ≤ exp (K + B * (depth g + depth h) - A * |size g - size h|) := by
-~~~
+The conclusion is
+
+$$
+\exists G , \mathsf{Bruhat} \thinspace G \land \mathsf{transform} \thinspace G = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_transform
+    (b : Bruhat F) :
+    ∃ G, Bruhat G ∧ transform G = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Poisson"]
+    m1["TwoVariableTestFunctions"]
+    m2["ConstantTerm<br/>ZetaIntegrals"]
+    m3["LeviConstantTerms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaLift.Poisson](Poisson.lean) · [ThetaLift.TwoVariableTestFunctions](TwoVariableTestFunctions.lean) · [ThetaLift.ConstantTermZetaIntegrals](ConstantTermZetaIntegrals.lean) · [ThetaLift.LeviConstantTerms](LeviConstantTerms.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeta | 3 | [ThetaLift/SingularTerms](SingularTerms.lean) → [Zeta/FunctionalEquation](../Zeta/FunctionalEquation.lean) |
 | Column | 1 | [ThetaLift/Poisson](Poisson.lean) → [Column/AdelicTestFunctions](../Column/AdelicTestFunctions.lean) |
 | CuspForms | 1 | [ThetaLift/ZeroDifferences](ZeroDifferences.lean) → [CuspForms/Main](../CuspForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

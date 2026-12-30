@@ -16,17 +16,47 @@ One exit from this directory is [FinitePlace](FinitePlace.lean), imported by [Ge
 
 [LocalEmbeddings/FinitePlace](FinitePlace.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePlace.lean](FinitePlace.lean#L65) at line 65
+## Statement of `i0_eq`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_ht → ConverseTheoremPreliminaries.St_f1 → AdicCompletionProperMeasure → FinitePlaceA…
-~~~
+In this directory, [LocalEmbeddings.RealProjection](RealProjection.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlace.lean](RealPlace.lean#L27) at line 27
+- $( x : \mathbb{R} )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_ht → St_lcR → RealPlaceAdelicEmbedding := by
-~~~
+Here $\mathbf{N1}$ denotes `infiniteInclusion`.
+
+The conclusion is
+
+$$
+\mathsf{i0} \thinspace \tau \thinspace x = \mathbf{N1} \thinspace ( \mathsf{i1} \thinspace \tau \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem i0_eq
+    (x : ℝ) :
+    i0 τ x = infiniteInclusion (i1 τ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankInduction"]
+    m1["RealProjection"]
+    m2["EmbeddingDeterminant"]
+    m3["RealHeight"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GodementJacquet.RankInduction](../../../GodementJacquet/RankInduction.lean) · [LocalEmbeddings.RealProjection](RealProjection.lean) · [TwistsAndConjugates.EmbeddingDeterminant](../../TwistsAndConjugates/EmbeddingDeterminant.lean) · [LocalEmbeddings.RealHeight](RealHeight.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [LocalEmbeddings/FinitePlace](FinitePlace.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [LocalEmbeddings/RealHeight](RealHeight.lean) → [Approximation/LogarithmicHeight](../../ArchimedeanConverse/Approximation/LogarithmicHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

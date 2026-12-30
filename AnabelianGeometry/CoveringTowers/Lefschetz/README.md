@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Example/Ma
 
 [Lefschetz/Main](Main.lean) → [Example/Main](../Exact/Example/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `augmentation_single`
 
-~~~lean
-theorem memberStep (h : Standing ρ X) : MemberStep X := fun _ _ hS =>
-~~~
+In this directory, [Lefschetz.Reidemeister](Reidemeister.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Homology.lean](Homology.lean#L249) at line 249
+- $( \delta : \Delta )$
 
-~~~lean
-theorem homologyTrace_eq_eigenspaceTrace [IsTopologicallyFG N] [U.Normal] (h : IsOpenIn N U)
-~~~
+- $( a : R )$
+
+The conclusion is
+
+$$
+\mathsf{augmentation} \thinspace ( \mathsf{single} \thinspace \delta \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem augmentation_single
+    (δ : Δ)
+    (a : R) :
+    augmentation (single δ a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Additivity"]
+    m1["Lefschetz.Reidemeister"]
+    m2["Shapiro"]
+    m3["Fox"]
+    m4["Example.Reidemeister"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lefschetz.Additivity](Additivity.lean) · [Lefschetz.Reidemeister](Reidemeister.lean) · [Lefschetz.Shapiro](Shapiro.lean) · [Lefschetz.Fox](Fox.lean) · [Example.Reidemeister](../Exact/Example/Reidemeister.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Metabelian | 2 | [Lefschetz/Main](Main.lean) → [Metabelian/Existence](../Metabelian/Existence.lean) |
 | Exponent | 1 | [Lefschetz/Main](Main.lean) → [Exponent/Main](../Exponent/Main.lean) |
 | Generic | 1 | [Lefschetz/Member](Member.lean) → [Generic/Realization](../Generic/Realization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

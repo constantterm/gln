@@ -16,17 +16,44 @@ One exit from this directory is [Reduction/FiniteHeightExtension](Reduction/Fini
 
 [Reduction/FiniteHeightExtension](Reduction/FiniteHeightExtension.lean) → [Heights/FiniteBaseChange](../SuperellipticCurves/ShapeHeight/Heights/FiniteBaseChange.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Reduction/FiniteHeightExtension.lean](Reduction/FiniteHeightExtension.lean#L105) at line 105
+## Statement of `nonarchHeightMap`
 
-~~~lean
-theorem nonarchHeightMap : NonarchHeightMap := fun _ _ _ _ _ _ x hx =>
-~~~
+In this subtree, [Reduction.FiniteHeightExtension](Reduction/FiniteHeightExtension.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [ExplicitConstants/Statements.lean](ExplicitConstants/Statements.lean#L17) at line 17
+Here $\mathbf{N1}$ denotes `NonarchHeightMap`.
 
-~~~lean
-def FeketeWith (C : ℕ → ℕ) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonarchHeightMap :
+    NonarchHeightMap
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionToSubfield"]
+    m1["FiniteHeightExtension"]
+    m2["FiniteBaseChange"]
+    m3["CharpolyHeight"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Statements.RestrictionToSubfield](Reduction/Statements/RestrictionToSubfield.lean) · [Reduction.FiniteHeightExtension](Reduction/FiniteHeightExtension.lean) · [Heights.FiniteBaseChange](../SuperellipticCurves/ShapeHeight/Heights/FiniteBaseChange.lean) · [WitnessTraces.CharpolyHeight](../HeightInequalities/Points/WitnessTraces/CharpolyHeight.lean)
 
 ## Subdirectories
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HallLangStark | 2 | [ExplicitConstants/Statements](ExplicitConstants/Statements.lean) → [ExplicitConstants/Defs](../HallLangStark/ExplicitConstants/Defs.lean) |
 | SuperellipticCurves | 2 | [Reduction/FiniteHeightExtension](Reduction/FiniteHeightExtension.lean) → [Heights/FiniteBaseChange](../SuperellipticCurves/ShapeHeight/Heights/FiniteBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

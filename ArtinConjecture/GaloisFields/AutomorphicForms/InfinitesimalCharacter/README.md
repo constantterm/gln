@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Partner
 
 [InfinitesimalCharacter/Main](Main.lean) → [PartnerRepresentation/Archimedean](../../Assembly/PartnerRepresentation/Archimedean.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `g0_sub`
 
-~~~lean
-theorem ArtinGalois.TopN2.nInfPar_holds : ArtinGalois.TopN2.NInfPar := by
-~~~
+In this directory, [InfinitesimalCharacter.RankZero](RankZero.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlaceParameter.lean](RealPlaceParameter.lean#L43) at line 43
+- $( x \thinspace y : \mathbf{N1} . G \thinspace F \thinspace 0 )$
 
-~~~lean
-theorem parR_to (e : RamanujanSelberg.G k n ≃ₜ* RamanujanSelberg.GK k n) (hE : RamanujanSelberg.IsAdelicModelComparison e) {φ : RamanujanSelberg.G k n → ℂ} {π : AutomorphicRepresentationsGL.Cusp k (Fin n)}
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g0_sub
+    (x y : RamanujanSelberg.G F 0) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothInfinitesimal<br/>Parameter"]
+    m1["RankZero"]
+    m2["Main"]
+    m3["Archimedean"]
+    m4["ClassicalStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MainTheorems.SmoothInfinitesimalParameter](../../Statements/MainTheorems/SmoothInfinitesimalParameter.lean) · [InfinitesimalCharacter.RankZero](RankZero.lean) · [InfinitesimalCharacter.Main](Main.lean) · [PartnerRepresentation.Archimedean](../../Assembly/PartnerRepresentation/Archimedean.lean) · [Chebotarev.ClassicalStatements](../../../SolubleLayers/AutomorphicForms/Chebotarev/ClassicalStatements.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexParameters | 1 | [InfinitesimalCharacter/Main](Main.lean) → [ComplexParameters/Defs](../ComplexParameters/Defs.lean) |
 | Families | 1 | [InfinitesimalCharacter/Main](Main.lean) → [Approximants/LevelForms](../../Families/Approximants/LevelForms.lean) |
 | SolubleLayers | 1 | [InfinitesimalCharacter/Main](Main.lean) → [Assembly/InfinitesimalParameter](../../../SolubleLayers/LinearMethod/Assembly/InfinitesimalParameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

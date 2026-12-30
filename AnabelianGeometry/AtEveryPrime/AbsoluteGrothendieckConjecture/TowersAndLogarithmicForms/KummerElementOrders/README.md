@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [TowersAndLogarit
 
 [KummerElementOrders/Main](Main.lean) → [FormsOfHomomorphisms/Main](../FormsOfHomomorphisms/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `kummerFunctionOrder_holds₇_atEveryPrime`
 
-~~~lean
-theorem kummerFunctionOrder_holds₇_atEveryPrime : kummerFunctionOrderAtEveryPrime p := by
-~~~
+In this directory, [KummerElementOrders.Main](Main.lean#L51) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `kummerFunctionOrderAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerFunctionOrder_holds₇_atEveryPrime :
+    kummerFunctionOrderAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.KummerElementOrders.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.KummerElementOrders.Main"]
+    m2["Places"]
+    m3["KummerStatements"]
+    m4["FormsOf<br/>Homomorphisms.Main"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerElementOrders.Main](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/KummerElementOrders/Main.lean) · [KummerElementOrders.Main](Main.lean) · [GaloisTheoryOfTower.Places](../GaloisTheoryOfTower/Places.lean) · [FormsOfHomomorphisms.KummerStatements](../FormsOfHomomorphisms/KummerStatements.lean) · [FormsOfHomomorphisms.Main](../FormsOfHomomorphisms/Main.lean) · [TowerForms.Part01](../../SmoothCurveNoNode/TowerForms/Part01.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsOfHomomorphisms | 1 | [KummerElementOrders/Main](Main.lean) → [FormsOfHomomorphisms/Main](../FormsOfHomomorphisms/Main.lean) |
 | SmoothCurveNoNode | 1 | [KummerElementOrders/Main](Main.lean) → [TowerForms/Part01](../../SmoothCurveNoNode/TowerForms/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

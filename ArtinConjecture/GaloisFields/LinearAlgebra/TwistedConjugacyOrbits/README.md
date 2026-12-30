@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TwistedConjugacyOrbits/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `exists_moved`
 
-~~~lean
-theorem ArtinGalois.KA.relevantOrbitClassification_holds : ArtinGalois.KA.RelevantOrbitClassification := by
-~~~
+In this directory, [TwistedConjugacyOrbits.MonomialAscents](MonomialAscents.lean#L28) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneStep.lean](RankOneStep.lean#L167) at line 167
+- $( c : \mathsf{Conj} \thinspace F \thinspace k )$
 
-~~~lean
-lemma rankOne_twistedConj_apply (c : Conj F k) (a b : Fin N → k) (s : Matrix (Fin N) (Fin N) k) (i j : Fin N) :
-~~~
+The conclusion is
+
+$$
+\exists \theta : k , c . \sigma \thinspace \theta \ne \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_moved
+    (c : Conj F k) :
+    ∃ θ : k, c.σ θ ≠ θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialReduction"]
+    m1["MonomialAscents"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TwistedConjugacyOrbits.MonomialReduction](MonomialReduction.lean) · [TwistedConjugacyOrbits.MonomialAscents](MonomialAscents.lean) · [TwistedConjugacyOrbits.Main](Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TwistedConjugacyOrbits/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | TraceFormula | 1 | [TwistedConjugacyOrbits/RankOneStep](RankOneStep.lean) → [RankOrbits/LowerMinors](../../TraceFormula/RankOrbits/LowerMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

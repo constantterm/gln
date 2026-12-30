@@ -16,17 +16,68 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Polarisation/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `repInj`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → NumberFieldPlaces.St_q1 → LocalZetaFunction.ClassClosedUnderSpan → LocalZetaFunction.St_cau → LocalZetaFunction.St_pi → LocalZetaFunction.TruncatedO…
-~~~
+In this directory, [Polarisation.RationalRepresentation](RationalRepresentation.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Expansion.lean](Expansion.lean#L50) at line 50
+- $\lbrace v : \mathsf{Pl} \thinspace k \rbrace$
 
-~~~lean
-theorem sesquilinear_expansion_add_smul (hfsum : TruncatedOperatorFiniteSum) (hlevj : LevelIffLocalLevel) (hpi : St_pi) [AdeleTopologyProperties k] (v : Pl k) (n : ℕ) (hn : 0 < n) (μ : Measure (v.adicCo…
-~~~
+- $( \mathsf{hq} : 1 \lt q \thinspace v )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace d : \mathbb{Z} \to \mathbb{C} \rbrace$
+
+- $\lbrace Q : \mathbb{C} [ X ] \rbrace$
+
+- $( e_{0} : \mathbb{Z} )$
+
+- $( \mathsf{h0} : \forall e \lt e_{0} , d \thinspace e = 0 )$
+
+- $( h : \mathsf{Rep} \thinspace v \thinspace n \thinspace d \thinspace 0 \thinspace Q )$
+
+The conclusion is
+
+$$
+\forall e , d \thinspace e = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem repInj
+    {v : Pl k}
+    (hq : 1 < q v)
+    {n : ℕ}
+    {d : ℤ → ℂ}
+    {Q : ℂ[X]}
+    (e₀ : ℤ)
+    (h0 : ∀ e < e₀, d e = 0)
+    (h : Rep v n d 0 Q) :
+    ∀ e, d e = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RationalRepresentation"]
+    m2["TruncatedCharacter"]
+    m3["Shift"]
+    m4["FunctionalEquation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLevelBound.Statement](../../../LocalLevelBound/Statement.lean) · [Polarisation.RationalRepresentation](RationalRepresentation.lean) · [LocalFunctionalEquation.TruncatedCharacter](../../LocalZetaFunction/LocalFunctionalEquation/TruncatedCharacter.lean) · [LocalIntegrals.Shift](../../LocalZetaFunction/LocalIntegrals/Shift.lean) · [Polarisation.FunctionalEquation](FunctionalEquation.lean)
 
 ## Files here
 
@@ -57,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Polarisation/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

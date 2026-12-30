@@ -16,17 +16,50 @@ One exit from this directory is [ProjectiveReduction](ProjectiveReduction.lean),
 
 [LinearAlgebra/ProjectiveReduction](ProjectiveReduction.lean) → [Polynomial/Symmetric](../Polynomial/Symmetric.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProjectiveReduction.lean](ProjectiveReduction.lean#L119) at line 119
+## Statement of `maxValue_eq_zero_iff`
 
-~~~lean
-theorem sameReduction_of_inertial (g : K →+* K) (inertial : ∀ a, v a ≤ 1 → v (g a - a) < 1)
-~~~
+In this directory, [LinearAlgebra.ProjectiveReduction](ProjectiveReduction.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Noetherian.lean](Noetherian.lean#L12) at line 12
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem ValuationSubring.exists_forall_valuation_le {ι : Type*} [Nonempty ι]
-~~~
+- $\lbrace x : \kappa \to K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{maxValue} \thinspace f \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem maxValue_eq_zero_iff
+    {f : F}
+    {x : κ → K} :
+    maxValue f x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ProjectiveReduction"]
+    m2["Congruence"]
+    m3["Proportional"]
+    m4["Symmetric"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbsoluteValue.Basic](../AbsoluteValue/Basic.lean) · [LinearAlgebra.ProjectiveReduction](ProjectiveReduction.lean) · [Valuation.Congruence](../Congruence.lean) · [Cone.Proportional](../../Projective/Cone/Proportional.lean) · [Polynomial.Symmetric](../Polynomial/Symmetric.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Modular | 1 | [LinearAlgebra/Noetherian](Noetherian.lean) → [Forms/Family](../../Modular/Forms/Family.lean) |
 | Polynomial | 1 | [LinearAlgebra/ProjectiveReduction](ProjectiveReduction.lean) → [Polynomial/Symmetric](../Polynomial/Symmetric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FullyFaithful](FullyFaithful.lean), imported by
 
 [InvertibleSheafDescent/FullyFaithful](FullyFaithful.lean) → [RiemannForm/LevelPairingKernel](../../AbelianVarieties/RiemannForm/LevelPairingKernel.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FullyFaithful.lean](FullyFaithful.lean#L518) at line 518
+## Statement of `gluedData_obj`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
-~~~
+In this directory, [InvertibleSheafDescent.EffectiveFlatAffineHom](EffectiveFlatAffineHom.lean#L327) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EffectiveFlatAffineHom.lean](EffectiveFlatAffineHom.lean#L977) at line 977
+- $( i : \iota )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_iso_toDescentData_of_isAffineHom_of_flat_of_surjective
-~~~
+The conclusion is
+
+$$
+( \mathsf{gluedData} \thinspace F \thinspace P \thinspace \mathsf{hP} \thinspace \mathsf{hf} \thinspace u \thinspace D \thinspace L \thinspace \mathsf{hL} \thinspace \psi ) . \mathsf{obj} \thinspace i = L \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma gluedData_obj
+    (i : ι) :
+    (gluedData F P hP hf u D L hL ψ).obj i = L i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FullyFaithful"]
+    m1["EffectiveFlatAffineHom"]
+    m2["ModulesStackOpenCover"]
+    m3["EffectiveOverAffine"]
+    m4["EffectiveOfCocycle"]
+    m5["MumfordBundle<br/>DescentTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InvertibleSheafDescent.FullyFaithful](FullyFaithful.lean) · [InvertibleSheafDescent.EffectiveFlatAffineHom](EffectiveFlatAffineHom.lean) · [InvertibleSheafDescent.ModulesStackOpenCover](ModulesStackOpenCover.lean) · [InvertibleSheafDescent.EffectiveOverAffine](EffectiveOverAffine.lean) · [InvertibleSheafDescent.EffectiveOfCocycle](EffectiveOfCocycle.lean) · [RiemannForm.MumfordBundleDescentTorsion](../../AbelianVarieties/RiemannForm/MumfordBundleDescentTorsion.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 5 | [InvertibleSheafDescent/FullyFaithful](FullyFaithful.lean) → [RiemannForm/LevelPairingKernel](../../AbelianVarieties/RiemannForm/LevelPairingKernel.lean) |
 | Curves | 1 | [InvertibleSheafDescent/ModulesStackOpenCover](ModulesStackOpenCover.lean) → [RelativePicard/PicardZeroZariskiSheaf](../../Curves/RelativePicard/PicardZeroZariskiSheaf.lean) |
 | Descent | 1 | [InvertibleSheafDescent/EffectiveOfCocycle](EffectiveOfCocycle.lean) → [Descent/FaithfullyFlatEffectiveDescent](../Descent/FaithfullyFlatEffectiveDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

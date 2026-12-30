@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [SecondKindRelation/Main](Main.lean) → [AffineAction/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `j2_z`
 
-~~~lean
-theorem j2_of (fr : AffineActionFrame) (tx : RootTowerProperties) : J2 := by
-~~~
+In this directory, [SecondKindRelation.StableRanges](StableRanges.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L7) at line 7
+- $\lbrace k : \mathsf{MulAut} \thinspace Y . Q \rbrace$
 
-~~~lean
-theorem j2_s2 {p : ℕ} [Fact p.Prime] {Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p} {X : Subgroup Y.Q → Subgroup Y.Q} {O : Subgroup Y.Q} {I : Subgroup Y.Q → Y.Q → Y.Q → ℤ_[p]} (dp : TwoForm…
-~~~
+- $( m : k \in G )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{lg} \thinspace k \thinspace ( 0 : Y . Q \to \mathbb{C} \mathbf{N1} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem j2_z
+    {k : MulAut Y.Q}
+    (m : k ∈ G) :
+    lg k (0 : Y.Q → ℂ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitLogarithm"]
+    m1["StableRanges"]
+    m2["EigenvectorWeight"]
+    m3["TopWeight"]
+    m4["RootDifferences"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SecondKindRelation.UnitLogarithm](UnitLogarithm.lean) · [SecondKindRelation.StableRanges](StableRanges.lean) · [SecondKindRelation.EigenvectorWeight](EigenvectorWeight.lean) · [SecondKindRelation.TopWeight](TopWeight.lean) · [SecondKindRelation.RootDifferences](RootDifferences.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SecondKindRelation/Main](Main.lean) → [AffineAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/La
 
 [SplitPrimes/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `mass_shift`
 
-~~~lean
-theorem exists_generator (S : Low M) (lie : Z.Lie) (hard : Hard k) (packs : k.HasPackings) (const : k ≤ constants L) :
-~~~
+In this directory, [SplitPrimes.Generation](Generation.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generation.lean](Generation.lean#L104) at line 104
+- $( u : Z )$
 
-~~~lean
-theorem generates {C : ℝ} (lie : Z.Lie) (c : 1 ≤ C) : ∃ ε > 0, ∀ ⦃R n⦄ ⦃Q : Partition L (Perm (Fin R))⦄ ⦃y : Fin R → Fin n → Bool⦄ ⦃U⦄,
-~~~
+- $( \varphi : Z \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{mass} \thinspace ( Z . \mathsf{shift} \thinspace u \thinspace \varphi ) = \mathsf{mass} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_shift
+    (u : Z)
+    (φ : Z → ℝ) :
+    mass (Z.shift u φ) = mass φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeritInvariant"]
+    m1["Generation"]
+    m2["SheetAction"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SplitPrimes.MeritInvariant](MeritInvariant.lean) · [SplitPrimes.Generation](Generation.lean) · [SplitPrimes.SheetAction](SheetAction.lean) · [SplitPrimes.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TransferCountabilityGerms.lean | 1 | [SplitPrimes/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

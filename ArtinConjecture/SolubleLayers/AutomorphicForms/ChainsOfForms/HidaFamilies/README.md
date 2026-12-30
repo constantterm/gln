@@ -16,17 +16,46 @@ One exit from this directory is [ClassicalPoint](ClassicalPoint.lean), imported 
 
 [HidaFamilies/ClassicalPoint](ClassicalPoint.lean) → [ChainsOfForms/HidaFamiliesNormal](../HidaFamiliesNormal.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassicalPoint.lean](ClassicalPoint.lean#L38) at line 38
+## Statement of `complex`
 
-~~~lean
-theorem seed [CanP] (up : Up) (ins : AutomorphicInputs) (f103 : AxisOpenLocus) (fs : SliceBasicProperties) {A : F0 D} {𝔊 : Loci D c} {φ0 : RamanujanSelberg.G D.K D.N → ℂ}
-~~~
+In this directory, [HidaFamilies.CuspidalOpen](CuspidalOpen.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [CuspidalOpen.lean](CuspidalOpen.lean#L53) at line 53
+Here $\mathbf{N1}$ denotes `IsTotallyComplex`.
 
-~~~lean
-theorem reach {A : F0 D} (R : Reached D A) : ∀ᶠ n in ArtinSoluble.NatHyperfilter, Reach D.K (R.F R.m n) := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D . K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complex :
+    IsTotallyComplex D.K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CuspidalOpen"]
+    m2["GaloisAction"]
+    m3["ChainBaseChange"]
+    m4["HidaFamiliesNormal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclicTowerBaseChange.Main](../../../../GaloisFields/AutomorphicForms/CyclicTowerBaseChange/Main.lean) · [HidaFamilies.CuspidalOpen](CuspidalOpen.lean) · [InvariantForms.GaloisAction](../../../../GaloisFields/Families/InvariantForms/GaloisAction.lean) · [CyclicBaseChange.ChainBaseChange](../../../../GaloisFields/AutomorphicForms/CyclicBaseChange/ChainBaseChange.lean) · [ChainsOfForms.HidaFamiliesNormal](../HidaFamiliesNormal.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HidaFamiliesNormal.lean | 5 | [HidaFamilies/ClassicalPoint](ClassicalPoint.lean) → [ChainsOfForms/HidaFamiliesNormal](../HidaFamiliesNormal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

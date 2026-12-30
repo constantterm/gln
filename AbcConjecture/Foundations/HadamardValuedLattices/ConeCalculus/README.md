@@ -16,17 +16,45 @@ One exit from this directory is [ProjectionsBarycenters](ProjectionsBarycenters.
 
 [ConeCalculus/ProjectionsBarycenters](ProjectionsBarycenters.lean) → [HadamardValuedLattices/ConeLemmas](../ConeLemmas.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectionsBarycenters.lean](ProjectionsBarycenters.lean#L54) at line 54
+## Statement of `cone_inner_symm`
 
-~~~lean
-theorem busemann_smul_eq_ip (x n : X) : auxiliaryFunction₃ (fun t : ℝ≥0 => t • x) n = ip x n := by
-~~~
+In this directory, [ConeCalculus.NormProduct](NormProduct.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sum.lean](Sum.lean#L140) at line 140
+- $( x \thinspace y : X )$
 
-~~~lean
-theorem flat_assoc (h : FlatCone K) (hx : x ∈ K) (hy : y ∈ K) (hz : z ∈ K) : x ⊞₂ y ⊞₂ z = x ⊞₂ (y ⊞₂ z) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace x \thinspace y = \mathsf{ip} \thinspace y \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cone_inner_symm
+    (x y : X) :
+    ip x y = ip y x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EuclideanCone"]
+    m1["NormProduct"]
+    m2["GeodesicLemmas"]
+    m3["Sum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HadamardValuedLattices.EuclideanCone](../EuclideanCone.lean) · [ConeCalculus.NormProduct](NormProduct.lean) · [HadamardValuedLattices.GeodesicLemmas](../GeodesicLemmas.lean) · [ConeCalculus.Sum](Sum.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConeLemmas.lean | 1 | [ConeCalculus/ProjectionsBarycenters](ProjectionsBarycenters.lean) → [HadamardValuedLattices/ConeLemmas](../ConeLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

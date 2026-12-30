@@ -16,17 +16,49 @@ One exit from this directory is [GaloisMain](GaloisMain.lean), imported by [Resu
 
 [CuspFormCorrespondence/GaloisMain](GaloisMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [GaloisMain.lean](GaloisMain.lean#L10) at line 10
+## Statement of `rt_mem_orbitSpan`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.galois_rep_definitions_comparison_holds : MainClauses.ArithmeticGeometry.GaloisRepDefinitionsComparison := fun k _ =>
-~~~
+In this directory, [CuspFormCorrespondence.BoundedVectors](BoundedVectors.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicRepresentations.lean](AdicRepresentations.lean#L101) at line 101
+- $( x )$
 
-~~~lean
-theorem s_adic (E : ∀ (F : Type) [Field F] [NumberField F], GeneralLinearForms.MainStatements₂.OverField F) (D : MainClauses.ArithmeticGeometry.AutomorphicFormDictionary) (k : Fld) [NumberField k] :
-~~~
+The conclusion is
+
+$$
+\forall w \in \mathsf{orbitSpan} \thinspace \varphi , \mathsf{rt} \thinspace x \thinspace w \in \mathsf{orbitSpan} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rt_mem_orbitSpan
+    (x) :
+    ∀ w ∈ orbitSpan φ, rt x w ∈ orbitSpan φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisStatement"]
+    m1["BoundedVectors"]
+    m2["Commuting<br/>EndomorphismGrowth"]
+    m3["PolynomialRoots"]
+    m4["GaloisMain"]
+    m5["Moments"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormCorrespondence.GaloisStatement](GaloisStatement.lean) · [CuspFormCorrespondence.BoundedVectors](BoundedVectors.lean) · [Temperedness.CommutingEndomorphismGrowth](../../../../Functoriality/SmallRank/AutomorphicForms/Temperedness/CommutingEndomorphismGrowth.lean) · [JacquetExponents.PolynomialRoots](../../../../Functoriality/SmallRank/PadicGroups/JacquetExponents/PolynomialRoots.lean) · [CuspFormCorrespondence.GaloisMain](GaloisMain.lean) · [JointSatoTate.Moments](../JointSatoTate/Moments.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JointSatoTate | 5 | [CuspFormCorrespondence/BoundedVectors](BoundedVectors.lean) → [JointSatoTate/Moments](../JointSatoTate/Moments.lean) |
 | GaloisRepresentations | 4 | [CuspFormCorrespondence/AdicRepresentations](AdicRepresentations.lean) → [LGroup/GeometricMatrixCoefficients](../../GaloisRepresentations/LGroup/GeometricMatrixCoefficients.lean) |
 | LanglandsParameters | 3 | [CuspFormCorrespondence/Main](Main.lean) → [LanglandsParameters/Main](../LanglandsParameters/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

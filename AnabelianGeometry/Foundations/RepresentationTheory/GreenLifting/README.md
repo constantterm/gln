@@ -16,17 +16,50 @@ One exit from this directory is [Statements](Statements.lean), imported by [Stat
 
 [GreenLifting/Statements](Statements.lean) → [ProductFormula/CoefficientRings](../../Statements/ProductFormula/CoefficientRings.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L10) at line 10
+## Statement of `kill_mul_keep`
 
-~~~lean
-def VirtualCharactersFormRing : Prop :=
-~~~
+In this directory, [GreenLifting.NilpotentPPart](NilpotentPPart.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( i : \iota )$
 
-~~~lean
-noncomputable def tf {k : Type} [Field k] {G : Type} [Group G] {m : ℕ} (t : k → ℂ)
-~~~
+- $( x : \forall j , M \thinspace j )$
+
+The conclusion is
+
+$$
+\mathsf{kill} \thinspace i \thinspace x \cdot \mathsf{keep} \thinspace i \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kill_mul_keep
+    (i : ι)
+    (x : ∀ j, M j) :
+    kill i x * keep i x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["NilpotentPPart"]
+    m2["PPartReduction"]
+    m3["FromBrauerClifford"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GreenLifting.NilpotentPPart](NilpotentPPart.lean) · [GreenLifting.PPartReduction](PPartReduction.lean) · [GreenLifting.FromBrauerClifford](FromBrauerClifford.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Imprimitivity | 2 | [GreenLifting/ClassFunction](ClassFunction.lean) → [Imprimitivity/Main](../Imprimitivity/Main.lean) |
 | CliffordTheory | 1 | [GreenLifting/Statements](Statements.lean) → [CliffordTheory/Statements](../CliffordTheory/Statements.lean) |
 | ElementarySubgroups | 1 | [GreenLifting/Defs](Defs.lean) → [ElementarySubgroups/RootOfUnitySums](../ElementarySubgroups/RootOfUnitySums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

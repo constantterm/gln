@@ -16,17 +16,52 @@ One exit from this directory is [Transport](Transport.lean), imported by [Automo
 
 [LocalData/Transport](Transport.lean) → [LinkedForms/SecondPlace](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/LinkedForms/SecondPlace.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Transport.lean](Transport.lean#L1810) at line 1810
+## Statement of `deg_conj`
 
-~~~lean
-theorem unitz_of (inj : Function.Injective φ) {H : Type} [Group H] (ρ : Representation ℂ H Y) (a : H →* Γ)
-~~~
+In this directory, [LocalData.Transport](Transport.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrystallineCharacters.lean](CrystallineCharacters.lean#L531) at line 531
+- $\lbrace s \thinspace g : \Gamma \thinspace p \rbrace$
 
-~~~lean
-theorem exists_weights_hb_of_goodC (hRN : SemistableCompatibility.T.MonodromyDatumPoints p) {H : Subgroup (Γ p)} {C : LRep p m} {J : Matrix (Fin m) (Fin m) ℤ} {G : ℕ}
-~~~
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Deg} \thinspace ( s \cdot g \cdot s^{-1} ) \thinspace a \thinspace b \leftrightarrow \mathsf{Deg} \thinspace g \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_conj
+    {s g : Γ p}
+    {a b : ℕ} :
+    Deg (s * g * s⁻¹) a b ↔ Deg g a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["Transport"]
+    m2["Statement"]
+    m3["WittIdempotents"]
+    m4["DecompositionGroupTwist"]
+    m5["EmbeddingClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [LocalData.Transport](Transport.lean) · [AnalyticHypotheses.Statement](../../../../Functoriality/SmallRank/Assembly/AnalyticHypotheses/Statement.lean) · [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [LocalData.DecompositionGroupTwist](DecompositionGroupTwist.lean) · [LocalData.EmbeddingClasses](EmbeddingClasses.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 6 | [LocalData/Transport](Transport.lean) → [EichlerShimura/CellFiltration](../../EtaleCohomology/EichlerShimura/CellFiltration.lean) |
 | ArtinConjecture | 3 | [LocalData/Transport](Transport.lean) → [SupercuspidalCrystalline/Lemmas](../../../../ArtinConjecture/AllFieldsProofs/AdelicLevels/SupercuspidalCrystalline/Lemmas.lean) |
 | IwahoriCongruence | 3 | [LocalData/Transport](Transport.lean) → [IwahoriCongruence/PolarisedStatement](../IwahoriCongruence/PolarisedStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

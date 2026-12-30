@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [WeightBound/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `stab`
 
-~~~lean
-theorem Bd_holds (hAx : AxLemma₄) (hT : Tate) : Bd := by
-~~~
+In this directory, [WeightBound.GradedDimensions](GradedDimensions.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdaptedFamily.lean](AdaptedFamily.lean#L11) at line 11
+- $( \mathsf{hr} : \forall i \thinspace x , w \thinspace i \thinspace x \in P . \Phi . \mathsf{range} )$
 
-~~~lean
-theorem leads (hAx : AxLemma₄) (hT : Tate) (g : Au l → M →ₗ[ℚ_[l]] M) (hP : ∀ i, P.IsPeriod₂ g (w i)) (hli : P.PeriodsIndependent w) :
-~~~
+- $( \mathsf{hli} : P . \mathbf{N1} \thinspace w )$
+
+Here $\mathbf{N1}$ denotes `PeriodsIndependent`, $\mathbf{N2}$ denotes `PowerFiltration`.
+
+The conclusion is
+
+$$
+\exists N , \mathbf{N2}_{3} \thinspace P \thinspace w \thinspace N = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stab
+    (hr : ∀ i x, w i x ∈ P.Φ.range)
+    (hli : P.PeriodsIndependent w) :
+    ∃ N, PowerFiltration₃ P w N = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Filtration"]
+    m1["GradedDimensions"]
+    m2["WeightSum"]
+    m3["LeadingTermBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeightBound.Filtration](Filtration.lean) · [WeightBound.GradedDimensions](GradedDimensions.lean) · [WeightBound.WeightSum](WeightSum.lean) · [WeightBound.LeadingTermBasis](LeadingTermBasis.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [WeightBound/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

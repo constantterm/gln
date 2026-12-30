@@ -16,17 +16,48 @@ One exit from this directory is [DiagonalAction](DiagonalAction.lean), imported 
 
 [LeibnizRule/DiagonalAction](DiagonalAction.lean) → [WeightOneNotAlone/CommutatorDerivative](../../HomologyCharacter/WeightOneNotAlone/CommutatorDerivative.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DiagonalAction.lean](DiagonalAction.lean#L15) at line 15
+## Statement of `allOrdersOfFirstOrder_holds_atEveryPrime`
 
-~~~lean
-theorem senOperator_difference_eq_sum_atEveryPrime (hEXT : SenOperatorOnFunctionsExistsAtEveryPrime p) (hALG : SenOperatorDerivationOfFiniteFunctionsAtEveryPrime p) (hsenEquivariant : SenOperatorEquivar…
-~~~
+In a related module on the import path, [Assembly.Part02](../Assembly/Part02.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `DerivativeOnTargetAtEveryPrime`.
 
-~~~lean
-theorem directional_leibniz_rule_of_atEveryPrime (hEXT : SenOperatorOnFunctionsExistsAtEveryPrime p) (hALG : SenOperatorDerivationOfFiniteFunctionsAtEveryPrime p) (hWT : WeightVectorIsEigenvectorAtEvery…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem allOrdersOfFirstOrder_holds_atEveryPrime :
+    DerivativeOnTargetAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.LeibnizRule.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.Assembly.Part02"]
+    m2["SenOperatorStability"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.LeibnizRule.Main"]
+    m4["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenOperatorOnFunctions.Assembly.Part02"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[LeibnizRule.Main](Main.lean) · [Assembly.Part02](../Assembly/Part02.lean) · [LeibnizRule.SenOperatorStability](SenOperatorStability.lean) · [LeibnizRule.Main](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/LeibnizRule/Main.lean) · [Assembly.Part02](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/Assembly/Part02.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [LeibnizRule/DiagonalAction](DiagonalAction.lean) → [ModuleJets/LeibnizRule](../../ClosedSurfaceGroups/ModuleJets/LeibnizRule.lean) |
 | FirstOrderJets | 1 | [LeibnizRule/DiagonalAction](DiagonalAction.lean) → [Leibniz/OperatorStability](../../FirstOrderJets/PolynomialDifferences/Leibniz/OperatorStability.lean) |
 | HomologyCharacter | 1 | [LeibnizRule/DiagonalAction](DiagonalAction.lean) → [WeightOneNotAlone/CommutatorDerivative](../../HomologyCharacter/WeightOneNotAlone/CommutatorDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [RootsOfUnity](RootsOfUnity.lean), imported by [
 
 [GeometricPlaceMatching/RootsOfUnity](RootsOfUnity.lean) → [KummerUnit/LocalReduction](../KummerUnit/LocalReduction.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L36) at line 36
+## Statement of `valuationSubringGaloisImage_top`
 
-~~~lean
-theorem exists_map_root_eq_primitiveRoot_pow_mul {F : Type} [Field F] {l : ℕ} (hl : l.Prime) {ζ : F} (hζ : IsPrimitiveRoot ζ l)
-~~~
+In this directory, [GeometricPlaceMatching.Equivariance](Equivariance.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaKummerRoot.lean](InertiaKummerRoot.lean#L26) at line 26
+- $( g : \mathbf{N1} \thinspace \mathsf{ka} \thinspace K \thinspace l )$
 
-~~~lean
-theorem not_dvd_ord_of_moves_root (hL : GeometricLevelProperties) (hl : l.Prime) (hlk : (l : ka) ≠ 0) (hK : IsFunField ka K)
-~~~
+Here $\mathbf{N1}$ denotes `proLGeometricGroup`, $\mathbf{N2}$ denotes `valuationSubringGaloisImage`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace g \thinspace \top = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationSubringGaloisImage_top
+    (g : proLGeometricGroup ka K l) :
+    valuationSubringGaloisImage g ⊤ = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Equivariance"]
+    m2["Transitivity"]
+    m3["MaximalProLGalois"]
+    m4["Fibers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GeometricPlaceMatching.Statements](Statements.lean) · [GeometricPlaceMatching.Equivariance](Equivariance.lean) · [GaloisExtensions.Transitivity](../../Curves/Valuations/GaloisExtensions/Transitivity.lean) · [UnramifiedDescent.MaximalProLGalois](../UnramifiedDescent/MaximalProLGalois.lean) · [GeometricPlaceMatching.Fibers](Fibers.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KummerUnit | 1 | [GeometricPlaceMatching/RootsOfUnity](RootsOfUnity.lean) → [KummerUnit/LocalReduction](../KummerUnit/LocalReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

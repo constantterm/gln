@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Stability/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `kl_inv_mem`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.…
-~~~
+In this directory, [Stability.CharacterBallIntegral](CharacterBallIntegral.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantBound.lean](DeterminantBound.lean#L27) at line 27
+- $( \mathsf{hB} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → St_stab → St_ball → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_li…
-~~~
+- $\lbrace t : v . \mathsf{adicCompletion} \thinspace k \rbrace$
+
+- $\lbrace \kappa : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) \rbrace$
+
+$$
+( h : \kappa \in \mathbf{N2}_{9} \thinspace v \thinspace n \thinspace t )
+$$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`, $\mathbf{N2}$ denotes `PrincipalCongruenceSubgroup`.
+
+The conclusion is
+
+$$
+\kappa^{-1} \in \mathbf{N2}_{9} \thinspace v \thinspace n \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kl_inv_mem
+    (hB : AdeleComponentProperties k)
+    {t : v.adicCompletion k}
+    {κ : GL (Fin n) (v.adicCompletion k)}
+    (h : κ ∈ PrincipalCongruenceSubgroup₉ v n t) :
+    κ⁻¹ ∈ PrincipalCongruenceSubgroup₉ v n t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelsAndContinuity"]
+    m1["CharacterBallIntegral"]
+    m2["NearIdentity"]
+    m3["BallIndicator"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BigCell.LevelsAndContinuity](../BigCell/LevelsAndContinuity.lean) · [Stability.CharacterBallIntegral](CharacterBallIntegral.lean) · [BigCell.NearIdentity](../../EisensteinSums/BigCell/NearIdentity.lean) · [FourierTransform.BallIndicator](../FourierTransform/BallIndicator.lean) · [Stability.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [Stability/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalAnalysis | 1 | [Stability/DeterminantBound](DeterminantBound.lean) → [LocalAnalysis/Conjugation](../LocalAnalysis/Conjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Part04](Part04.lean), imported by [Part20/Lemma
 
 [SectionOne/Part04](Part04.lean) → [Lemmas/Part07](../../Part20/Lemmas/Part07.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L122) at line 122
+## Statement of `kappa_j_eq_conj₂`
 
-~~~lean
-theorem c1_of : C1 := c1_holds
-~~~
+In this directory, [SectionOne.Part05](Part05.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L114) at line 114
+- $( q : P )$
 
-~~~lean
-theorem c0_tail (h : G.Good p x 1) (k0 : k ≠ 0) (z : ¬ ∀ v, G.gv v = 0) : ∃ e i i', i < i' ∧ ∀ l, l = i ∨ l = i' → ∀ H : Subgroup Q, H.Normal → IsClosed (H : Set Q) → (∀ j ≠ l, x j ∈ H) → G.c e ∈ H → x …
-~~~
+The conclusion is
+
+$$
+\kappa_{0} \thinspace ( X . j \thinspace q ) = \mathsf{MulAut} . \mathsf{conj} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kappa_j_eq_conj₂
+    (q : P) :
+    κ₀ (X.j q) = MulAut.conj q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part07"]
+    m1["Part05"]
+    m2["Part03"]
+    m3["Part06"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SectionOne.Part07](../../SectionOne/Part07.lean) · [SectionOne.Part05](Part05.lean) · [Statements.Part03](../../Statements/Part03.lean) · [SectionOne.Part06](Part06.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasPart11 | 2 | [SectionOne/Part07](Part07.lean) → [LemmasPart11/Part01](../LemmasPart11/Part01.lean) |
 | Part21 | 2 | [SectionOne/Part01](Part01.lean) → [Main/Part03](../../Part21/Main/Part03.lean) |
 | Part23 | 1 | [SectionOne/Part04](Part04.lean) → [Lemmas/Part23](../../Part23/Lemmas/Part23.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

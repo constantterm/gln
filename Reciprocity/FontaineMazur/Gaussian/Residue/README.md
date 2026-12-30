@@ -16,17 +16,47 @@ One exit from this directory is [CongruenceStability](CongruenceStability.lean),
 
 [Residue/CongruenceStability](CongruenceStability.lean) → [Gaussian/Residue](../Residue.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruenceStability.lean](CongruenceStability.lean#L24) at line 24
+## Statement of `previous_cases`
 
-~~~lean
-theorem norm_sq_le_pair_add (opposite : IsOpposite I o) (central : ∀ w, B.pair I w + B.pair o w ≤ 0)
-~~~
+In this directory, [Residue.Chain](Chain.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L114) at line 114
+- $( j : \mathsf{Fin} \thinspace c )$
 
-~~~lean
-theorem SharpHeights.exists_isDigitEnlargement (sharp : SharpHeights X) (z₀ : ℝ) (𝔭 : HeightOneSpectrum (𝓞 F)) :
-~~~
+The conclusion is
+
+$$
+( \forall v , \mathsf{previous} \thinspace v \thinspace j = 0 ) \lor \exists i \lt j , \forall v , \mathsf{previous} \thinspace v \thinspace j = v \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem previous_cases
+    (j : Fin c) :
+    (∀ v, previous v j = 0) ∨ ∃ i < j, ∀ v, previous v j = v i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallCarry"]
+    m1["Chain"]
+    m2["FiniteStage"]
+    m3["Defs"]
+    m4["Limit"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Probability.SmallCarry](../../../../ForMathlib/Probability/SmallCarry.lean) · [Residue.Chain](Chain.lean) · [Residue.FiniteStage](FiniteStage.lean) · [Gaussian.Defs](../Defs.lean) · [Residue.Limit](Limit.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Residue.lean | 2 | [Residue/CongruenceStability](CongruenceStability.lean) → [Gaussian/Residue](../Residue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

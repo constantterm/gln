@@ -16,17 +16,54 @@ One exit from this directory is [PullbackCompare](PullbackCompare.lean), importe
 
 [MarkedOrderReduction/PullbackCompare](PullbackCompare.lean) → [ProperMotives/EquivariantModification](../../../../Results/AllFields/ProperMotives/EquivariantModification.lean) → [ProperMotives/Main](../../../../Results/AllFields/ProperMotives/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PullbackCompare.lean](PullbackCompare.lean#L1262) at line 1262
+## Statement of `phaseTwoCont_iff`
 
-~~~lean
-theorem isPullbackSeq_concat_marked_two {k k' : Type u} [Field k] [Field k']
-~~~
+In this directory, [MarkedOrderReduction.OrderReductionSteps](OrderReductionSteps.lean#L201) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderReduction.lean](OrderReduction.lean#L38) at line 38
+- $( T : \mathsf{MarkedTriple} . \lbrace u \rbrace )$
 
-~~~lean
-theorem isMonomialSplitting_splitPair (E : List X.IdealSheafData) (I : X.IdealSheafData)
-~~~
+- $( s : \mathbf{N1} \thinspace T . \mathsf{structMap} \thinspace T . \mathsf{ideal} \thinspace T . \mathsf{mult} \thinspace T . \mathsf{boundary} )$
+
+Here $\mathbf{N1}$ denotes `MarkedBlowupData`.
+
+The conclusion is
+
+$$
+\mathsf{PhaseTwoCont} \thinspace T \thinspace s \leftrightarrow 1 \le \mathsf{phaseTwoInv} \thinspace T \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phaseTwoCont_iff
+    (T : MarkedTriple.{u})
+    (s : MarkedBlowupData T.structMap T.ideal T.mult T.boundary) :
+    PhaseTwoCont T s ↔ 1 ≤ phaseTwoInv T s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderReduction"]
+    m1["OrderReductionSteps"]
+    m2["BlowupData"]
+    m3["Concat"]
+    m4["FieldExtBaseChange"]
+    m5["OrderRedAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedOrderReduction.OrderReduction](OrderReduction.lean) · [MarkedOrderReduction.OrderReductionSteps](OrderReductionSteps.lean) · [Seq.BlowupData](../Seq/BlowupData.lean) · [Seq.Concat](../Seq/Concat.lean) · [MarkedOrderReduction.FieldExtBaseChange](FieldExtBaseChange.lean) · [MarkedOrderReduction.OrderRedAssembly](OrderRedAssembly.lean)
 
 ## Files here
 
@@ -90,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Monomial | 6 | [MarkedOrderReduction/ResidualOrderBound](ResidualOrderBound.lean) → [Monomial/MonomialOrderOffExceptional](../Monomial/MonomialOrderOffExceptional.lean) |
 | KollarRulesCorrect.lean | 3 | [MarkedOrderReduction/GeomInputs](GeomInputs.lean) → [Principalization/KollarRulesCorrect](../KollarRulesCorrect.lean) |
 | KollarAlgorithm.lean | 1 | [MarkedOrderReduction/OrderReduction](OrderReduction.lean) → [Principalization/KollarAlgorithm](../KollarAlgorithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

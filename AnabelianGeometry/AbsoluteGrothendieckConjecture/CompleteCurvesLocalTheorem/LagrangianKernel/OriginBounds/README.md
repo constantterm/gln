@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [OriginBounds/Main](Main.lean) → [LagrangianKernel/HalfDimension](../HalfDimension.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `co_sub_plane`
 
-~~~lean
-theorem originBounds_of_almostOrthonormalBasis (p : ℕ) [Fact p.Prime] : Gfx_Cut → TateAlgebraModuleAlmostOrthonormalBasisLattice → originBoundsWeightOnePart p := by
-~~~
+In this directory, [OriginBounds.Jets](Jets.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondCoefficient.lean](SecondCoefficient.lean#L48) at line 48
+- $( f \thinspace g : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem norm_second_coefficient_le [IsUltrametricDist L] (D : ConstantClassModuloVectorData p h R) {φ : D.K →+* L} (hφ : ∀ a, ‖φ a‖ = ‖a‖)
-~~~
+- $( i \thinspace j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`.
+
+The conclusion is
+
+$$
+\mathsf{co} \thinspace ( f - g ) \thinspace i \thinspace j = \mathsf{co} \thinspace f \thinspace i \thinspace j - \mathsf{co} \thinspace g \thinspace i \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_sub_plane
+    (f g : IteratedPowerSeries K)
+    (i j : ℕ) :
+    co (f - g) i j = co f i j - co g i j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulLinearAlgebra"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.OriginBounds.Jets"]
+    m2["DivisibleCombination"]
+    m3["LineCoefficients"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.OriginBounds.Jets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OriginBounds.KoszulLinearAlgebra](KoszulLinearAlgebra.lean) · [OriginBounds.Jets](Jets.lean) · [LineRestriction.DivisibleCombination](../../../ConstantClasses/LineRestriction/DivisibleCombination.lean) · [OriginBounds.LineCoefficients](LineCoefficients.lean) · [OriginBounds.Jets](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/LagrangianKernel/OriginBounds/Jets.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 7 | [OriginBounds/Main](Main.lean) → [OriginBounds/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/LagrangianKernel/OriginBounds/Main.lean) |
 | HalfDimension.lean | 1 | [OriginBounds/Main](Main.lean) → [LagrangianKernel/HalfDimension](../HalfDimension.lean) |
 | RestrictedForm.lean | 1 | [OriginBounds/SecondCoefficient](SecondCoefficient.lean) → [LagrangianKernel/RestrictedForm](../RestrictedForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

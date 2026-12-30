@@ -16,17 +16,49 @@ One exit from this directory is [LastColumn](LastColumn.lean), imported by [Oper
 
 [FaceKernel/LastColumn](LastColumn.lean) → [ThetaKappaNaturality/ProductDistributions](../../../../../AllFieldsProofs/Operators/ThetaKappaNaturality/ProductDistributions.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LastColumn.lean](LastColumn.lean#L170) at line 170
+## Statement of `exists_pmk_eq`
 
-~~~lean
-theorem integ_ker (ch : (p : R) = 0) (sm : IsLastVectorLevel X S χ O) (mem : φ ∈ schwartzOnQuotient (big n X S O).V (coef S (cong p K n) π)) (s : List I) (y m) :
-~~~
+In this directory, [FaceKernel.RadicalTrace](RadicalTrace.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L50) at line 50
+- $( \gamma : \mathsf{par} \thinspace ( \mathsf{endSub} \thinspace n \thinspace K \thinspace b ) )$
 
-~~~lean
-theorem main (κ : X.KroneckerData R) (h : H.Ok χ) (ch : (p : R) = 0) (sm : IsLastVectorLevel X S χ O) : ∃ tr, IsRadTr b tr ∧ Htpy R (-(deg K * (n + 2) * n : ℕ))
-~~~
+Here $\mathbf{N1}$ denotes `radicalLeviProduct`.
+
+The conclusion is
+
+$$
+\exists w \thinspace m , \mathbf{N1} \thinspace b \thinspace w \thinspace m = \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pmk_eq
+    (γ : par (endSub n K b)) :
+    ∃ w m, radicalLeviProduct b w m = γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KroneckerKernel"]
+    m1["RadicalTrace"]
+    m2["SmoothFamilies"]
+    m3["AbstractLocality"]
+    m4["LastColumn"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankOneMeasure.KroneckerKernel](../../RankOneMeasure/KroneckerKernel.lean) · [FaceKernel.RadicalTrace](RadicalTrace.lean) · [LatticeCount.SmoothFamilies](../../../Boundary/LatticeCount/SmoothFamilies.lean) · [Locality.AbstractLocality](../../../Boundary/Locality/AbstractLocality.lean) · [FaceKernel.LastColumn](LastColumn.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [FaceKernel/LastColumn](LastColumn.lean) → [ThetaKappaNaturality/ProductDistributions](../../../../../AllFieldsProofs/Operators/ThetaKappaNaturality/ProductDistributions.lean) |
 | EveryField | 1 | [FaceKernel/Main](Main.lean) → [NilpotentThetaLift/Orientation](../../../../EveryField/Compressions/Rigidity/NilpotentThetaLift/Orientation.lean) |
 | FaceKernelTrace.lean | 1 | [FaceKernel/Main](Main.lean) → [ThetaLift/FaceKernelTrace](../FaceKernelTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

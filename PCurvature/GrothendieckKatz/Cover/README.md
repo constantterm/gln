@@ -16,17 +16,47 @@ One exit from this directory is [Generic](Generic.lean), imported by [Grothendie
 
 [Cover/Generic](Generic.lean) → [Independence/Varieties](../Independence/Varieties.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Generic.lean](Generic.lean#L98) at line 98
+## Statement of `projectivityIdeal_ne_bot`
 
-~~~lean
-theorem BundleConnection.ZeroPCurvatures.exists_genericSolutions [SheafOfModules.IsLocallyFree E]
-~~~
+In this directory, [Cover.Etale](Etale.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converse.lean](Converse.lean#L122) at line 122
+- $[ \mathbf{N1} \thinspace S ]$
 
-~~~lean
-theorem BundleConnection.IsTrivialOn.zeroPCurvatures [SheafOfModules.IsLocallyFree E]
-~~~
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`, $\mathbf{N2}$ denotes `projectivityIdeal`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace S \thinspace M \ne \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projectivityIdeal_ne_bot
+    [IsNoetherianRing S] :
+    projectivityIdeal S M ≠ ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Simple"]
+    m1["Etale"]
+    m2["PicardVessiot"]
+    m3["Normalization"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cover.Simple](Simple.lean) · [Cover.Etale](Etale.lean) · [Cover.PicardVessiot](PicardVessiot.lean) · [Cover.Normalization](Normalization.lean)
 
 ## Subdirectories
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [Cover/Converse](Converse.lean) → [GrothendieckKatz/Main](../Main.lean) |
 | Independence | 1 | [Cover/Generic](Generic.lean) → [Independence/Varieties](../Independence/Varieties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

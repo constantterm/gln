@@ -16,17 +16,50 @@ One exit from this directory is [SubgroupStatements](SubgroupStatements.lean), i
 
 [LefschetzRationality/SubgroupStatements](SubgroupStatements.lean) → [DualInvariants/Reduction](../../GaloisRepresentations/DualInvariants/Reduction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubgroupStatements.lean](SubgroupStatements.lean#L15) at line 15
+## Statement of `fixedPlaceTraceCount_of`
 
-~~~lean
-def TowerSetup {l p : ℕ} [Fact l.Prime] {ka K : Type} [Field ka] [Field K] [Algebra ka K]
-~~~
+In this directory, [LefschetzRationality.FixedPlaceSum](FixedPlaceSum.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupStatements.lean](OpenSubgroupStatements.lean#L15) at line 15
+- $( \mathsf{hT} : \mathbf{N1} )$
 
-~~~lean
-def normalizedRepMatrix {l : ℕ} [Fact l.Prime] {C E : Type} [Field C] [Field E] [Algebra ℚ_[l] E]
-~~~
+- $( \mathsf{hC} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `WeightedTraceAtFixedPlace`, $\mathbf{N2}$ denotes `FixedPlacePairCount`, $\mathbf{N3}$ denotes `FixedPlaceTraceCount`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedPlaceTraceCount_of
+    (hT : WeightedTraceAtFixedPlace)
+    (hC : FixedPlacePairCount) :
+    FixedPlaceTraceCount
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedPlaceStatements"]
+    m1["FixedPlaceSum"]
+    m2["Part07"]
+    m3["TameAndPPart"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LefschetzRationality.FixedPlaceStatements](FixedPlaceStatements.lean) · [LefschetzRationality.FixedPlaceSum](FixedPlaceSum.lean) · [FunctionalEquation.Part07](../../Assembly/FunctionalEquation/Part07.lean) · [ExistenceTheorem.TameAndPPart](../../ClassFieldTheory/ExistenceTheorem/TameAndPPart.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [LefschetzRationality/FixedPlaceStatements](FixedPlaceStatements.lean) → [FixedPlaceCount/GeometricActionStatement](../../Curves/FixedPlaceCount/GeometricActionStatement.lean) |
 | GaloisCohomology | 2 | [LefschetzRationality/OpenSubgroupStatements](OpenSubgroupStatements.lean) → [CrossedHomomorphismTrace/Main](../../GaloisCohomology/CrossedHomomorphismTrace/Main.lean) |
 | Parts | 1 | [LefschetzRationality/SubgroupStatements](SubgroupStatements.lean) → [Parts/LratGlue](../../Parts/LratGlue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Windows/Main](Main.lean) → [Separation/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_test_dist`
 
-~~~lean
-theorem noTinyMaps {good} (W : 𝒞.Windows good) : 𝒞.NoTinyMaps good := W.noTinyMaps al (al.thick Unit)
-~~~
+In this directory, [Windows.LetterDistance](LetterDistance.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformRank.lean](UniformRank.lean#L23) at line 23
+- $( L : \mathsf{Lin} )$
 
-~~~lean
-theorem eventually_even (ι : Type) {J : Type} [Finite J] (a : J → 𝒞.A) (e : 0 < η) :
-~~~
+- $[ \mathsf{Ranked} \thinspace L ]$
+
+The conclusion is
+
+$$
+\exists Y , \forall X : \mathsf{Fin} \thinspace 2 \to L . \mathsf{Sub} \thinspace \mathsf{Unit} , \mathsf{dist} \thinspace ( X \thinspace 0 ) \thinspace ( X \thinspace 1 ) = 2 \cdot \mathsf{exc} \thinspace ( \mathsf{pi} \thinspace X ) \thinspace Y - \mathsf{rk} \thinspace ( X \thinspace 0 ) - \mathsf{rk} \thinspace ( X \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_test_dist
+    (L : Lin)
+    [Ranked L] :
+    ∃ Y, ∀ X : Fin 2 → L.Sub Unit, dist (X 0) (X 1) = 2 * exc (pi X) Y - rk (X 0) - rk (X 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformRank"]
+    m1["LetterDistance"]
+    m2["RealWindows"]
+    m3["SmallMaps"]
+    m4["TestCharts"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Windows.UniformRank](UniformRank.lean) · [Windows.LetterDistance](LetterDistance.lean) · [Windows.RealWindows](RealWindows.lean) · [Windows.SmallMaps](SmallMaps.lean) · [Isogeny.TestCharts](../Isogeny/TestCharts.lean)
 
 ## Subdirectories
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Charts | 1 | [FiniteDepth/Excess](FiniteDepth/Excess.lean) → [Charts/MeanGap](../Charts/MeanGap.lean) |
 | Main.lean | 1 | [Windows/Main](Main.lean) → [Separation/Main](../../Main.lean) |
 | Matching | 1 | [Windows/DigitsBlockCount](DigitsBlockCount.lean) → [Matching/PairTests](../Matching/PairTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

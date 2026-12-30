@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [Lengths/Main](Main.lean) → [Frobenius/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `degree_sect`
 
-~~~lean
-theorem exists_conj [IsGalois ℚ F] {V : (F ≃ₐ[ℚ] F) → Sys F ι} (hV : Conjugates V) {p : ℕ} [Fact p.Prime] {e : F →+* ℚ_[p]}
-~~~
+In this directory, [Lengths.JetsOfPairs](JetsOfPairs.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeOfPairs.lean](LatticeOfPairs.lean#L43) at line 43
+- $( J \thinspace i \thinspace j )$
 
-~~~lean
-theorem exists_length {T : Sys ℤ_[p] ι} (Φ : Crystal T) {S : Sys K ι} (hS : T.map (algebraMap ℤ_[p] ℂ_[p]) = S.map i)
-~~~
+The conclusion is
+
+$$
+( D . \mathsf{sect} \thinspace b \thinspace N \thinspace J \thinspace i \thinspace j ) . \mathsf{degree} \lt N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_sect
+    (J i j) :
+    (D.sect b N J i j).degree < N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingOrder"]
+    m1["JetsOfPairs"]
+    m2["JetCoefficients"]
+    m3["CompletedIntegers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lengths.VanishingOrder](VanishingOrder.lean) · [Lengths.JetsOfPairs](JetsOfPairs.lean) · [Lengths.JetCoefficients](JetCoefficients.lean) · [Lengths.CompletedIntegers](CompletedIntegers.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Lengths/Main](Main.lean) → [Frobenius/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

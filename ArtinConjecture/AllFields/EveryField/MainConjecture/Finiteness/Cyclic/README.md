@@ -16,17 +16,48 @@ One exit from this directory is [Basis](Basis.lean), imported by [BasePointConst
 
 [Cyclic/Basis](Basis.lean) → [Deformation/BasicCase](../../../LocalAtP/BasePointConstruction/Deformation/BasicCase.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Basis.lean](Basis.lean#L57) at line 57
+## Statement of `toMat_diag`
 
-~~~lean
-theorem exists_isLift (hF : F.F1) (dp : S.IsDeep) {i : ℕ} {α} (hα : α ∈ (wildLev F).homs (ZMod (p ^ i))) (triv : ∀ w ∈ pPlaces p, ∀ g : F.G, ↑g ∈ w.D → α g = 0)
-~~~
+In this directory, [Cyclic.Symmetric](Symmetric.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family.lean](Family.lean#L85) at line 85
+- $( t : \mathsf{Fin} \thinspace n \to A )$
 
-~~~lean
-theorem eq_of_charpoly {O Λ : Type} [CommRing O] [IsCNL O] [IsDomain O] [CommRing Λ] [IsCNL Λ] [Algebra O Λ] [Algebra O D] {P : GPt F n Λ} {T} (le : S ≤ T) (U : IsUniv O (.std F A) T P)
-~~~
+- $( d )$
+
+The conclusion is
+
+$$
+\mathsf{toMat} \thinspace t \thinspace ( . \mathsf{diagonal} \thinspace d ) = . \mathsf{diagonal} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toMat_diag
+    (t : Fin n → A)
+    (d) :
+    toMat t (.diagonal d) = .diagonal d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["Symmetric"]
+    m2["TriangularAlgebra"]
+    m3["Family"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompleteLocalRings.Completeness](../../../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [Cyclic.Symmetric](Symmetric.lean) · [GaloisPoints.TriangularAlgebra](../../../../GaloisPoints/TriangularAlgebra.lean) · [Cyclic.Family](Family.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Cyclic/Power](Power.lean) → [TameLift/DeepPrimeLift](../../../../../AllFieldsProofs/Selmer/TameLift/DeepPrimeLift.lean) |
 | Cyclic.lean | 1 | [Cyclic/Family](Family.lean) → [Finiteness/Cyclic](../Cyclic.lean) |
 | LocalAtP | 1 | [Cyclic/Basis](Basis.lean) → [Deformation/BasicCase](../../../LocalAtP/BasePointConstruction/Deformation/BasicCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

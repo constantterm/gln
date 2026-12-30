@@ -16,17 +16,55 @@ One exit from this directory is [SmoothingKernels](SmoothingKernels.lean), impor
 
 [KernelsHeckeCharacters/SmoothingKernels](SmoothingKernels.lean) → [KernelsHeckeCharacters/StrongApproximation](../Proofs/KernelsHeckeCharacters/StrongApproximation.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SmoothingKernels.lean](SmoothingKernels.lean#L12) at line 12
+## Statement of `pt_ne`
 
-~~~lean
-structure Ker (M : (Ad k)ˣ) (α : G k m → ℝ) : Prop where
-~~~
+In a related module on the import path, [KernelsHeckeCharacters.KernelSumOfSquares](../Proofs/KernelsHeckeCharacters/KernelSumOfSquares.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrescribedLocalBehaviour.lean](PrescribedLocalBehaviour.lean#L11) at line 11
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-def ChevalleyCongruencePrime : Prop := ∀ (k : Type) [Field k] [NumberField k] (S : Finset (Pl k)) (N : ℕ), N.Prime → ∃ T : Finset (Pl k), Disjoint T S ∧ ∀ x, SU S x → (∀ u ∈ T, u.valuation k (x - 1) < 1…
-~~~
+- $\lbrace Z : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{EE} \thinspace k ) \rbrace$
+
+- $( h : \mathsf{pt} \thinspace r \thinspace Z \ne 0 )$
+
+The conclusion is
+
+$$
+T \thinspace ( Z . \mathsf{val} - 1 ) \lt r \land T \thinspace ( ( Z^{-1} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{EE} \thinspace k ) ) . \mathsf{val} - 1 ) \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_ne
+    {r : ℝ}
+    {Z : GL (Fin m) (EE k)}
+    (h : pt r Z ≠ 0) :
+    T (Z.val - 1) < r ∧ T ((Z⁻¹ : GL (Fin m) (EE k)).val - 1) < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothingKernels"]
+    m1["KernelSumOfSquares"]
+    m2["CuspFormCompleteness"]
+    m3["StrongApproximation"]
+    m4["GodementBound"]
+    m5["ClassInnerProduct"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[KernelsHeckeCharacters.SmoothingKernels](SmoothingKernels.lean) · [KernelsHeckeCharacters.KernelSumOfSquares](../Proofs/KernelsHeckeCharacters/KernelSumOfSquares.lean) · [ConverseTheoremPreliminaries.CuspFormCompleteness](../ConverseTheoremPreliminaries/CuspFormCompleteness.lean) · [KernelsHeckeCharacters.StrongApproximation](../Proofs/KernelsHeckeCharacters/StrongApproximation.lean) · [KernelsHeckeCharacters.GodementBound](../Proofs/KernelsHeckeCharacters/GodementBound.lean) · [ClassAdmissibility.ClassInnerProduct](../ClassAdmissibility/ClassInnerProduct.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalMaassForms | 1 | [KernelsHeckeCharacters/SmoothingKernels](SmoothingKernels.lean) → [ClassicalMaassForms/Adelisation](../ClassicalMaassForms/Adelisation.lean) |
 | NumberFields | 1 | [KernelsHeckeCharacters/SmoothingKernels](SmoothingKernels.lean) → [LanglandsLemma/Statement](../NumberFields/AutomorphicForms/LanglandsLemma/Statement.lean) |
 | SphericalVectors | 1 | [KernelsHeckeCharacters/PrescribedLocalBehaviour](PrescribedLocalBehaviour.lean) → [SphericalVectors/DegreeOneInductions](../SphericalVectors/DegreeOneInductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

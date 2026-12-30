@@ -16,17 +16,49 @@ One exit from this directory is [MinimalComplex](MinimalComplex.lean), imported 
 
 [EtaleLocalStructure/MinimalComplex](MinimalComplex.lean) → [MinimalComplex/BaseChange](../../Families/MinimalComplex/BaseChange.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MinimalComplex.lean](MinimalComplex.lean#L9) at line 9
+## Statement of `ind_zero_or_one`
 
-~~~lean
-def Cx.HasRankPattern (C : Cx D c H) {R : Type} [CommRing R] (σ : bS D c →+* R) (r : ℕ → ℕ) : Prop :=
-~~~
+In a related module on the import path, [SimplePoints.RankPattern](../../Families/SimplePoints/RankPattern.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitenessAndEtale.lean](FinitenessAndEtale.lean#L6) at line 6
+- $( A : \mathsf{Set} \thinspace \mathbb{N} )$
 
-~~~lean
-def HeckeSupportFiniteOverBase : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H : Type) (C : Cx D c H), C.FamilyComplexHypotheses → ∀ b : Bse D c,
-~~~
+The conclusion is
+
+$$
+y \thinspace ( \mathsf{ind} \thinspace A ) = 0 \lor y \thinspace ( \mathsf{ind} \thinspace A ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_zero_or_one
+    (A : Set ℕ) :
+    y (ind A) = 0 ∨ y (ind A) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalComplex"]
+    m1["RankPattern"]
+    m2["CommutativeAlgebraLemmas"]
+    m3["GroupAction"]
+    m4["BaseChange"]
+    m5["FieldSplitting"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[EtaleLocalStructure.MinimalComplex](MinimalComplex.lean) · [SimplePoints.RankPattern](../../Families/SimplePoints/RankPattern.lean) · [Families.CommutativeAlgebraLemmas](../Families/CommutativeAlgebraLemmas.lean) · [EtaleLocalStructure.GroupAction](GroupAction.lean) · [MinimalComplex.BaseChange](../../Families/MinimalComplex/BaseChange.lean) · [MinimalComplex.FieldSplitting](../../Families/MinimalComplex/FieldSplitting.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 18 | [EtaleLocalStructure/GroupAction](GroupAction.lean) → [InvariantIdempotent/Main](../../Families/InvariantIdempotent/Main.lean) |
 | Algebra | 3 | [EtaleLocalStructure/FinitenessAndEtale](FinitenessAndEtale.lean) → [EtaleAlgebras/ClearingDenominators](../../Algebra/EtaleAlgebras/ClearingDenominators.lean) |
 | FamilyThroughBasePoint | 1 | [EtaleLocalStructure/FinitenessAndEtale](FinitenessAndEtale.lean) → [FamilyThroughBasePoint/RankComparison](../FamilyThroughBasePoint/RankComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

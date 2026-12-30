@@ -16,17 +16,52 @@ One exit from this directory is [Unitriangular](Unitriangular.lean), imported by
 
 [Characters/Unitriangular](Unitriangular.lean) → [Prym/Characters](../Characters.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unitriangular.lean](Unitriangular.lean#L182) at line 182
+## Statement of `exists_pairing_eq`
 
-~~~lean
-theorem exists_character_pow_ne_one {p g : ℕ} [Fact p.Prime] {P : ProfiniteGrp.{0}} (hg : 2 ≤ g)
-~~~
+In this directory, [Characters.Chains](Chains.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chains.lean](Chains.lean#L93) at line 93
+- $( \mathsf{hB} : B . \mathsf{Nondegenerate} )$
 
-~~~lean
-theorem nondegenerate_cupForm : (cupForm k g).Nondegenerate :=
-~~~
+- $\lbrace v : V \rbrace$
+
+- $( \mathsf{hv} : v \ne 0 )$
+
+- $( c : k )$
+
+The conclusion is
+
+$$
+\exists w , B \thinspace v \thinspace w = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pairing_eq
+    (hB : B.Nondegenerate)
+    {v : V}
+    (hv : v ≠ 0)
+    (c : k) :
+    ∃ w, B v w = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chains"]
+    m1["Unitriangular"]
+    m2["Characters"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Characters.Chains](Chains.lean) · [Characters.Unitriangular](Unitriangular.lean) · [Prym.Characters](../Characters.lean)
 
 ## Files here
 
@@ -52,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Characters.lean | 1 | [Characters/Unitriangular](Unitriangular.lean) → [Prym/Characters](../Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

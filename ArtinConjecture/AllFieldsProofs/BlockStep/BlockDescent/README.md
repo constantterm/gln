@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Block
 
 [BlockDescent/Main](Main.lean) → [BlockStep/Descent](../../../AllFields/EveryField/BlockStep/Descent.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `kos_d_ne`
 
-~~~lean
-theorem main (Y : FunctorialDescentData A 𝒞 r) (h : Y.Ok) {𝒬 : Set 𝒞}
-~~~
+In this directory, [BlockDescent.KoszulComplex](KoszulComplex.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalNilpotence.lean](LocalNilpotence.lean#L169) at line 169
+- $\lbrace n \thinspace n^{\prime} : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem nilOn_all {π : CochainComplex 𝒞 ℤ} (XT : ∀ j, 1 ≤ j → ∀ n, Y.IsLocallyNilpotentOnTotal j π n) :
-~~~
+- $( h : n^{\prime} \ne n + 1 )$
+
+The conclusion is
+
+$$
+( \mathsf{kos} \thinspace E \thinspace g \thinspace t ) . d \thinspace n \thinspace n^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kos_d_ne
+    {n n' : ℤ}
+    (h : n' ≠ n + 1) :
+    (kos E g t).d n n' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeAndShift"]
+    m1["KoszulComplex"]
+    m2["Basic"]
+    m3["FunctorialComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BlockDescent.ConeAndShift](ConeAndShift.lean) · [BlockDescent.KoszulComplex](KoszulComplex.lean) · [BlockDescent.Basic](Basic.lean) · [BlockDescent.FunctorialComplexes](FunctorialComplexes.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [BlockDescent/Main](Main.lean) → [BlockStep/Descent](../../../AllFields/EveryField/BlockStep/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Anab
 
 [Unique/Uniqueness](Uniqueness.lean) → [CoveringTowers/LiftingMain](../LiftingMain.lean) → [CoveringTowers/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L12) at line 12
+## Statement of `exists_notMem`
 
-~~~lean
-theorem uniquenessStep (h : Standing ρ X) : UniquenessStep X := fun L L' _ _ hS hS' similar =>
-~~~
+In this directory, [Unique.Koszul](Koszul.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( i \thinspace j \thinspace l : \mathsf{Fin} \thinspace K . \mathsf{rank} )$
 
-~~~lean
-theorem rigidityStep (h : Standing ρ X) : RigidityStep ρ X := fun hk V hV _ _ hS hS' U =>
-~~~
+The conclusion is
+
+$$
+\exists m , m \notin ( \lbrace i , j , l \rbrace : \mathsf{Set} \thinspace ( \mathsf{Fin} \thinspace K . \mathsf{rank} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_notMem
+    (i j l : Fin K.rank) :
+    ∃ m, m ∉ ({i, j, l} : Set (Fin K.rank))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matching"]
+    m1["Koszul"]
+    m2["Basic"]
+    m3["Alexander"]
+    m4["Magnus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Unique.Matching](Matching.lean) · [Unique.Koszul](Koszul.lean) · [Crowell.Basic](../Crowell/Basic.lean) · [Unique.Alexander](Alexander.lean) · [Lifts.Magnus](../Lifts/Magnus.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftingMain.lean | 2 | [Unique/Main](Main.lean) → [CoveringTowers/LiftingMain](../LiftingMain.lean) |
 | Lifts | 1 | [Unique/Koszul](Koszul.lean) → [Lifts/Magnus](../Lifts/Magnus.lean) |
 | Metabelian | 1 | [Unique/Uniqueness](Uniqueness.lean) → [Metabelian/Uniqueness](../Metabelian/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

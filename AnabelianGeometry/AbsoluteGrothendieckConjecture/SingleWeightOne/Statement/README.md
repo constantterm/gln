@@ -16,11 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [HodgeTateRankTwo
 
 [Statement/Defs](Defs.lean) → [FreeRankOneModule/Statements](../../HodgeTateRankTwoLattice/FreeRankOneModule/Statements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `ex_red_surj`
 
-~~~lean
-def TateBoundEveryLattice : Prop :=
-~~~
+In a related module on the import path, [ProjectorExtension.ReductionModPrime](../../SurfaceQuotient/ProjectorExtension/ReductionModPrime.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace h : \mathbb{N} \rbrace$
+
+- $( g : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace ( \mathsf{ZMod} \thinspace p ) )$
+
+Here $\mathbf{N1}$ denotes `padicIntMvPowerSeries`, $\mathbf{N2}$ denotes `ex_red`.
+
+The conclusion is
+
+$$
+\exists f : \mathbf{N1} \thinspace p \thinspace h , \mathbf{N2} \thinspace h \thinspace f = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_red_surj
+    {h : ℕ}
+    (g : MvPowerSeries (Fin h) (ZMod p)) :
+    ∃ f : padicIntMvPowerSeries p h, ex_red h f = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement.Defs"]
+    m1["ReductionModPrime"]
+    m2["SenData.Defs"]
+    m3["Invariants"]
+    m4["Statements"]
+    m5["Statements.Defs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statement.Defs](Defs.lean) · [ProjectorExtension.ReductionModPrime](../../SurfaceQuotient/ProjectorExtension/ReductionModPrime.lean) · [SenData.Defs](../../SenDataFromTilt/SenData/Defs.lean) · [Statements.Invariants](../../PadicPeriodAnalysis/Statements/Invariants.lean) · [FreeRankOneModule.Statements](../../HodgeTateRankTwoLattice/FreeRankOneModule/Statements.lean) · [Statements.Defs](../../GaussPointSenTheory/Statements/Defs.lean)
 
 ## Files here
 
@@ -50,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MultiplicativeLeafOperator | 2 | [Statement/Defs](Defs.lean) → [MultiplicativeLeafOperator/BinomialSeries](../MultiplicativeLeafOperator/BinomialSeries.lean) |
 | SurfaceQuotient | 2 | [Statement/Defs](Defs.lean) → [GramMatrix/Valuation](../../SurfaceQuotient/GramMatrix/Valuation.lean) |
 | Assembly | 1 | [Statement/Defs](Defs.lean) → [Assembly/MaximalIdealGaussNorms](../Assembly/MaximalIdealGaussNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

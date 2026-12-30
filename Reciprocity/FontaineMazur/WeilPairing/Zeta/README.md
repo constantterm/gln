@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/We
 
 [Zeta/Main](Main.lean) → [WeilPairing/ExplicitFormula](../ExplicitFormula.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `fieldPairing_rat`
 
-~~~lean
-theorem pairing_zero_eq {D : ℝ → ℝ} (hD : IsTest D) :
-~~~
+In this directory, [Zeta.Main](Main.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gamma.lean](Gamma.lean#L143) at line 143
+- $( D : \mathbb{R} \to \mathbb{R} )$
 
-~~~lean
-theorem gammaTerm_add_one {s : ℂ} (hs : 1 ≤ s.re) : gammaTerm (s + 1) =
-~~~
+The conclusion is
+
+$$
+\mathsf{fieldPairing} \thinspace \mathbb{Q} \thinspace D = \mathsf{pairing} \thinspace D \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fieldPairing_rat
+    (D : ℝ → ℝ) :
+    fieldPairing ℚ D = pairing D 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Zeta.ExplicitFormula"]
+    m1["Main"]
+    m2["WeilPairing.<br/>ExplicitFormula"]
+    m3["DegreeOnePrimes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Zeta.ExplicitFormula](ExplicitFormula.lean) · [Zeta.Main](Main.lean) · [WeilPairing.ExplicitFormula](../ExplicitFormula.lean) · [Roots.DegreeOnePrimes](../../DeRham/Algebraic/Roots/DegreeOnePrimes.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 1 | [Zeta/Main](Main.lean) → [Roots/DegreeOnePrimes](../../DeRham/Algebraic/Roots/DegreeOnePrimes.lean) |
 | ExplicitFormula.lean | 1 | [Zeta/Main](Main.lean) → [WeilPairing/ExplicitFormula](../ExplicitFormula.lean) |
 | Zeros | 1 | [Zeta/ExplicitFormula](ExplicitFormula.lean) → [Spectrum/EulerProductContinuation](../../Zeros/Spectrum/EulerProductContinuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

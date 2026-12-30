@@ -16,17 +16,49 @@ One exit from this directory is [PartialSums](PartialSums.lean), imported by [Al
 
 [UnitaryExponents/PartialSums](PartialSums.lean) → [ArchimedeanComponents/CoefficientDecay](../../../../Results/AllFields/ArchimedeanComponents/CoefficientDecay.lean) → [ArchimedeanComponents/Main](../../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PartialSums.lean](PartialSums.lean#L528) at line 528
+## Statement of `Gram_pos`
 
-~~~lean
-theorem reorder (a b : Fin n → ℤ × ℂ) (ha : Antitone fun l => (a l).2.re) (hb : Antitone fun l => (b l).2.re)
-~~~
+In this directory, [UnitaryExponents.UnitaryQuotient](UnitaryQuotient.lean#L673) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L515) at line 515
+- $( g : G \thinspace \mathbb{C} \thinspace ( j + l ) )$
 
-~~~lean
-theorem MS_holds : ArchimedeanComponentProperty := R.ms_of_unitaryExponentBoundComplexPlaces (ExponentUpperBound.glue LanglandsLimit.low (upC ZetaIntegralBound.psiConv (RealPlaceExponents₃.residueBound_…
-~~~
+The conclusion is
+
+$$
+\exists r : \mathbb{R} , 0 \lt r \land ( \mathsf{Gram} \thinspace g . \mathsf{val} ) . \mathsf{det} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Gram_pos
+    (g : G ℂ (j + l)) :
+    ∃ r : ℝ, 0 < r ∧ (Gram g.val).det = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialSums"]
+    m1["UnitaryQuotient"]
+    m2["Lemmas"]
+    m3["GindikinKarpelevich"]
+    m4["CellExtension"]
+    m5["InfinitesimalCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryExponents.PartialSums](PartialSums.lean) · [UnitaryExponents.UnitaryQuotient](UnitaryQuotient.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [LanglandsClassification.GindikinKarpelevich](../LanglandsClassification/GindikinKarpelevich.lean) · [UnitaryExponents.CellExtension](CellExtension.lean) · [IsobaricTwists.InfinitesimalCharacters](../../AutomorphicForms/IsobaricTwists/InfinitesimalCharacters.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 7 | [UnitaryExponents/Main](Main.lean) → [Ramanujan/NoLocalPole](../../AutomorphicForms/Ramanujan/NoLocalPole.lean) |
 | TraceFormula | 5 | [UnitaryExponents/PartialSums](PartialSums.lean) → [TwistedSpectralSide/CuspidalData](../../TraceFormula/TwistedSpectralSide/CuspidalData.lean) |
 | Assembly | 4 | [UnitaryExponents/CellExtension](CellExtension.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

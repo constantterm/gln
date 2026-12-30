@@ -16,17 +16,55 @@ One exit from this directory is [InnerCriterion](InnerCriterion.lean), imported 
 
 [JordanBlocks/InnerCriterion](InnerCriterion.lean) → [GraphsOfSurfaceGroups/MultiplierTheorem](../../GraphsOfSurfaceGroups/MultiplierTheorem.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InnerCriterion.lean](InnerCriterion.lean#L122) at line 122
+## Statement of `log_eq_zero_of_fixed_by_line_point`
 
-~~~lean
-theorem eq_one_of_trivial_on_homs {U : Subgroup Y.Q} (cU : IsOpenCharacteristicSubgroup U) {l₀ : Y.Q → ℂ_[p]} (h0 : IsZeroExtendedHom U l₀) (n0 : lg (τ (ofAdd 1)) l₀ ≠ 0) {y : Y.Q} {z : Multiplicative ℤ…
-~~~
+In this directory, [JordanBlocks.UnipotentClosure](UnipotentClosure.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentClosure.lean](UnipotentClosure.lean#L96) at line 96
+- $\lbrace w : \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem unipotent_closure_powers (n m : ℕ) (h : ((pb (τ (ofAdd 1) ^ n) - 1) ^ m) l = 0) (z : ℤ_[p]) : ((pb (τ (ofAdd (z * n))) - 1) ^ m) l = 0 := by
-~~~
+- $( \mathsf{w0} : w \ne 0 )$
+
+- $( h : l \thinspace \circ \tau \thinspace ( \mathsf{ofAdd} \thinspace w ) = l )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{lg} \thinspace ( \tau \thinspace ( \mathsf{ofAdd} \thinspace 1 ) ) \thinspace l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_eq_zero_of_fixed_by_line_point
+    {w : ℤ_[p]}
+    (w0 : w ≠ 0)
+    (h : l ∘ τ (ofAdd w) = l) :
+    lg (τ (ofAdd 1)) l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SaturatedLogarithm<br/>Statements"]
+    m1["UnipotentClosure"]
+    m2["Averages"]
+    m3["InnerCriterion"]
+    m4["BaseFieldFunctional"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AffineAction.SaturatedLogarithmStatements](../SaturatedLogarithmStatements.lean) · [JordanBlocks.UnipotentClosure](UnipotentClosure.lean) · [Centralizers.Averages](../../Centralizers/Averages.lean) · [JordanBlocks.InnerCriterion](InnerCriterion.lean) · [RationalPlane.BaseFieldFunctional](../RationalPlane/BaseFieldFunctional.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphsOfSurfaceGroups | 1 | [JordanBlocks/InnerCriterion](InnerCriterion.lean) → [GraphsOfSurfaceGroups/MultiplierTheorem](../../GraphsOfSurfaceGroups/MultiplierTheorem.lean) |
 | Preliminaries.lean | 1 | [JordanBlocks/Main](Main.lean) → [AffineAction/Preliminaries](../Preliminaries.lean) |
 | Towers | 1 | [JordanBlocks/InnerCriterion](InnerCriterion.lean) → [SecondKindRelation/UnitLogarithm](../Towers/SecondKindRelation/UnitLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

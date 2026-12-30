@@ -16,17 +16,53 @@ One exit from this directory is [StepRing](StepRing.lean), imported by [Families
 
 [WeightSteps/StepRing](StepRing.lean) → [GaloisDeformations/StepRingGenerators](../GaloisDeformations/StepRingGenerators.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepRing.lean](StepRing.lean#L105) at line 105
+## Statement of `monoPart_ne`
 
-~~~lean
-theorem ringOf_of_aux (hS : ∀ (p : ℕ) [Fact p.Prime], PeriodModule.StepRingU p) (hD : UnitaryCusps.StepRingEndpoints.StepDimEq)
-~~~
+In this directory, [WeightSteps.StepConditions](StepConditions.lean#L162) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AntitoneWeights.lean](AntitoneWeights.lean#L254) at line 254
+- $( \mathsf{hx} : \forall e \in T , x \thinspace e \ne 0 )$
 
-~~~lean
-theorem weightsAndDirectionsExist_of (hK : KapOf) (hC : EmCov) (hS : EmSep) (hU : UnitExp) : ChangeOfWeight.WeightChangeSteps.T.WeightsAndDirectionsExist := by
-~~~
+- $( \mathsf{lam} : S \to \mathsf{Fin} \thinspace m \to \mathbb{Z} )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{monoPart} \thinspace T \thinspace x \thinspace \mathsf{lam} \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monoPart_ne
+    (hx : ∀ e ∈ T, x e ≠ 0)
+    (lam : S → Fin m → ℤ)
+    (k : ℕ) :
+    monoPart T x lam k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["StepConditions"]
+    m2["StepData"]
+    m3["RefinedLimits"]
+    m4["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [WeightSteps.StepConditions](StepConditions.lean) · [WeightChange.StepData](../WeightChange/StepData.lean) · [WeightChange.RefinedLimits](../../Statements/WeightChange/RefinedLimits.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [WeightSteps/StepConditions](StepConditions.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | GaloisDeformations | 3 | [WeightSteps/StepRing](StepRing.lean) → [GaloisDeformations/StepRingGenerators](../GaloisDeformations/StepRingGenerators.lean) |
 | HeckeAlgebras | 1 | [WeightSteps/VanishingAtDiagonalPoints](VanishingAtDiagonalPoints.lean) → [ParahoricLevel/StepEndpoints](../../HeckeAlgebras/ParahoricLevel/StepEndpoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

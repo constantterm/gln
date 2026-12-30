@@ -16,17 +16,57 @@ One exit from this directory is [Minimal](Minimal.lean), imported by [AllFields/
 
 [GenericPoints/Minimal](Minimal.lean) → [GaloisPoints/InitialPoints](../../../AllFields/GaloisPoints/InitialPoints.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Minimal.lean](Minimal.lean#L45) at line 45
+## Statement of `not_collides`
 
-~~~lean
-theorem minimal_of_submersion (ok : Ok n b S) {z : Point (Y n b S)} (hz : z.IsSeed) (gen : z.ker = I0 n b S)
-~~~
+In this directory, [GenericPoints.Construction](Construction.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L87) at line 87
+- $( h : z . \mathsf{IsSeed} )$
 
-~~~lean
-theorem spans_of_seed (ok : Ok n b S) (h : z.IsSeed) : z.pt.Spans := by
-~~~
+- $\lbrace i \thinspace l : \mathsf{Fin} \thinspace ( n + 1 ) \rbrace$
+
+- $( \mathsf{ne} : i \ne l )$
+
+Here $\mathbf{N1}$ denotes `characterRatioPrimes`.
+
+The conclusion is
+
+$$
+\forall w \in S , \neg S . \mathsf{Collides} \thinspace ( z . \mathbf{N1} \thinspace i \thinspace l ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_collides
+    (h : z.IsSeed)
+    {i l : Fin (n + 1)}
+    (ne : i ≠ l) :
+    ∀ w ∈ S, ¬ S.Collides (z.characterRatioPrimes i l) w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Span"]
+    m1["Construction"]
+    m2["NonSpanningLocus"]
+    m3["PointsAndPrimes"]
+    m4["Fibre"]
+    m5["LinkMinimal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericPoints.Span](Span.lean) · [GenericPoints.Construction](Construction.lean) · [GaloisPoints.NonSpanningLocus](../../../AllFields/GaloisPoints/NonSpanningLocus.lean) · [GaloisPoints.PointsAndPrimes](../../../AllFields/GaloisPoints/PointsAndPrimes.lean) · [GenericPoints.Fibre](Fibre.lean) · [GenericPoints.LinkMinimal](LinkMinimal.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 9 | [GenericPoints/CoefficientExtensionMinimality](CoefficientExtensionMinimality.lean) → [GaloisPoints/InitialPoints](../../../AllFields/GaloisPoints/InitialPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

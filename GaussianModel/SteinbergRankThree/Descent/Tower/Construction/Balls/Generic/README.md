@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Construction/Jet
 
 [Generic/Main](Main.lean) → [JetTails/Defs](../../JetTails/Defs.lean) → … 17 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `Separated₃.fst`
 
-~~~lean
-theorem eventually_small {K : Ground} (O : Origin₃ K) : ∀ᶠ B in atTop, O.Small B := by
-~~~
+In this directory, [Generic.Curves](Curves.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curves.lean](Curves.lean#L143) at line 143
+$$
+( h : \mathsf{Separated}_{3} \thinspace O \thinspace B )
+$$
 
-~~~lean
-theorem Separated₃.isGeneric (h : Separated₃ O B) (p : O.Proper B) (z : Centre K L) : O.IsGeneric z B := by
-~~~
+- $( p : O . \mathsf{Proper} \thinspace B )$
+
+- $( z : \mathsf{Centre} \thinspace K \thinspace L )$
+
+The conclusion is
+
+$$
+( O . \mathsf{divisor} \thinspace z \thinspace B ) . 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Separated₃.fst
+    (h : Separated₃ O B)
+    (p : O.Proper B)
+    (z : Centre K L) :
+    (O.divisor z B).1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparationEstimate"]
+    m1["Construction.Balls.<br/>Generic.Curves"]
+    m2["Multipliers.Balls.<br/>Generic.Curves"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Generic.SeparationEstimate](SeparationEstimate.lean) · [Generic.Curves](Curves.lean) · [Generic.Curves](../../../../../../RankTwo/Multipliers/Balls/Generic/Curves.lean) · [Generic.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussianFlags | 1 | [Generic/Main](Main.lean) → [GaussianFlags/Main](../GaussianFlags/Main.lean) |
 | JetTails | 1 | [Generic/Main](Main.lean) → [JetTails/Defs](../../JetTails/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

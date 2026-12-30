@@ -16,17 +16,49 @@ One exit from this directory is [LeafForms](LeafForms.lean), imported by [Closed
 
 [EulerOperator/LeafForms](LeafForms.lean) → [RadialSplitting/GaussPointLine](../../ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeafForms.lean](LeafForms.lean#L86) at line 86
+## Statement of `exists_tangentForm_ne_zero`
 
-~~~lean
-theorem pt_tan : M.Tan G.io (M.bt G c b) (Fin.cons 1 w) := by
-~~~
+In this directory, [EulerOperator.TorsionLeafModule](TorsionLeafModule.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionLeafModule.lean](TorsionLeafModule.lean#L115) at line 115
+- $( i : \mathsf{Fin} \thinspace ( m + 1 ) )$
 
-~~~lean
-theorem finrank_leafModule_W1 : Module.finrank (LeafSeriesFractionField m CC) (M.lf io β w).W1 = M.n + 1 :=
-~~~
+The conclusion is
+
+$$
+\exists r , \beta \thinspace i \thinspace ( M . \delta \thinspace r ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tangentForm_ne_zero
+    (i : Fin (m + 1)) :
+    ∃ r, β i (M.δ r) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafCocycles"]
+    m1["TorsionLeafModule"]
+    m2["TorsionTranslations"]
+    m3["GaussPointLeaf"]
+    m4["WeightOneLines"]
+    m5["GaussPointLine"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerOperator.LeafCocycles](LeafCocycles.lean) · [EulerOperator.TorsionLeafModule](TorsionLeafModule.lean) · [EulerOperator.TorsionTranslations](TorsionTranslations.lean) · [EulerOperator.GaussPointLeaf](GaussPointLeaf.lean) · [LineEigenbases.WeightOneLines](../../ClosedGroupsModuloCusps/LineEigenbases/WeightOneLines.lean) · [RadialSplitting.GaussPointLine](../../ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlocksAndHolonomy | 13 | [EulerOperator/GaussPointLeaf](GaussPointLeaf.lean) → [AdmissiblePlane/Main](../../BlocksAndHolonomy/AdmissiblePlane/Main.lean) |
 | MetabelianJets | 12 | [EulerOperator/LeafForms](LeafForms.lean) → [SingleLevel/Main](../../MetabelianJets/Holonomy/SingleLevel/Main.lean) |
 | ClosedGroupsModuloCusps | 10 | [EulerOperator/LeafForms](LeafForms.lean) → [RadialSplitting/GaussPointLine](../../ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Basic](Basic.lean), imported by [Positivity/Cov
 
 [Curve/Basic](Basic.lean) → [Cover/ColoursFromCover](../../Shtukas/Positivity/Cover/ColoursFromCover.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L180) at line 180
+## Statement of `mem_thick`
 
-~~~lean
-theorem ae_unit (ne : p ≠ q) : ∀ᵐ v ∂above c q, ∀ ξ h w B, InPeriod q ξ h B → w ∈ Icc (h * Real.log q) 1 →
-~~~
+In this directory, [Curve.WildInertia](WildInertia.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L190) at line 190
+- $\lbrace \Lambda : \mathbf{N1} \thinspace G_{0} \thinspace \Gamma \rbrace$
 
-~~~lean
-theorem ae_vanish : ∀ᵐ v ∂above c p, ∀ ξ h B u w Δ, InPeriod p ξ h B → 0 ≤ u → w ≤ 1 → 0 < Δ →
-~~~
+- $\lbrace r : \mathbb{R} \rbrace$
+
+- $\lbrace y \thinspace z : Z \thinspace \Lambda . G \rbrace$
+
+Here $\mathbf{N1}$ denotes `CompositumGroupData`.
+
+The conclusion is
+
+$$
+z \in \Lambda . \mathsf{thick} \thinspace r \thinspace \lbrace y \rbrace \leftrightarrow \Lambda . \mathsf{Near} \thinspace r \thinspace z \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_thick
+    {Λ : CompositumGroupData G₀ Γ}
+    {r : ℝ}
+    {y z : Z Λ.G} :
+    z ∈ Λ.thick r {y} ↔ Λ.Near r z y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twist"]
+    m1["WildInertia"]
+    m2["SmallBallMeasure"]
+    m3["Composita"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curve.Twist](Twist.lean) · [Curve.WildInertia](WildInertia.lean) · [MetricGroup.SmallBallMeasure](../MetricGroup/SmallBallMeasure.lean) · [Stage.Composita](../../Shtukas/Positivity/Cover/Stage/Composita.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Shtukas | 9 | [Curve/Basic](Basic.lean) → [Cover/ColoursFromCover](../../Shtukas/Positivity/Cover/ColoursFromCover.lean) |
 | Model | 4 | [Curve/CrossingSplitting](CrossingSplitting.lean) → [Tables/Local](../../Model/Tables/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

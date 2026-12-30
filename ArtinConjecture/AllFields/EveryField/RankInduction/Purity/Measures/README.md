@@ -16,17 +16,55 @@ One exit from this directory is [StableTowers](StableTowers.lean), imported by [
 
 [Measures/StableTowers](StableTowers.lean) → [ModulusChange/PolynomialRelations](../ModulusChange/PolynomialRelations.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [StableTowers.lean](StableTowers.lean#L55) at line 55
+## Statement of `exists_flip`
 
-~~~lean
-theorem steady : Steady (t.tower n b S 𝔱) ∧ ∃ c, 𝔱.𝔫.IsFin (𝔱.fr n S).y.st (p ^ c) (t.tower n b S 𝔱) := by
-~~~
+In this directory, [Measures.Duality](Duality.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolarCoefficients.lean](PolarCoefficients.lean#L131) at line 131
+- $[ \mathsf{Algebra} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace R ]$
 
-~~~lean
-theorem farMod (U : OpenSubgroup T.LevelClassGroup) (m e : ℕ) : ∃ N : ℕ, ∀ g (k : StageIndex₂ → ℤ), (∀ i, k i + N < 0) → EF.Op.BlockPoles.FarMod m e fun i => 𝔷.op n S (κ, ⟨T, U, g, k i⟩) i := by
-~~~
+- $( \mathsf{nil} : \mathsf{IsNilpotent} \thinspace ( p : R ) )$
+
+- $( \mathsf{ne} : M \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `IsFarOnAllSupports`.
+
+The conclusion is
+
+$$
+\exists M^{\prime} \ne 0 , \forall S , \mathsf{IsLev} \thinspace p \thinspace S \to \forall Z : \mathsf{Oper} \thinspace N \thinspace R \thinspace X \thinspace S , \mathbf{N2} \thinspace M^{\prime} \thinspace Z \to \mathbf{N2} \thinspace M \thinspace Z . \mathsf{flip}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_flip
+    [Algebra ℤ_[p] R]
+    (nil : IsNilpotent (p : R))
+    (ne : M ≠ 0) :
+    ∃ M' ≠ 0, ∀ S, IsLev p S → ∀ Z : Oper N R X S, IsFarOnAllSupports M' Z → IsFarOnAllSupports M Z.flip
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterTwist"]
+    m1["Duality"]
+    m2["ThetaCoefficient"]
+    m3["PolarCoefficients"]
+    m4["EulerNormRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Duality.CharacterTwist](../../../Operators/Duality/CharacterTwist.lean) · [Measures.Duality](Duality.lean) · [BoundedChains.ThetaCoefficient](../../../Operators/BoundedChains/ThetaCoefficient.lean) · [Measures.PolarCoefficients](PolarCoefficients.lean) · [ModulusChange.EulerNormRelation](../ModulusChange/EulerNormRelation.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FaceLemmas | 3 | [Measures/PolarCoefficients](PolarCoefficients.lean) → [FaceLemmas/Series](../FaceLemmas/Series.lean) |
 | ModulusChange | 3 | [Measures/Duality](Duality.lean) → [ModulusChange/EulerNormRelation](../ModulusChange/EulerNormRelation.lean) |
 | ThetaPoles.lean | 1 | [Measures/Main](Main.lean) → [Purity/ThetaPoles](../ThetaPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Strong](Strong.lean), imported by [GammaMultipl
 
 [Approximation/Strong](Strong.lean) → [Stages/InitialStageRamified](../../GammaMultiplicativity/Stages/InitialStageRamified.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Strong.lean](Strong.lean#L7) at line 7
+## Statement of `exists_exp`
 
-~~~lean
-theorem main : St_bas → St_box → St_sa := by
-~~~
+In this directory, [Approximation.LocalIntegers](LocalIntegers.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakAdditive.lean](WeakAdditive.lean#L99) at line 99
+- $( \gamma : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) )$
 
-~~~lean
-theorem weak_approximation_adele (hb : AdeleComponentProperties k) (hs : St_sa) (S : Finset (Pl k)) (x : Ad k) (ε c : ℝ) (hε : 0 < ε) (hc : 0 < c) :
-~~~
+- $( h : \gamma \ne 0 )$
+
+The conclusion is
+
+$$
+\exists e : \mathbb{N} , \mathsf{WithZero} . \mathsf{exp} \thinspace ( - ( e : \mathbb{Z} ) ) \le \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exp
+    (γ : WithZero (Multiplicative ℤ))
+    (h : γ ≠ 0) :
+    ∃ e : ℕ, WithZero.exp (-(e : ℤ)) ≤ γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LocalIntegers"]
+    m2["ChineseRemainder"]
+    m3["ResidueRepresentatives"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AdelicAnalysis.Statement](../../../AdelicAnalysis/Statement.lean) · [Approximation.LocalIntegers](LocalIntegers.lean) · [Approximation.ChineseRemainder](ChineseRemainder.lean) · [LocalField.ResidueRepresentatives](../../IwahoriForms/LocalField/ResidueRepresentatives.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSums | 2 | [Approximation/FundamentalDomain](FundamentalDomain.lean) → [VerticalStrips/StripFamilyStep](../../EisensteinSums/VerticalStrips/StripFamilyStep.lean) |
 | IwahoriForms | 2 | [Approximation/LocalIntegers](LocalIntegers.lean) → [LocalField/ResidueRepresentatives](../../IwahoriForms/LocalField/ResidueRepresentatives.lean) |
 | LocalZetaFunction | 2 | [Approximation/Strong](Strong.lean) → [Admissibility/CuspForms](../../LocalZetaFunction/Admissibility/CuspForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

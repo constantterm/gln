@@ -16,17 +16,55 @@ One exit from this directory is [HypothesisExamples](HypothesisExamples.lean), i
 
 [AdmissibleFields/HypothesisExamples](HypothesisExamples.lean) → [AutomorphicRepresentations/Functoriality](../../Assembly/AutomorphicRepresentations/Functoriality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HypothesisExamples.lean](HypothesisExamples.lean#L56) at line 56
+## Statement of `mem_conjFld`
 
-~~~lean
-theorem contains (h : TransfersOverAdmissibleFields) : RamanujanSelberg.TotallyRealFunctorialityTheorem ∧ SolubleTowers.NonNormal ∧ SolubleTowers.Radical ∧ SolubleTowers.MixedTransfers ∧ SolubleTowers.S…
-~~~
+In this directory, [AdmissibleFields.ConjugateFields](ConjugateFields.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeBounds.lean](SatakeBounds.lean#L631) at line 631
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem theoremOne : OneTemperedPlaceSuffices := endOne H (oneFinite H) (oneInfinite H O)
-~~~
+- $\lbrace E : \mathsf{Fld} \rbrace$
+
+- $\lbrace x : \mathsf{Qb} \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{conjFld} \thinspace g \thinspace E \leftrightarrow g^{-1} \thinspace x \in E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjFld
+    {g : G}
+    {E : Fld}
+    {x : Qb} :
+    x ∈ conjFld g E ↔ g⁻¹ x ∈ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HypothesisExamples"]
+    m1["ConjugateFields"]
+    m2["ExactLifts"]
+    m3["LowRankTransfers"]
+    m4["CharacterParameters"]
+    m5["Part08"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleFields.HypothesisExamples](HypothesisExamples.lean) · [AdmissibleFields.ConjugateFields](ConjugateFields.lean) · [AdmissibleFields.ExactLifts](ExactLifts.lean) · [AdmissibleFields.LowRankTransfers](LowRankTransfers.lean) · [AdmissibleFields.CharacterParameters](CharacterParameters.lean) · [SolubleCase.Part08](../../../AdmissibleClasses/SolubleCase/Part08.lean)
 
 ## Files here
 
@@ -84,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [AdmissibleFields/ArtinKernels](ArtinKernels.lean) → [AdmissibleFields/SolubleTowers](../../NumberFields/AdmissibleFields/SolubleTowers.lean) |
 | AdmissibleClasses | 1 | [AdmissibleFields/ConjugateFields](ConjugateFields.lean) → [SolubleCase/Part08](../../../AdmissibleClasses/SolubleCase/Part08.lean) |
 | TensorProducts | 1 | [AdmissibleFields/ConjugateFields](ConjugateFields.lean) → [Statements/IntermediateStatements](../../../TensorProducts/Statements/IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

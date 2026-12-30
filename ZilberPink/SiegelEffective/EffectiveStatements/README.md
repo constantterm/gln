@@ -16,17 +16,49 @@ One exit from this directory is [ComplexityDescent](ComplexityDescent.lean), imp
 
 [EffectiveStatements/ComplexityDescent](ComplexityDescent.lean) → [AndrePinkZannier/Part01](../../../AbelianVarieties/UniformBounds/AndrePinkZannier/Part01.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ComplexityDescent.lean](ComplexityDescent.lean#L9) at line 9
+## Statement of `intCastMatrix_add`
 
-~~~lean
-def G6n : Prop := ∀ g (c : ℝ), 0 < c → ∀ R₀ : ℕ, SiegelEffective.Big R₀ → g ≤ R₀ → c⁻¹ ≤ (R₀ : ℝ) → ∃ κ : ℕ, κ ≤ SiegelEffective.E 13 R₀ ∧
-~~~
+In a related module on the import path, [UniformBounds.GaloisLattices](../../../AbelianVarieties/UniformBounds/GaloisLattices.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexityEstimate.lean](ComplexityEstimate.lean#L9) at line 9
+- $( a \thinspace b : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace \mathbb{Z} )$
 
-~~~lean
-def Z1n : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι], ∀ R₀ : ℕ, SiegelEffective.Big R₀ → Fintype.card ι ≤ R₀ → ∃ c : ℕ, c ≤ SiegelEffective.E 1 R₀ ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{zc} \thinspace R \thinspace ( a + b ) = \mathsf{zc} \thinspace R \thinspace a + \mathsf{zc} \thinspace R \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intCastMatrix_add
+    (a b : Matrix κ ι ℤ) :
+    zc R (a + b) = zc R a + zc R b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexityDescent"]
+    m1["GaloisLattices"]
+    m2["DescentStatements"]
+    m3["ScaleArithmetic"]
+    m4["Part01"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[EffectiveStatements.ComplexityDescent](ComplexityDescent.lean) · [UniformBounds.GaloisLattices](../../../AbelianVarieties/UniformBounds/GaloisLattices.lean) · [MumfordTateComplexity.DescentStatements](../../MumfordTateComplexity/DescentStatements.lean) · [SiegelEffective.ScaleArithmetic](../ScaleArithmetic.lean) · [AndrePinkZannier.Part01](../../../AbelianVarieties/UniformBounds/AndrePinkZannier/Part01.lean) · [AndrePinkZannier.Part03](../../../AbelianVarieties/UniformBounds/AndrePinkZannier/Part03.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EffectiveComplexity | 6 | [EffectiveStatements/ComplexityEstimate](ComplexityEstimate.lean) → [EffectiveComplexity/RationalMatrixSpaces](../EffectiveComplexity/RationalMatrixSpaces.lean) |
 | AbelianVarieties | 4 | [EffectiveStatements/ComplexityDescent](ComplexityDescent.lean) → [AndrePinkZannier/Part01](../../../AbelianVarieties/UniformBounds/AndrePinkZannier/Part01.lean) |
 | EffectiveSizes | 3 | [EffectiveStatements/Sizes](Sizes.lean) → [EffectiveSizes/InverseBounds](../EffectiveSizes/InverseBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

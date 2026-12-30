@@ -16,17 +16,45 @@ One exit from this directory is [AdmissibleLiftSizes](AdmissibleLiftSizes.lean),
 
 [Scales/AdmissibleLiftSizes](AdmissibleLiftSizes.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdmissibleLiftSizes.lean](AdmissibleLiftSizes.lean#L53) at line 53
+## Statement of `exists_topIndex_eq_succ`
 
-~~~lean
-theorem sizeInequalitiesOf_holds : SizeInequalitiesOf := by
-~~~
+In this directory, [Scales.LevelCombinatorics](LevelCombinatorics.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelCombinatorics.lean](LevelCombinatorics.lean#L249) at line 249
+- $( l : \iota )$
 
-~~~lean
-theorem rungFactsOf : RungCombinatoricsOf := by
-~~~
+The conclusion is
+
+$$
+\exists c , \mathsf{rr} \thinspace K \thinspace \tau \thinspace l = c + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_topIndex_eq_succ
+    (l : ι) :
+    ∃ c, rr K τ l = c + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StageHypotheses"]
+    m1["LevelCombinatorics"]
+    m2["UnitArithmetic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [Scales.LevelCombinatorics](LevelCombinatorics.lean) · [RootDiscriminantBound.UnitArithmetic](../UnitArithmetic.lean) · [RootDiscriminantBound.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [Scales/AdmissibleLiftSizes](AdmissibleLiftSizes.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

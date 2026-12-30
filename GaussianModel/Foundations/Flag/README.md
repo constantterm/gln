@@ -16,17 +16,47 @@ One exit from this directory is [Steps](Steps.lean), imported by [Field/Hardness
 
 [Flag/Steps](Steps.lean) → [Hardness/Flags](../../Cohomology/Field/Hardness/Flags.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Steps.lean](Steps.lean#L138) at line 138
+## Statement of `le_def`
 
-~~~lean
-theorem tendsto_reg (h : Tame Y) (t : ℝ) : Tendsto Y (𝓝[<] t) (𝓝 (reg Y h t)) := tendsto_leftLim h.anti t
-~~~
+In this directory, [Flag.Defs](Defs.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sum.lean](Sum.lean#L194) at line 194
+- $\lbrace y \thinspace z : \mathsf{Flag} \thinspace \alpha \rbrace$
 
-~~~lean
-theorem pair_opposite (h : y + z = 0) : pair y z = -‖y‖ ^ 2 := by
-~~~
+The conclusion is
+
+$$
+y \le z \leftrightarrow \forall t , y \thinspace t \le z \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {y z : Flag α} :
+    y ≤ z ↔ ∀ t, y t ≤ z t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lattice"]
+    m1["Flag.Defs"]
+    m2["JointLaw"]
+    m3["ChargedBits.Defs"]
+    m4["Cube.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LinearAlgebra.Lattice](../LinearAlgebra/Lattice.lean) · [Flag.Defs](Defs.lean) · [Flag.JointLaw](JointLaw.lean) · [ChargedBits.Defs](../ChargedBits/Defs.lean) · [Cube.Defs](../Cube/Defs.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 9 | [Flag/Main](Main.lean) → [Flags/Defs](../../FiniteCovers/Algebraicity/Flags/Defs.lean) |
 | Cube | 6 | [Flag/Integrals](Integrals.lean) → [Centre/ViewFromLattice](../Cube/Centre/ViewFromLattice.lean) |
 | Ramanujan | 6 | [Flag/Main](Main.lean) → [Pigeonhole/Defs](../../Ramanujan/Pigeonhole/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

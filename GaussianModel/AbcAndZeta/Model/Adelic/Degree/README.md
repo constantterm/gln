@@ -16,17 +16,47 @@ One exit from this directory is [SubspaceHeight](SubspaceHeight.lean), imported 
 
 [Degree/SubspaceHeight](SubspaceHeight.lean) → [Adelic/Defs](../Defs.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubspaceHeight.lean](SubspaceHeight.lean#L330) at line 330
+## Statement of `image_smul`
 
-~~~lean
-theorem slope_inequality {U} (hS : S ∈ 𝒟 ι) (hU : U ∈ 𝒟 κ)
-~~~
+In this directory, [Degree.SubspaceHeight](SubspaceHeight.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L127) at line 127
+- $( \mathsf{hq} : q \ne 0 )$
 
-~~~lean
-theorem HadamardBound.exists_invariant_subspaceHeight :
-~~~
+The conclusion is
+
+$$
+( P . \mathsf{smul} \thinspace q ) . \mathsf{image} = P . \mathsf{image}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image_smul
+    (hq : q ≠ 0) :
+    (P.smul q).image = P.image
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceHeight<br/>Inequalities"]
+    m1["SubspaceHeight"]
+    m2["Existence"]
+    m3["Defs"]
+    m4["Evaluation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattices.SubspaceHeightInequalities](../Lattices/SubspaceHeightInequalities.lean) · [Degree.SubspaceHeight](SubspaceHeight.lean) · [Degree.Existence](Existence.lean) · [Adelic.Defs](../Defs.lean) · [Pencil.Evaluation](../Pencil/Evaluation.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [Degree/SubspaceHeight](SubspaceHeight.lean) → [Adelic/Defs](../Defs.lean) |
 | Main.lean | 1 | [Degree/Existence](Existence.lean) → [Adelic/Main](../Main.lean) |
 | Pencil | 1 | [Degree/SubspaceHeight](SubspaceHeight.lean) → [Pencil/Evaluation](../Pencil/Evaluation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

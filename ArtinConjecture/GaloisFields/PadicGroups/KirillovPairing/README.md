@@ -16,17 +16,51 @@ One exit from this directory is [TorusSum](TorusSum.lean), imported by [LinearMe
 
 [KirillovPairing/TorusSum](TorusSum.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorusSum.lean](TorusSum.lean#L8) at line 8
+## Statement of `list_exists`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedKirillovNorm.kirillovNormPartitionSum_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedKirillovNorm.KirillovNormPartitionSum := by
-~~~
+In this directory, [KirillovPairing.SphericalSeries](SphericalSeries.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CasselmanShalikaValue.lean](CasselmanShalikaValue.lean#L47) at line 47
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem vol_pos {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) (hK : ArtinGalois.EllipticWhittakerLocal.IsCompactMeasureNormalized D) (hq : 1 < x.q) (m : ℕ) :
-~~~
+- $( \alpha : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+- $( \mathsf{hc} : \alpha . \mathsf{card} = m + 1 )$
+
+The conclusion is
+
+$$
+\exists \beta : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{C} , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace \beta = \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem list_exists
+    {m : ℕ}
+    (α : Multiset ℂ)
+    (hc : α.card = m + 1) :
+    ∃ β : Fin (m + 1) → ℂ, Finset.univ.val.map β = α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalInvariance"]
+    m1["SphericalSeries"]
+    m2["ScalingConjugation"]
+    m3["SphericalKirillovNorm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KirillovPairing.SphericalInvariance](SphericalInvariance.lean) · [KirillovPairing.SphericalSeries](SphericalSeries.lean) · [SchurFunctions.ScalingConjugation](../../Combinatorics/SchurFunctions/ScalingConjugation.lean) · [Unramified.SphericalKirillovNorm](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/SphericalKirillovNorm.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 6 | [KirillovPairing/Invariance](Invariance.lean) → [Unramified/KirillovHermitianForm](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/KirillovHermitianForm.lean) |
 | LocalPeriods | 1 | [KirillovPairing/CasselmanShalikaValue](CasselmanShalikaValue.lean) → [LocalPeriods/TorusSumTerms](../LocalPeriods/TorusSumTerms.lean) |
 | TraceFormula | 1 | [KirillovPairing/ScalarMultiplication](ScalarMultiplication.lean) → [LocalWeights/RieszStep](../../TraceFormula/LocalWeights/RieszStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

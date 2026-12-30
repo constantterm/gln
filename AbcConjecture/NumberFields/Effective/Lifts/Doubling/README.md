@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Effective/Lift
 
 [Doubling/Basic](Basic.lean) → [Lifts/Doubling](../Doubling.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L32) at line 32
+## Statement of `Par.wd_le`
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.ev_slope : ∀ᶠ s : Sc in AbcNumberFields.Lifts.adm, 0 ≤ (1 + 3 / √s.t) * lo s.eta s.lam * wd s.eta ∧
-~~~
+In a related module on the import path, [JetTheory.BandCurves](../../../../Foundations/JetTheory/BandCurves.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Depth.lean](Depth.lean#L105) at line 105
+- $\lbrace \eta \thinspace l : \mathbb{R} \rbrace$
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.ev_heights (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (C₁ : ℝ) (c c' : ℕ)
-~~~
+- $( h : \mathsf{Par} \thinspace p \thinspace \eta \thinspace l )$
+
+The conclusion is
+
+$$
+\eta / 2 \le \mathsf{wd} \thinspace \eta \land \mathsf{wd} \thinspace \eta \le \eta \land \mathsf{Real} . \mathsf{exp} \thinspace ( \mathsf{wd} \thinspace \eta ) \le 1 + \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Par.wd_le
+    {η l : ℝ}
+    (h : Par p η l) :
+    η / 2 ≤ wd η ∧ wd η ≤ η ∧ Real.exp (wd η) ≤ 1 + η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandCurves"]
+    m1["Basic"]
+    m2["Centering"]
+    m3["Averaging"]
+    m4["Depth"]
+    m5["Step"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetTheory.BandCurves](../../../../Foundations/JetTheory/BandCurves.lean) · [Doubling.Basic](Basic.lean) · [Filtrations.Centering](../../../../Foundations/Preliminaries/Filtrations/Centering.lean) · [Lifts.Averaging](../../../../Foundations/JetTheory/Lifts/Averaging.lean) · [Doubling.Depth](Depth.lean) · [Doubling.Step](Step.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Doubling.lean | 3 | [Doubling/Basic](Basic.lean) → [Lifts/Doubling](../Doubling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ConjugatePlaces](ConjugatePlaces.lean), importe
 
 [InfinitePlaces/ConjugatePlaces](ConjugatePlaces.lean) → [Hodge/Main](../Hodge/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConjugatePlaces.lean](ConjugatePlaces.lean#L48) at line 48
+## Statement of `proj_mem`
 
-~~~lean
-theorem compares_of (i : IsInfinite v) (i' : IsInfinite v') (k : ∀ h j, IsWeil v h j → Compares h j) (w : IsWeil v' h j) : Compares h j := by
-~~~
+In this directory, [InfinitePlaces.PlaceSymmetries](PlaceSymmetries.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StabiliserAction.lean](StabiliserAction.lean#L109) at line 109
+- $( Y : \mathsf{Submodule} \thinspace \mathsf{Qbar} \thinspace ( \iota \to \mathsf{Qbar} ) )$
 
-~~~lean
-theorem exists_place : ∃ v, IsInfinite v ∧ ∃ (E : Type) (_ : QuaternionForms.VField E) (_ : Algebra Qbar ℂ) (𝔓 : Current.Infinite τ germs E), 𝔓.modelCurrents.Supports → ∀ h j, IsWeil v h j →
-~~~
+The conclusion is
+
+$$
+\forall p , \mathsf{proj} \thinspace \varphi \thinspace Y \thinspace p \in Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_mem
+    (Y : Submodule Qbar (ι → Qbar)) :
+    ∀ p, proj φ Y p ∈ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectionLength"]
+    m1["PlaceSymmetries"]
+    m2["LatticeDescent"]
+    m3["StabiliserSymmetry"]
+    m4["AlmostExactSheaves"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[InfinitePlaces.ProjectionLength](ProjectionLength.lean) · [InfinitePlaces.PlaceSymmetries](PlaceSymmetries.lean) · [InfinitePlaces.LatticeDescent](LatticeDescent.lean) · [InfinitePlaces.StabiliserSymmetry](StabiliserSymmetry.lean) · [InfinitePlaces.AlmostExactSheaves](AlmostExactSheaves.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Hodge | 2 | [InfinitePlaces/ConjugatePlaces](ConjugatePlaces.lean) → [Hodge/Main](../Hodge/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

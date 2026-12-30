@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [SatoTateComponents/Main](Main.lean) → [SatoTateGroup/Main](../SatoTateGroup/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `lacunary_tw`
 
-~~~lean
-theorem final : End :=
-~~~
+In this directory, [SatoTateComponents.AllRanks](AllRanks.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComponentAverages.lean](ComponentAverages.lean#L155) at line 155
+- $( a : \mathsf{Sys} \thinspace K )$
 
-~~~lean
-theorem isChar_avg {d : ℕ} {f : Γ → ℂ} (h : IsChar d f) : ∃ e, IsChar e (avg μ f) := by
-~~~
+- $( t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{Lacunary} \thinspace ( \mathsf{ST} . \mathsf{tw} \thinspace a \thinspace t ) \leftrightarrow \mathsf{Lacunary} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lacunary_tw
+    (a : Sys K)
+    (t : ℝ) :
+    Lacunary (ST.tw a t) ↔ Lacunary a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComponentAverages"]
+    m1["AllRanks"]
+    m2["FromTransfers"]
+    m3["NumberFields"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SatoTateComponents.ComponentAverages](ComponentAverages.lean) · [SatoTateComponents.AllRanks](AllRanks.lean) · [AllNumberFields.FromTransfers](../../Statements/AllNumberFields/FromTransfers.lean) · [SatoTateVarieties.NumberFields](../../Motives/SatoTateVarieties/NumberFields.lean) · [SatoTateComponents.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SatoTateGroup | 8 | [SatoTateComponents/Main](Main.lean) → [SatoTateGroup/Main](../SatoTateGroup/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

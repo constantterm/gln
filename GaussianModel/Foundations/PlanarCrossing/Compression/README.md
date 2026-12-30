@@ -16,17 +16,45 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [Foundati
 
 [Compression/Diagonal](Diagonal.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L58) at line 58
+## Statement of `eval_mono`
 
-~~~lean
-theorem claim_of (hR : CrossingBuilt → RoundClaim) (hM : MachineClaim) (hS : SortClaim) (hP : PackClaim)
-~~~
+In this directory, [Compression.FrameSums](FrameSums.lean#L73) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameSums.lean](FrameSums.lean#L112) at line 112
+- $( c \thinspace d : \mathsf{Counter} )$
 
-~~~lean
-lemma frameSum_const_le {S : Box (ℕ × ℕ)} (hS : ∀ y, (S.diagrams (legWords (numLegs h w) y)).Finite) (x : ℕ → ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{eval} \thinspace c \thinspace ( \mathsf{mono} \thinspace d ) = \mathsf{weight} \thinspace ( c + d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eval_mono
+    (c d : Counter) :
+    eval c (mono d) = weight (c + d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompressionStatements"]
+    m1["FrameSums"]
+    m2["Digits"]
+    m3["PlaneNetworks"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PlanarCrossing.CompressionStatements](../CompressionStatements.lean) · [Compression.FrameSums](FrameSums.lean) · [Compression.Digits](Digits.lean) · [Circuit.PlaneNetworks](../Circuit/PlaneNetworks.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Circuit | 1 | [Compression/FrameSums](FrameSums.lean) → [Circuit/PlaneNetworks](../Circuit/PlaneNetworks.lean) |
 | Main.lean | 1 | [Compression/Diagonal](Diagonal.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [Compression/Diagonal](Diagonal.lean) → [WireCrossingDiagonalArgument/IntegerWeights](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/IntegerWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

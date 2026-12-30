@@ -16,17 +16,47 @@ One exit from this directory is [Integral](Integral.lean), imported by [Zeta/Exp
 
 [DigitProfile/Integral](Integral.lean) → [ExplicitFormula/StepApproximation](../../Zeta/ExplicitFormula/StepApproximation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integral.lean](Integral.lean#L281) at line 281
+## Statement of `le_def`
 
-~~~lean
-theorem profileInner_window {n : κ → ℕ} {lo hi : ℝ}
-~~~
+In this directory, [DigitProfile.Basic](Basic.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupportsAndCounts.lean](SupportsAndCounts.lean#L226) at line 226
+- $\lbrace a \thinspace b : \mathsf{DigitProfile} \rbrace$
 
-~~~lean
-theorem isIndicator_window {lo hi : ℝ} : IsIndicator fun _ : κ => window n lo hi :=
-~~~
+The conclusion is
+
+$$
+a \le b \leftrightarrow \forall i \thinspace \mu , a \thinspace i \thinspace \mu \le b \thinspace i \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {a b : DigitProfile} :
+    a ≤ b ↔ ∀ i μ, a i μ ≤ b i μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Zeta"]
+    m1["Basic"]
+    m2["LayerCake"]
+    m3["SupportsAndCounts"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility02.Zeta](../../../../ForMathlib/Compatibility02/Zeta.lean) · [DigitProfile.Basic](Basic.lean) · [Integral.LayerCake](../../../../ForMathlib/Analysis/Integral/LayerCake.lean) · [DigitProfile.SupportsAndCounts](SupportsAndCounts.lean) · [SpectralMeasure.Defs](../SpectralMeasure/Defs.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 3 | [DigitProfile/DigitWeight](DigitWeight.lean) → [Adelic/ReductionModuloPrime](../../Lift/Adelic/ReductionModuloPrime.lean) |
 | SpectralMeasure | 2 | [DigitProfile/Integral](Integral.lean) → [SpectralMeasure/JetCurve](../SpectralMeasure/JetCurve.lean) |
 | Zeta | 2 | [DigitProfile/Integral](Integral.lean) → [ExplicitFormula/StepApproximation](../../Zeta/ExplicitFormula/StepApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

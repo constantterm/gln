@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Fro
 
 [LefschetzTrace/Main](Main.lean) → [FrobeniusTrace/CoverOfField](../../TraceFormula/FrobeniusTrace/CoverOfField.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `exists_algebraMap_eq_of_functionField`
 
-~~~lean
-theorem traceFormulaOfLatticeComparison_holds : TraceFormulaOfLatticeComparison := by
-~~~
+In this directory, [LefschetzTrace.ConstantSubfield](ConstantSubfield.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedPlaceBijection.lean](FixedPlaceBijection.lean#L83) at line 83
+- $( h : \mathbf{N1} \thinspace p \thinspace l \thinspace X \thinspace L \thinspace S \thinspace \mathsf{rs} )$
 
-~~~lean
-theorem fixedPlaces_parametrization (h : GeometricFunctionFieldClauses p l X L S rs) (hOK : X.IsAdmissibleCurve p a) (hFz : AreDegreesAndFrobeniusElements p X a dg gF) (g0 : X.G)
-~~~
+- $( y : X . F )$
+
+Here $\mathbf{N1}$ denotes `GeometricFunctionFieldClauses`.
+
+The conclusion is
+
+$$
+\exists a : L , \mathsf{algebraMap} \thinspace L \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \thinspace a = ( y : \mathsf{HE} . \mathsf{Cl} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_functionField
+    (h : GeometricFunctionFieldClauses p l X L S rs)
+    (y : X.F) :
+    ∃ a : L, algebraMap L (HE.Cl K) a = (y : HE.Cl K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationPowers"]
+    m1["ConstantSubfield"]
+    m2["ExistsOver"]
+    m3["ChosenPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LefschetzTrace.ConjugationPowers](ConjugationPowers.lean) · [LefschetzTrace.ConstantSubfield](ConstantSubfield.lean) · [ValuationSubrings.ExistsOver](../../Valuations/ValuationSubrings/ExistsOver.lean) · [LefschetzTrace.ChosenPlaces](ChosenPlaces.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 1 | [LefschetzTrace/Main](Main.lean) → [FrobeniusTrace/CoverOfField](../../TraceFormula/FrobeniusTrace/CoverOfField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

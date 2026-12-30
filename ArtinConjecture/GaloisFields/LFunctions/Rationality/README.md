@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [Rationality/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `q_gt`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.x3c_holds : ArtinGalois.EllipticWhittakerLocal.X3c := ArtinGaloisProofs.a5_x3.main
-~~~
+In this directory, [Rationality.FactorInverse](FactorInverse.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorInverse.lean](FactorInverse.lean#L42) at line 42
+- $( x : \mathbf{N1} . \mathsf{LF} )$
 
-~~~lean
-theorem localFactor_inv {G : Glob F k} (Q : QL G) (c : Fin 3 → kˣ) (j : ℤ) (lam : ℂ) (ωP : Q.x.Kˣ →* ℂˣ) (s : ℂ) :
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+1 \lt x . q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_gt
+    (x : LocalCorrespondence.LF) :
+    1 < x.q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonDenominator"]
+    m1["FactorInverse"]
+    m2["LocalField"]
+    m3["LatticeAverages"]
+    m4["FactorMonomial"]
+    m5["UnitarySum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rationality.CommonDenominator](CommonDenominator.lean) · [Rationality.FactorInverse](FactorInverse.lean) · [AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [LocalIdentity.LatticeAverages](../../PadicGroups/LocalIdentity/LatticeAverages.lean) · [Rationality.FactorMonomial](FactorMonomial.lean) · [LocalComponents.UnitarySum](../../AutomorphicForms/LocalComponents/UnitarySum.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SplitZetaContinuation | 1 | [Rationality/FactorInverse](FactorInverse.lean) → [SplitZetaContinuation/MonomialInverse](../SplitZetaContinuation/MonomialInverse.lean) |
 | UnramifiedZetaIntegral | 1 | [Rationality/PowerSeriesIdentity](PowerSeriesIdentity.lean) → [UnramifiedZetaIntegral/PowerSeries](../UnramifiedZetaIntegral/PowerSeries.lean) |
 | WhittakerZetaIntegral | 1 | [Rationality/FactorInverse](FactorInverse.lean) → [WhittakerZetaIntegral/Reduction](../WhittakerZetaIntegral/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

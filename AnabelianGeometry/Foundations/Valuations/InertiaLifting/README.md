@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ConstantE
 
 [InertiaLifting/Main](Main.lean) → [ConstantExtension/Subfield](../../Curves/ConstantExtension/Subfield.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `valuation_pow_sub_one_lt_one₅`
 
-~~~lean
-theorem wildInertiaLifting_holds : WildInertiaLifting := by
-~~~
+In this directory, [InertiaLifting.Wild](Wild.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionLift.lean](DecompositionLift.lean#L29) at line 29
+- $\lbrace x : \Omega \rbrace$
 
-~~~lean
-theorem exists_decomposition_lift (K Ω : Type) [Field K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
-~~~
+- $( \mathsf{hx} : w . \mathsf{valuation} \thinspace ( x - 1 ) \lt 1 )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace ( x^{k} - 1 ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_pow_sub_one_lt_one₅
+    {x : Ω}
+    (hx : w.valuation (x - 1) < 1)
+    (k : ℕ) :
+    w.valuation (x ^ k - 1) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inertia"]
+    m1["Wild"]
+    m2["Main"]
+    m3["Subfield"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InertiaLifting.Inertia](Inertia.lean) · [InertiaLifting.Wild](Wild.lean) · [InertiaLifting.Main](Main.lean) · [ConstantExtension.Subfield](../../Curves/ConstantExtension/Subfield.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [InertiaLifting/Main](Main.lean) → [ConstantExtension/Subfield](../../Curves/ConstantExtension/Subfield.lean) |
 | FunctionFieldRamification | 1 | [InertiaLifting/Main](Main.lean) → [FunctionFieldRamification/Main](../FunctionFieldRamification/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

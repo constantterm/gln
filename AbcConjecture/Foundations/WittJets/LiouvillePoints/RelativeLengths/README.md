@@ -16,17 +16,45 @@ One exit from this directory is [OnePrime](OnePrime.lean), imported by [Effectiv
 
 [RelativeLengths/OnePrime](OnePrime.lean) → [FiltrationSteps/TruncatedIndexBounds](../../../../NumberFields/Effective/FiltrationSteps/TruncatedIndexBounds.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OnePrime.lean](OnePrime.lean#L64) at line 64
+## Statement of `rk_nonneg`
 
-~~~lean
-theorem mul_rel_le (d : Degree A) (hφ : 0 ≤ φ) (h : A.Word U) (h' : A.Word U') :
-~~~
+In this directory, [RelativeLengths.RelativeLength](RelativeLength.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelativeLength.lean](RelativeLength.lean#L68) at line 68
+- $( S : T . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem mul_rk_le (h' : T.Pure S') (hB : T.Pure B) (le : S' ≤ B) (hφ : 0 ≤ φ) (S : T.Sub ι) :
-~~~
+The conclusion is
+
+$$
+0 \le T . \mathsf{rk} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_nonneg
+    (S : T.Sub ι) :
+    0 ≤ T.rk S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pure"]
+    m1["RelativeLength"]
+    m2["IndexFunction"]
+    m3["OnePrime"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedSubobjects.Pure](../../../Places/ClosedSubobjects/Pure.lean) · [RelativeLengths.RelativeLength](RelativeLength.lean) · [Pure.IndexFunction](../../../Places/ClosedSubobjects/Pure/IndexFunction.lean) · [RelativeLengths.OnePrime](OnePrime.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 7 | [RelativeLengths/OnePrime](OnePrime.lean) → [FiltrationSteps/TruncatedIndexBounds](../../../../NumberFields/Effective/FiltrationSteps/TruncatedIndexBounds.lean) |
 | LocalLength.lean | 1 | [RelativeLengths/OnePrime](OnePrime.lean) → [LiouvillePoints/LocalLength](../LocalLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

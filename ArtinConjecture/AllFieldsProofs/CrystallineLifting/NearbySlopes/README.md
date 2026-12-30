@@ -16,11 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [NearbySlopes/Main](Main.lean) → [Components/Slope](../../DeformationComponents/Components/Slope.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L221) at line 221
+## Statement of `root_fixed_iff_even`
 
-~~~lean
-theorem main (C : Const p) (w : ℕ) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (h𝒦 : UnramifiedQuadraticBase C ≤ 𝒦) (c : ℝ) (hc : c < 1) :
-~~~
+In this directory, [NearbySlopes.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( C : \mathsf{Const} \thinspace p )$
+
+- $( w : \mathsf{Blk} . \mathsf{Weil} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{gal} \thinspace w \thinspace ( C . B . j \thinspace C . B . \mathsf{root} ) = C . B . j \thinspace C . B . \mathsf{root} \leftrightarrow \mathsf{Even} \thinspace ( \mathsf{deg} \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_fixed_iff_even
+    (C : Const p)
+    (w : Blk.Weil p) :
+    gal w (C.B.j C.B.root) = C.B.j C.B.root ↔ Even (deg w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["Main"]
+    m2["WeilReciprocity"]
+    m3["ComponentExistence"]
+    m4["Slope"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [NearbySlopes.Main](Main.lean) · [Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean) · [Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [Components.Slope](../../DeformationComponents/Components/Slope.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [NearbySlopes/Main](Main.lean) → [Components/Slope](../../DeformationComponents/Components/Slope.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

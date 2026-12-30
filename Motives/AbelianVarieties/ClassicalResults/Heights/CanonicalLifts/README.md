@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/MainThe
 
 [CanonicalLifts/Main](Main.lean) → [MainTheorems/Main](../../Assembly/MainTheorems/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_frac`
 
-~~~lean
-theorem canonicalLifts (W : VersalFamily.Witness 2 3) : CanonicalLifts W := canonicalLifts_of_gauss gaussLog W
-~~~
+In this directory, [CanonicalLifts.ConjugateThetaPoint](ConjugateThetaPoint.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisOfVojtaInequality.lean](GaloisOfVojtaInequality.lean#L12) at line 12
+- $( a : \mathbf{N1} \thinspace g \to \mathbb{Q} )$
 
-~~~lean
-theorem canonicalLifts_of_gauss (h : GaussLog) (W : VersalFamily.Witness 2 3) : CanonicalLifts W :=
-~~~
+Here $\mathbf{N1}$ denotes `HomologyBasisIndex`.
+
+The conclusion is
+
+$$
+\exists N \thinspace y , 0 \lt N \land a = \mathsf{frac} \thinspace N \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frac
+    (a : HomologyBasisIndex g → ℚ) :
+    ∃ N y, 0 < N ∧ a = frac N y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateThetaPointDefs"]
+    m1["ConjugateThetaPoint"]
+    m2["ThetaTuplesWeilPairing"]
+    m3["TorusTorsion"]
+    m4["OfThetaConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CanonicalLifts.ConjugateThetaPointDefs](ConjugateThetaPointDefs.lean) · [CanonicalLifts.ConjugateThetaPoint](ConjugateThetaPoint.lean) · [CanonicalThetaHeight.ThetaTuplesWeilPairing](../CanonicalThetaHeight/ThetaTuplesWeilPairing.lean) · [ComplexMultiplication.TorusTorsion](../../AbelianVarieties/ComplexMultiplication/TorusTorsion.lean) · [CanonicalLifts.OfThetaConstants](OfThetaConstants.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [CanonicalLifts/Main](Main.lean) → [MainTheorems/Main](../../Assembly/MainTheorems/Main.lean) |
 | AbelianVarieties | 1 | [CanonicalLifts/Defs](Defs.lean) → [CanonicalLifts/WithHeightBound](../../AbelianVarieties/CanonicalLifts/WithHeightBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

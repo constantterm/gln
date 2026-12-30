@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [Exchange/Main](Main.lean) → [RankInduction/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `mem_up`
 
-~~~lean
-theorem ribbonAt_exchange {S} (hS : D.IsLevel A.set S) (U : IsUnobstructed₃ 𝔶 S) {Z} (h : 𝔱.Exchange (S := S) Z 𝔶 b) {I : ℕ → ℕ → Ideal _}
-~~~
+In this subtree, [BigCell.JacquetModule](UnipotentRadical/BigCell/JacquetModule.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisLoci.lean](GaloisLoci.lean#L50) at line 50
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem meet_split [IsNoetherianRing (_ ⧸ hecke ((blk D b).locus 𝔶 S))] :
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{up} \thinspace N \thinspace M \thinspace T \leftrightarrow \mathsf{IsUp} \thinspace N \thinspace M \thinspace T \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_up
+    {a} :
+    a ∈ up N M T ↔ IsUp N M T a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusReciprocity"]
+    m1["JacquetModule"]
+    m2["InducedModules"]
+    m3["PeriodChart"]
+    m4["ParabolicGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BigCell.FrobeniusReciprocity](UnipotentRadical/BigCell/FrobeniusReciprocity.lean) · [BigCell.JacquetModule](UnipotentRadical/BigCell/JacquetModule.lean) · [PatchedComplexes.InducedModules](../../PatchedComplexes/InducedModules.lean) · [BruhatCochains.PeriodChart](../../../PatchedComplexes/BruhatCochains/PeriodChart.lean) · [BigCell.ParabolicGroup](UnipotentRadical/BigCell/ParabolicGroup.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 5 | [GoodMapLemmas/Independence](GoodMapLemmas/Independence.lean) → [ResolutionQuotient/RegularSequence](../../../../AllFieldsProofs/EveryField/ResolutionQuotient/RegularSequence.lean) |
 | Compressions | 3 | [LociLemmas/DiagonalLoci](LociLemmas/DiagonalLoci.lean) → [ThinPolynomials/HeckeRingRegularity](../../Compressions/ThinPolynomials/HeckeRingRegularity.lean) |
 | AlphabetProperties.lean | 1 | [Exchange/Statement](Statement.lean) → [RankInduction/AlphabetProperties](../AlphabetProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Automorphy](Automorphy.lean), imported by [Auto
 
 [RationalField/Automorphy](Automorphy.lean) → [RankTwo/Main](../RankTwo/Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Automorphy.lean](Automorphy.lean#L51) at line 51
+## Statement of `exists_jacobi`
 
-~~~lean
-theorem potential (aut : AutomorphyOverRat) : Descent.Potential := fun L _ _ Θ hE γ h => ⟨1, ∅, fun _ _ => ⟨ℚ, _, _, by simp, fun v _ w hw => by
-~~~
+In this directory, [RationalField.JacobiSymbolCharacter](JacobiSymbolCharacter.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem rational (tw : St_twisted) : AutomorphyOverRat ∧ TestFormsTheorem ∧ St_rank ∧ Pairs ∧ Descent.Potential :=
-~~~
+- $( \mathsf{hm} : m \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `DirichletCharacter`.
+
+The conclusion is
+
+$$
+\exists \chi : \mathbf{N1} \thinspace \mathbb{C} \thinspace m , \forall n : \mathbb{N} , \chi \thinspace n = \mathsf{jacobiSym} \thinspace n \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_jacobi
+    {m : ℕ}
+    (hm : m ≠ 0) :
+    ∃ χ : DirichletCharacter ℂ m, ∀ n : ℕ, χ n = jacobiSym n m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["JacobiSymbolCharacter"]
+    m2["Assembly"]
+    m3["InducedTestForms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RationalField.Defs](Defs.lean) · [RationalField.JacobiSymbolCharacter](JacobiSymbolCharacter.lean) · [RationalField.Assembly](Assembly.lean) · [RationalField.InducedTestForms](InducedTestForms.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicBaseChange | 2 | [RationalField/QuadraticExtensions](QuadraticExtensions.lean) → [CyclicBaseChange/ArtinHeckeCharacter](../CyclicBaseChange/ArtinHeckeCharacter.lean) |
 | GaussianField | 1 | [RationalField/Main](Main.lean) → [GaussianField/Theorem](../GaussianField/Theorem.lean) |
 | RankTwo | 1 | [RationalField/Automorphy](Automorphy.lean) → [RankTwo/Main](../RankTwo/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

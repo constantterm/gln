@@ -16,17 +16,53 @@ One exit from this directory is [BalancedPoint](BalancedPoint.lean), imported by
 
 [CuspidalWeights/BalancedPoint](BalancedPoint.lean) → [CuspForms/Weights](../../../AllFields/EveryField/PatchedComplexes/CuspForms/Weights.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BalancedPoint.lean](BalancedPoint.lean#L11) at line 11
+## Statement of `exists_le_map`
 
-~~~lean
-theorem poor_of_weights_of_richPoorBalancedWeight (D : Num F) {A Λ : Type} [CommRing A] [CommRing Λ] [ArtinSoluble.CA.IsCNL Λ] [Algebra ℤ_[p] Λ]
-~~~
+In this directory, [CuspidalWeights.EigenvalueProducts](EigenvalueProducts.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalPointChain.lean](ClassicalPointChain.lean#L31) at line 31
+- $\lbrace \alpha \thinspace \beta : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem poor_of_weights_of_provenance (D : Num F) {A Λ : Type} [CommRing A] [CommRing Λ] [ArtinSoluble.CA.IsCNL Λ] [Algebra ℤ_[p] Λ]
-~~~
+- $( t : \mathsf{Multiset} \thinspace \alpha )$
+
+- $( f : \alpha \to \beta )$
+
+The conclusion is
+
+$$
+\forall s : \mathsf{Multiset} \thinspace \beta , s \le t . \mathsf{map} \thinspace f \to \exists u \le t , u . \mathsf{map} \thinspace f = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_map
+    {α β : Type}
+    (t : Multiset α)
+    (f : α → β) :
+    ∀ s : Multiset β, s ≤ t.map f → ∃ u ≤ t, u.map f = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightZero"]
+    m1["EigenvalueProducts"]
+    m2["WildInertia"]
+    m3["Chebotarev"]
+    m4["BalancedWeights"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CuspidalWeights.WeightZero](WeightZero.lean) · [CuspidalWeights.EigenvalueProducts](EigenvalueProducts.lean) · [CuspidalWeights.WildInertia](WildInertia.lean) · [CuspidalWeights.Chebotarev](Chebotarev.lean) · [CuspidalWeights.BalancedWeights](BalancedWeights.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [CuspidalWeights/BalancedPoint](BalancedPoint.lean) → [CuspForms/Weights](../../../AllFields/EveryField/PatchedComplexes/CuspForms/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

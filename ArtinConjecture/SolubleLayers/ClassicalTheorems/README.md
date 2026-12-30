@@ -16,17 +16,45 @@ One exit from this directory is [Anticyclotomic](Anticyclotomic.lean), imported 
 
 [ClassicalTheorems/Anticyclotomic](Anticyclotomic.lean) → [AuxiliaryFields/AnticyclotomicRank](../../AllFields/EveryField/LocalAtP/AuxiliaryFields/AnticyclotomicRank.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Anticyclotomic.lean](Anticyclotomic.lean#L24) at line 24
+## Statement of `involutionCosetRep_eq_or_eq_mul`
 
-~~~lean
-theorem padicInt_character_trivial_of_unramified {p : ℕ} [Fact p.Prime] {M : Subgroup GQ} (hM : IsOpen (M : Set GQ))
-~~~
+In this subtree, [ClassFieldTheory.Part21](Foundations/ClassFieldTheory/Part21.lean#L1094) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Foundations/ZpExtensions.lean](Foundations/ZpExtensions.lean#L180) at line 180
+- $( \gamma : \Gamma )$
 
-~~~lean
-theorem exists_anticyclotomic_characters {F : Fld} [NumberField F] (hle : Gal k ≤ Gal F) (h2 : (Gal k).relIndex (Gal F) = 2)
-~~~
+The conclusion is
+
+$$
+\mathsf{uu} \thinspace \gamma_{0} \thinspace \gamma = \gamma \lor \mathsf{uu} \thinspace \gamma_{0} \thinspace \gamma = \gamma_{0} \cdot \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem involutionCosetRep_eq_or_eq_mul
+    (γ : Γ) :
+    uu γ₀ γ = γ ∨ uu γ₀ γ = γ₀ * γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part20"]
+    m1["Part21"]
+    m2["Part22"]
+    m3["Part23"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ClassFieldTheory.Part20](Foundations/ClassFieldTheory/Part20.lean) · [ClassFieldTheory.Part21](Foundations/ClassFieldTheory/Part21.lean) · [ClassFieldTheory.Part22](Foundations/ClassFieldTheory/Part22.lean) · [ClassFieldTheory.Part23](Foundations/ClassFieldTheory/Part23.lean)
 
 ## Subdirectories
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 8 | [LocalEulerCharacteristic/CocycleCount](LocalEulerCharacteristic/CocycleCount.lean) → [DecompositionGroups/AbelianProPQuotient](../../AllFieldsProofs/GaloisPoints/DecompositionGroups/AbelianProPQuotient.lean) |
 | LinearMethod | 7 | [LocalEulerCharacteristic/Padic](LocalEulerCharacteristic/Padic.lean) → [Rank/EulerCharacteristicTateDuality](../LinearMethod/Blocks/Rank/EulerCharacteristicTateDuality.lean) |
 | AllFields | 5 | [ClassicalTheorems/Anticyclotomic](Anticyclotomic.lean) → [AuxiliaryFields/AnticyclotomicRank](../../AllFields/EveryField/LocalAtP/AuxiliaryFields/AnticyclotomicRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

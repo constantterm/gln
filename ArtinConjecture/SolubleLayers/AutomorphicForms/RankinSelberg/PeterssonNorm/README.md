@@ -16,17 +16,49 @@ One exit from this directory is [WhittakerCoefficients](WhittakerCoefficients.le
 
 [PeterssonNorm/WhittakerCoefficients](WhittakerCoefficients.lean) → [RankinSelberg/FiniteCovolume](../FiniteCovolume.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WhittakerCoefficients.lean](WhittakerCoefficients.lean#L181) at line 181
+## Statement of `notMem_iff`
 
-~~~lean
-theorem exists_slab' [NeZero n] (μ₁ : Measure (G1 K (Fin n))) [μ₁.IsHaarMeasure] {D₁} (fd₁ : SymplecticTransfer.IsSubgroupFundamentalDomain (Γ1 K (Fin n)) D₁ μ₁) :
-~~~
+In this directory, [PeterssonNorm.EulerProductResidue](EulerProductResidue.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProductResidue.lean](EulerProductResidue.lean#L114) at line 114
+- $( p : ( \mathsf{places} \thinspace k ) . P )$
 
-~~~lean
-theorem exists_res (H : Hyps) (hk : BaseField k) (hn : 1 ≤ n) (hN : Tw.N = 2 * n + 1) (sub : (W0 T Tw n gc).S ⊆ Sg) (M : Match T gc Tw n i τ π) :
-~~~
+The conclusion is
+
+$$
+\mathsf{wOf} \thinspace p \notin \mathsf{above} \thinspace \mathsf{Sg} \leftrightarrow \mathsf{pl} \thinspace p \notin \mathsf{Sg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem_iff
+    (p : (places k).P) :
+    wOf p ∉ above Sg ↔ pl p ∉ Sg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["EulerProductResidue"]
+    m2["CollectedStatements"]
+    m3["SatakePowerSums.Main"]
+    m4["PeterssonNorm.Main"]
+    m5["AsaiValuePositive"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeterssonNorm.Defs](Defs.lean) · [PeterssonNorm.EulerProductResidue](EulerProductResidue.lean) · [RankinSelberg.CollectedStatements](../CollectedStatements.lean) · [SatakePowerSums.Main](../../../../GaloisFields/LFunctions/SatakePowerSums/Main.lean) · [PeterssonNorm.Main](Main.lean) · [AutomorphicFamilies.AsaiValuePositive](../../AutomorphicFamilies/AsaiValuePositive.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanWhittaker | 1 | [PeterssonNorm/WhittakerCoefficients](WhittakerCoefficients.lean) → [ArchimedeanWhittaker/WhittakerCoefficient](../ArchimedeanWhittaker/WhittakerCoefficient.lean) |
 | FiniteCovolume.lean | 1 | [PeterssonNorm/WhittakerCoefficients](WhittakerCoefficients.lean) → [RankinSelberg/FiniteCovolume](../FiniteCovolume.lean) |
 | PeterssonProduct.lean | 1 | [PeterssonNorm/Main](Main.lean) → [RankinSelberg/PeterssonProduct](../PeterssonProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

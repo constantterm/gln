@@ -16,17 +16,47 @@ One exit from this directory is [ComplexesToMatrices](ComplexesToMatrices.lean),
 
 [InnerAction/ComplexesToMatrices](ComplexesToMatrices.lean) → [BlockStep/TraitChoice](../../../AllFields/EveryField/BlockStep/TraitChoice.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexesToMatrices.lean](ComplexesToMatrices.lean#L13) at line 13
+## Statement of `mat_mul`
 
-~~~lean
-theorem bridge {Q K0 : Type} {O : Type*} [CommRing Q] [Ring O] [Field K0] [CharZero K0]
-~~~
+In this directory, [InnerAction.HomologySplitting](HomologySplitting.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Perfectness.lean](Perfectness.lean#L19) at line 19
+- $( A \thinspace B : \mathsf{End} \thinspace Y )$
 
-~~~lean
-theorem exists_rankAt_stageProduct (P : Step C 𝔯 n M) {A : Type} [CommRing A] (f : 𝔯.Λ →+* A) :
-~~~
+The conclusion is
+
+$$
+S . \mathsf{mat} \thinspace ( A \cdot B ) = S . \mathsf{mat} \thinspace A \cdot S . \mathsf{mat} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mat_mul
+    (A B : End Y) :
+    S.mat (A * B) = S.mat A * S.mat B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorDefs"]
+    m1["HomologySplitting"]
+    m2["LetterPolynomialDefs"]
+    m3["KillingCombinations"]
+    m4["CommonDenominator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RigidSpaces.OperatorDefs](../../../AllFields/RigidSpaces/OperatorDefs.lean) · [InnerAction.HomologySplitting](HomologySplitting.lean) · [BlockStep.LetterPolynomialDefs](../../../AllFields/EveryField/BlockStep/LetterPolynomialDefs.lean) · [InnerAction.KillingCombinations](KillingCombinations.lean) · [InnerAction.CommonDenominator](CommonDenominator.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [InnerAction/ComplexesToMatrices](ComplexesToMatrices.lean) → [BlockStep/TraitChoice](../../../AllFields/EveryField/BlockStep/TraitChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

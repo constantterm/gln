@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [SphericalUniqueness/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `card_parts`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → SymmetricFunctions.St_cos → CartanDecompositionLocal → LocalHaarMeasureProperties → SphericalFunctionUniqueness …
-~~~
+In a related module on the import path, [SatakeParabolic.CosetCovering](../../GodementJacquet/SatakeParabolic/CosetCovering.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PermutationMatrices.lean](PermutationMatrices.lean#L71) at line 71
+- $( I : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace ( i + l ) ) )$
 
-~~~lean
-theorem diagonal_zpow_add_indicator (ϖ : (kv v)ˣ) (l : Fin n → ℤ) (I : Finset (Fin n)) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{p1} \thinspace I ) . \mathsf{card} + ( \mathsf{p2} \thinspace I ) . \mathsf{card} = I . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_parts
+    (I : Finset (Fin (i + l))) :
+    (p1 I).card + (p2 I).card = I.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PermutationMatrices"]
+    m1["CosetCovering"]
+    m2["Induction"]
+    m3["LocalSpherical<br/>Integrals.Statement"]
+    m4["NumberField<br/>Places.Statement"]
+    m5["HeckeRelation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SphericalUniqueness.PermutationMatrices](PermutationMatrices.lean) · [SatakeParabolic.CosetCovering](../../GodementJacquet/SatakeParabolic/CosetCovering.lean) · [SphericalUniqueness.Induction](Induction.lean) · [LocalSphericalIntegrals.Statement](../../../LocalSphericalIntegrals/Statement.lean) · [NumberFieldPlaces.Statement](../../../NumberFieldPlaces/Statement.lean) · [SphericalUniqueness.HeckeRelation](HeckeRelation.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 1 | [SphericalUniqueness/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FiniteTemperedness | 1 | [SphericalUniqueness/PermutationMatrices](PermutationMatrices.lean) → [Recurrence/WhittakerStep](../../FiniteTemperedness/Recurrence/WhittakerStep.lean) |
 | GodementJacquet | 1 | [SphericalUniqueness/PermutationMatrices](PermutationMatrices.lean) → [SatakeParabolic/CosetCovering](../../GodementJacquet/SatakeParabolic/CosetCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

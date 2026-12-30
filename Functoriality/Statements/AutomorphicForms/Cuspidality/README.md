@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [Cuspidality/Main](Main.lean) → [AutomorphicRepresentations/Functoriality](../../Assembly/AutomorphicRepresentations/Functoriality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `pF_lc_self`
 
-~~~lean
-theorem cuspidality_main (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Main :=
-~~~
+In this directory, [Cuspidality.CentralElements](CentralElements.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reciprocity.lean](Reciprocity.lean#L81) at line 81
+- $( x )$
 
-~~~lean
-theorem artin [IsGalois F K] (χ : Gal(K/F) →* ℂˣ) : ∃ c : RamanujanSelberg.Pl F → ℂ, IsUnitaryHeckeCharacter₂ c ∧ ∀ᶠ v : RamanujanSelberg.Pl F in cofinite,
-~~~
+The conclusion is
+
+$$
+\mathsf{pF} \thinspace v \thinspace ( \mathsf{lc} \thinspace v \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pF_lc_self
+    (x) :
+    pF v (lc v x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CentralElements"]
+    m2["FamilyOperations"]
+    m3["TwistParameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CuspForms.Statement](../../../SmallRank/Statements/CuspForms/Statement.lean) · [Cuspidality.CentralElements](CentralElements.lean) · [Cuspidality.FamilyOperations](FamilyOperations.lean) · [CuspidalRepresentations.TwistParameters](../CuspidalRepresentations/TwistParameters.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatakeFamilies | 6 | [Cuspidality/LocalIdentities](LocalIdentities.lean) → [SatakeFamilies/Basic](../SatakeFamilies/Basic.lean) |
 | Statements | 5 | [Cuspidality/RepresentationStatement](RepresentationStatement.lean) → [AutomorphicRepresentations/Main](../../Statements/AutomorphicRepresentations/Main.lean) |
 | LFunctions | 4 | [Cuspidality/LocalIdentities](LocalIdentities.lean) → [JacquetShalika/EulerProductInduction](../../LFunctions/JacquetShalika/EulerProductInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

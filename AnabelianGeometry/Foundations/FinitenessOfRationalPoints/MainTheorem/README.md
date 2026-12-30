@@ -16,17 +16,48 @@ One exit from this directory is [FunctionFieldStatement](FunctionFieldStatement.
 
 [MainTheorem/FunctionFieldStatement](FunctionFieldStatement.lean) → [DivisorClasses/DegreeZeroClasses](../DivisorClasses/DegreeZeroClasses.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionFieldStatement.lean](FunctionFieldStatement.lean#L67) at line 67
+## Statement of `genusGeTwo_iff`
 
-~~~lean
-theorem genusGeTwo_iff {g : ℤ} (hg : IsGenus K F g) : GenusGeTwo K F ↔ 2 ≤ g := by
-~~~
+In this directory, [MainTheorem.FunctionFieldStatement](FunctionFieldStatement.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromArithmeticStage.lean](FromArithmeticStage.lean#L10) at line 10
+- $\lbrace g : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem rationalPointsFinite_of_innerNonscalar_of_arithShape (hLim : ConjugateOfConjugateModFiltration.{0, 0}) (hMag : PadicSections.MagnusFiltration.RankThreeSurfaceWords)
-~~~
+- $( \mathsf{hg} : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{GenusGeTwo} \thinspace K \thinspace F \leftrightarrow 2 \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusGeTwo_iff
+    {g : ℤ}
+    (hg : IsGenus K F g) :
+    GenusGeTwo K F ↔ 2 ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["DegreeZeroClasses"]
+    m2["RationalFunctionSubfield"]
+    m3["FiniteDegree"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[MainTheorem.FunctionFieldStatement](FunctionFieldStatement.lean) · [DivisorClasses.DegreeZeroClasses](../DivisorClasses/DegreeZeroClasses.lean) · [RiemannRoch.RationalFunctionSubfield](../../Curves/Curves/RiemannRoch/RationalFunctionSubfield.lean) · [DivisorPullbackPushforward.FiniteDegree](../../Curves/DivisorPullbackPushforward/FiniteDegree.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 9 | [MainTheorem/FunctionFieldStatement](FunctionFieldStatement.lean) → [Ultraproduct/Defs](../../FieldTheory/Ultraproduct/Defs.lean) |
 | FundamentalGroups | 8 | [MainTheorem/FunctionFieldStatement](FunctionFieldStatement.lean) → [Specialization/FunctionFieldFinite](../../FundamentalGroups/Specialization/FunctionFieldFinite.lean) |
 | Valuations | 6 | [MainTheorem/FunctionFieldStatement](FunctionFieldStatement.lean) → [TowerPlaces/SeparatingElement](../../Valuations/TowerPlaces/SeparatingElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

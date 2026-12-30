@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/A
 
 [ExactParameter/Main](Main.lean) → [Assembly/MainTotallyComplex](../Assembly/MainTotallyComplex.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `pre_span`
 
-~~~lean
-theorem exactU : ExactU := asEx (asSl smL) existsIrreducibleSlotQuotient_holds localComponent_holds langlandsQuotient_holds
-~~~
+In this directory, [ExactParameter.CapelliEigenproperty](CapelliEigenproperty.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L99) at line 99
+- $\lbrace s : \mathsf{Set} \thinspace ( \mathsf{Fa} \thinspace K \thinspace n ) \rbrace$
 
-~~~lean
-theorem isCompact_KM₂ (m : Fin r → ℕ) (u : Pl K) : IsCompact (IntegralLeviSubgroup₂ m u : Set (∀ i, GLv (Fin (m i)) u)) :=
-~~~
+- $( h : \forall \varphi \in s , \mathsf{Pre} \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\forall \varphi \in \mathsf{Submodule} . \mathsf{span} \thinspace \mathbb{C} \thinspace s , \mathsf{Pre} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pre_span
+    {s : Set (Fa K n)}
+    (h : ∀ φ ∈ s, Pre φ) :
+    ∀ φ ∈ Submodule.span ℂ s, Pre φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CapelliEigenproperty"]
+    m2["TranslateSpan"]
+    m3["Smoothness"]
+    m4["CapelliScalars"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExactParameter.Defs](Defs.lean) · [ExactParameter.CapelliEigenproperty](CapelliEigenproperty.lean) · [ExactParameter.TranslateSpan](TranslateSpan.lean) · [ExactParameter.Smoothness](Smoothness.lean) · [ExactParameter.CapelliScalars](CapelliScalars.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SphericalComponent | 2 | [ExactParameter/Defs](Defs.lean) → [SphericalComponent/CuspidalAverages](../SphericalComponent/CuspidalAverages.lean) |
 | Assembly | 1 | [ExactParameter/Main](Main.lean) → [Assembly/MainTotallyComplex](../Assembly/MainTotallyComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

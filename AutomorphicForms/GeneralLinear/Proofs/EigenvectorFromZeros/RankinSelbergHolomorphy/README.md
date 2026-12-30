@@ -16,17 +16,48 @@ One exit from this directory is [BaseCase](BaseCase.lean), imported by [GeneralL
 
 [RankinSelbergHolomorphy/BaseCase](BaseCase.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseCase.lean](BaseCase.lean#L11) at line 11
+## Statement of `snoc_nonneg`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → EisensteinSums.MirabolicCoefficientProperties → ShintaniWhittakerFormula → WhittakerSummandGaugeDominated → ConverseTheoremPreliminaries.St_L1 → RankinSelbergIntegr…
-~~~
+In this directory, [RankinSelbergHolomorphy.TorusTerm](TorusTerm.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceSubgroup.lean](CongruenceSubgroup.lean#L42) at line 42
+- $\lbrace \mathsf{lam} : \mathsf{Fin} \thinspace n \to \mathbb{Z} \rbrace$
 
-~~~lean
-theorem main : AdelicBasicFactsHold → CongruenceCosetRepresentativeSet := by
-~~~
+- $( h : 0 \le \mathsf{lam} )$
+
+The conclusion is
+
+$$
+0 \le ( \mathsf{Fin} . \mathsf{snoc} \thinspace \mathsf{lam} \thinspace 0 : \mathsf{Fin} \thinspace ( n + 1 ) \to \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem snoc_nonneg
+    {lam : Fin n → ℤ}
+    (h : 0 ≤ lam) :
+    0 ≤ (Fin.snoc lam 0 : Fin (n + 1) → ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrability"]
+    m1["RankinSelberg<br/>Holomorphy.TorusTerm"]
+    m2["EigenvectorFrom<br/>Zeros.TorusTerm"]
+    m3["TorusExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankinSelbergHolomorphy.Integrability](Integrability.lean) · [RankinSelbergHolomorphy.TorusTerm](TorusTerm.lean) · [EigenvectorFromZeros.TorusTerm](../../../EigenvectorFromZeros/TorusTerm.lean) · [RankinSelbergHolomorphy.TorusExpansion](TorusExpansion.lean)
 
 ## Files here
 
@@ -91,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 1 | [RankinSelbergHolomorphy/Integrability](Integrability.lean) → [RankinSelberg/FactorContinuity](../../GammaMultiplicativity/RankinSelberg/FactorContinuity.lean) |
 | LevelCuts | 1 | [RankinSelbergHolomorphy/UnramifiedValues](UnramifiedValues.lean) → [LevelCuts/LevelAction](../../LevelCuts/LevelAction.lean) |
 | LocalLevelBound | 1 | [RankinSelbergHolomorphy/IntegralFactorisation](IntegralFactorisation.lean) → [LocalLevelBound/Injectivity](../../LocalLevelBound/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

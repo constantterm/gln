@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataSplitting
 
 [TorsionPullback/Main](Main.lean) → [TorsionTranslateSplitting/QuotientLeafSplitting](../QuotientLeafSplitting.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `torsionCosetPullback_one`
 
-~~~lean
-theorem torsionCosetPullback_properties {p : ℕ} [Fact p.Prime] (hp3 : 3 ≤ p) (F : completeAlgClosedFieldWithAction p) (S : W4Base p F.Cp F.G)
-~~~
+In this directory, [TorsionPullback.Pullback](Pullback.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L16) at line 16
+- $( \mathsf{hq} : \mathbf{N1} \thinspace q )$
 
-~~~lean
-theorem jet_torsionCosetPullback {p : ℕ} [Fact p.Prime] (hp3 : 3 ≤ p) {Cp : Type} [NontriviallyNormedField Cp]
-~~~
+Here $\mathbf{N1}$ denotes `preservesLattice`, $\mathbf{N2}$ denotes `torsionCosetPullback`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace O \thinspace Y \thinspace q \thinspace \mathsf{ze} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionCosetPullback_one
+    (hq : preservesLattice q) :
+    torsionCosetPullback O Y q ze 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TorsionPullback.Pullback"]
+    m2["TorsionCoset.Pullback"]
+    m3["SectionBound"]
+    m4["TorsionPointExistence"]
+    m5["Characters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionPullback.Statement](Statement.lean) · [TorsionPullback.Pullback](Pullback.lean) · [TorsionCoset.Pullback](../../../SenTheoryFullRank/CleanQuotient/TorsionCoset/Pullback.lean) · [TorsionPullback.SectionBound](SectionBound.lean) · [TorsionPullback.TorsionPointExistence](TorsionPointExistence.lean) · [TorsionPullback.Characters](Characters.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 7 | [TorsionPullback/Main](Main.lean) → [TorsionPullback/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataSplitting/TorsionTranslateSplitting/TorsionPullback/Main.lean) |
 | QuotientLeafSplitting.lean | 1 | [TorsionPullback/Main](Main.lean) → [TorsionTranslateSplitting/QuotientLeafSplitting](../QuotientLeafSplitting.lean) |
 | Splitting | 1 | [TorsionPullback/Equivariance](Equivariance.lean) → [LocalisedRelation/StableJets](../../../Splitting/LocalisedRelation/StableJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

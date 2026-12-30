@@ -16,17 +16,49 @@ One exit from this directory is [RationalField](RationalField.lean), imported by
 
 [WhittakerExponentBound/RationalField](RationalField.lean) → [LocalField/ResidueRepresentatives](../Proofs/IwahoriForms/LocalField/ResidueRepresentatives.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RationalField.lean](RationalField.lean#L19) at line 19
+## Statement of `tensor_add₂`
 
-~~~lean
-structure RamifiedQuadraticExtension (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] (v : Pl k) (w : Pl K) (p : ℕ) (δ : K) : Prop where
-~~~
+In a related module on the import path, [Doubling.NonvanishingCuspidal](../Proofs/WhittakerExponentBound/Doubling/NonvanishingCuspidal.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoublingInequality.lean](DoublingInequality.lean#L12) at line 12
+- $( a \thinspace x \thinspace y : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-def IsWhittakerExponentBound (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (E : ℝ) : Prop := ∀ (f : Form k) (δ : ℝ) (u : Pl k) α, Bdd f δ → Ray u f α → ht u α ≤ δ + E
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace ( x + y ) = \mathsf{ten} \thinspace a \thinspace x + \mathsf{ten} \thinspace a \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_add₂
+    (a x y : Multiset ℂ) :
+    ten a (x + y) = ten a x + ten a y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoublingInequality"]
+    m1["NonvanishingCuspidal"]
+    m2["GodementJacquet<br/>Denominator"]
+    m3["PartialLFunctionZeros"]
+    m4["Exponents<br/>IndependentOfPlace"]
+    m5["RationalField"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[WhittakerExponentBound.DoublingInequality](DoublingInequality.lean) · [Doubling.NonvanishingCuspidal](../Proofs/WhittakerExponentBound/Doubling/NonvanishingCuspidal.lean) · [WhittakerExponentBound.GodementJacquetDenominator](GodementJacquetDenominator.lean) · [ForcedZeros.PartialLFunctionZeros](../ForcedZeros/PartialLFunctionZeros.lean) · [Background.ExponentsIndependentOfPlace](../Background/ExponentsIndependentOfPlace.lean) · [WhittakerExponentBound.RationalField](RationalField.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [WhittakerExponentBound/InducedParameters](InducedParameters.lean) → [ArchimedeanParameters/CMComparison](../ArchimedeanParameters/CMComparison.lean) |
 | GammaMultiplicativity | 1 | [WhittakerExponentBound/FunctionalEquation](FunctionalEquation.lean) → [GammaMultiplicativity/GodementJacquetSeveralPlaces](../GammaMultiplicativity/GodementJacquetSeveralPlaces.lean) |
 | LocalIntertwining | 1 | [WhittakerExponentBound/PrimeDegreeExtensions](PrimeDegreeExtensions.lean) → [LocalIntertwining/Defs](../LocalIntertwining/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

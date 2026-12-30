@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Curves
 
 [BihomogeneousRelation/Statement](Statement.lean) → [NetClassMap/KeyRelation](../NetClassMap/KeyRelation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L18) at line 18
+## Statement of `hPlace_valuation_algebraMap_le_one`
 
-~~~lean
-structure E2Data where
-~~~
+In this directory, [BihomogeneousRelation.ConstantValuations](ConstantValuations.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantValuations.lean](ConstantValuations.lean#L75) at line 75
+- $( P : \mathsf{HPlace} \thinspace k \thinspace K_{1} )$
 
-~~~lean
-theorem finite_places_coeff_not_integral {σ : Type} [IsAlgClosed k] (hF : IsFunField k K₁) (p : MvPolynomial σ K₁) :
-~~~
+- $( a : k )$
+
+The conclusion is
+
+$$
+P . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace K_{1} \thinspace a ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hPlace_valuation_algebraMap_le_one
+    (P : HPlace k K₁)
+    (a : k) :
+    P.1.valuation (algebraMap k K₁ a) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ConstantValuations"]
+    m2["Defs"]
+    m3["FiniteSupport"]
+    m4["SaturationCombination"]
+    m5["ValuesAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [BihomogeneousRelation.ConstantValuations](ConstantValuations.lean) · [DivisorPullback.Defs](../DivisorPullback/Defs.lean) · [FunctionFields.FiniteSupport](../../WildCovers/FunctionFields/FiniteSupport.lean) · [BihomogeneousRelation.SaturationCombination](SaturationCombination.lean) · [PrimeSpecialization.ValuesAtPlace](../PrimeSpecialization/ValuesAtPlace.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [BihomogeneousRelation/Main](Main.lean) → [FibreDifference/Part01](../../Assembly/FibreDifference/Part01.lean) |
 | FibreDifference | 1 | [BihomogeneousRelation/Statement](Statement.lean) → [FibreDifference/RelationKey](../FibreDifference/RelationKey.lean) |
 | MovingDivisor | 1 | [BihomogeneousRelation/ConstantValuations](ConstantValuations.lean) → [MovingDivisor/PolynomialReduction](../MovingDivisor/PolynomialReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

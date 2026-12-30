@@ -16,17 +16,47 @@ One exit from this directory is [DecompositionSurjective](DecompositionSurjectiv
 
 [LineQuotient/DecompositionSurjective](DecompositionSurjective.lean) → [FundamentalGroup/Existence](../../PuncturedLine/FundamentalGroup/Existence.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DecompositionSurjective.lean](DecompositionSurjective.lean#L72) at line 72
+## Statement of `nv_castSucc`
 
-~~~lean
-theorem on_main (h : LineCuspData y ε O ν OI νI) : ∀ (σ : AbsGaloisGroup₂ K) (c : Fin (m + 3)),
-~~~
+In this directory, [LineQuotient.KernelCharacters](KernelCharacters.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientGroup.lean](QuotientGroup.lean#L31) at line 31
+- $( c : \mathsf{Fin} \thinspace ( m + 2 ) )$
 
-~~~lean
-theorem kummerCharacter_descends_to_quotient (hζ : IsPrimitiveRoot ζ (M : ℕ)) (hζa : IsAlgebraic K ζ) (hR : R ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{nv} \thinspace \nu \thinspace \nu I \thinspace c . \mathsf{castSucc} = \nu \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nv_castSucc
+    (c : Fin (m + 2)) :
+    nv ν νI c.castSucc = ν c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientGroup"]
+    m1["KernelCharacters"]
+    m2["CuspData"]
+    m3["Main"]
+    m4["CyclotomicConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LineQuotient.QuotientGroup](QuotientGroup.lean) · [LineQuotient.KernelCharacters](KernelCharacters.lean) · [LineQuotient.CuspData](CuspData.lean) · [KummerTheory.Main](../KummerTheory/Main.lean) · [LineQuotient.CyclotomicConjugation](CyclotomicConjugation.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PuncturedLine | 8 | [LineQuotient/DecompositionSurjective](DecompositionSurjective.lean) → [FundamentalGroup/Existence](../../PuncturedLine/FundamentalGroup/Existence.lean) |
 | ProPGrothendieckConjecture | 4 | [LineQuotient/DecompositionSurjective](DecompositionSurjective.lean) → [Part04/Part06](../../../ProPGrothendieckConjecture/LemmasTwo/ThirdPart/Part04/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

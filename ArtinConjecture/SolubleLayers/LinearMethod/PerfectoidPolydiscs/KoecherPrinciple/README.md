@@ -16,17 +16,47 @@ One exit from this directory is [BerkovichSeminorm](BerkovichSeminorm.lean), imp
 
 [KoecherPrinciple/BerkovichSeminorm](BerkovichSeminorm.lean) → [Depth/Fibration](../Depth/Fibration.lean) → … 25 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BerkovichSeminorm.lean](BerkovichSeminorm.lean#L77) at line 77
+## Statement of `sz_lt`
 
-~~~lean
-theorem exists_gap {C} (hC : IsCompact C) (sub : C ⊆ Apart Λ J) : ∃ ε > 0, ∀ x ∈ C, ∀ i j, i ≠ j → ∀ u : K, ‖u‖ ≤ 1 → ε < sz x (bs i - u • bs j) := by
-~~~
+In this directory, [KoecherPrinciple.BerkovichSeminorm](BerkovichSeminorm.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectImageSection.lean](DirectImageSection.lean#L139) at line 139
+- $( h \rho : \rho \in \mathsf{Set} . \mathsf{Ioo} \thinspace 0 \thinspace 1 )$
 
-~~~lean
-theorem product (hP : IsSpace P) (hX : IsSpace (above f X P)) (c : (small 0).Closed P k W) (z : deRhamComplex.NullOn (P \ C) W) (ex : (weighted w).Exact P k W) :
-~~~
+The conclusion is
+
+$$
+\mathsf{sz} \thinspace x \thinspace l \lt \mathsf{sg} \thinspace \rho \leftrightarrow x \thinspace ( \mathsf{xi} \thinspace \Lambda \thinspace l ) \lt \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sz_lt
+    (hρ : ρ ∈ Set.Ioo 0 1) :
+    sz x l < sg ρ ↔ x (xi Λ l) < ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UltrametricNorm"]
+    m1["BerkovichSeminorm"]
+    m2["Sections"]
+    m3["Curve"]
+    m4["Fibration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KoecherPrinciple.UltrametricNorm](UltrametricNorm.lean) · [KoecherPrinciple.BerkovichSeminorm](BerkovichSeminorm.lean) · [Depth.Sections](../Depth/Sections.lean) · [KoecherPrinciple.Curve](Curve.lean) · [Depth.Fibration](../Depth/Fibration.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Koecher.lean | 2 | [KoecherPrinciple/DirectImageSection](DirectImageSection.lean) → [PerfectoidPolydiscs/Koecher](../Koecher.lean) |
 | ContourIntegrals | 1 | [KoecherPrinciple/UltrametricNorm](UltrametricNorm.lean) → [ContourIntegrals/Ends](../ContourIntegrals/Ends.lean) |
 | Depth | 1 | [KoecherPrinciple/BerkovichSeminorm](BerkovichSeminorm.lean) → [Depth/Fibration](../Depth/Fibration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Chains](Chains.lean), imported by [EveryField/P
 
 [BaseChange/Chains](Chains.lean) → [PatchedComplexes/BaseChange](../BaseChange.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chains.lean](Chains.lean#L285) at line 285
+## Statement of `null_cases`
 
-~~~lean
-theorem Below.cones {top} {Z : Kos ι (Rep.{0} R (GA K N))} (h : Below S top Z.C) : ∀ l, Below S top ((Kos.cones l).obj Z).C
-~~~
+In this directory, [BaseChange.Chains](Chains.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L108) at line 108
+- $( P : \mathsf{Submodule} \thinspace R \thinspace ( \mathsf{GA} \thinspace K \thinspace N \to W ) )$
 
-~~~lean
-theorem patchOp_affine {H : Type} [Group H] (𝔅 : ∀ i : StageIndex₂, Set (GA K N × H × R i.1)) (su : ∀ m, X.IsSupp (T m) (𝒜 m)) (O : ∀ i : StageIndex₂, Oper N (R i.1) X (T i.2))
-~~~
+- $( P^{\prime} : \mathsf{Submodule} \thinspace R^{\prime} \thinspace ( \mathsf{GA} \thinspace K \thinspace N \to W^{\prime} ) )$
+
+- $( s )$
+
+The conclusion is
+
+$$
+( X . \mathsf{sys} \thinspace P \thinspace A ) . \mathsf{null} \thinspace s = \top \lor ( X . \mathsf{sys} \thinspace P^{\prime} \thinspace A ) . \mathsf{null} \thinspace s = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem null_cases
+    (P : Submodule R (GA K N → W))
+    (P' : Submodule R' (GA K N → W'))
+    (s) :
+    (X.sys P A).null s = ⊤ ∨ (X.sys P' A).null s = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Patching"]
+    m1["Chains"]
+    m2["InducedModules"]
+    m3["KoszulBaseChange"]
+    m4["Support"]
+    m5["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.Patching](Patching.lean) · [BaseChange.Chains](Chains.lean) · [PatchedComplexes.InducedModules](../InducedModules.lean) · [TestComplex.KoszulBaseChange](../../Analysis/TestComplex/KoszulBaseChange.lean) · [BaseChange.Support](Support.lean) · [PatchedComplexes.BaseChange](../BaseChange.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainConjecture | 3 | [BaseChange/Chains](Chains.lean) → [Theta/Fixed](../../MainConjecture/Theta/Fixed.lean) |
 | BaseChange.lean | 2 | [BaseChange/Chains](Chains.lean) → [PatchedComplexes/BaseChange](../BaseChange.lean) |
 | RankInduction | 2 | [BaseChange/Koszul](Koszul.lean) → [Families/IteratedCone](../../RankInduction/Purity/Families/IteratedCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

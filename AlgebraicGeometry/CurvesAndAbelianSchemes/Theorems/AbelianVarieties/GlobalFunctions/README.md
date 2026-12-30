@@ -16,17 +16,54 @@ One exit from this directory is [JacobianGlobalFunctionsOfBaseChange](JacobianGl
 
 [GlobalFunctions/JacobianGlobalFunctionsOfBaseChange](JacobianGlobalFunctionsOfBaseChange.lean) → [LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic](../LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianGlobalFunctionsOfBaseChange.lean](JacobianGlobalFunctionsOfBaseChange.lean#L164) at line 164
+## Statement of `χ_eval`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.bijective_algebraMap_sections_pullback
-~~~
+In this directory, [GlobalFunctions.JacobianGlobalFunctionsSurjective](JacobianGlobalFunctionsSurjective.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianGlobalFunctionsOfFibre.lean](JacobianGlobalFunctionsOfFibre.lean#L49) at line 49
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.bijective_appTop_fibre_of_isPullback
-~~~
+- $( x : \Gamma ( X , \top ) )$
+
+Here $\mathbf{N1}$ denotes `toSpecMvPolyIntEquiv`.
+
+The conclusion is
+
+$$
+\mathsf{AffineSpace} . \mathbf{N1} \thinspace \mathsf{PUnit} . \lbrace u + 1 \rbrace \thinspace ( \chi \thinspace x ) \thinspace \mathsf{PUnit} . \mathsf{unit} = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem χ_eval
+    {X : Scheme.{u}}
+    (x : Γ(X, ⊤)) :
+    AffineSpace.toSpecMvPolyIntEquiv PUnit.{u+1} (χ x) PUnit.unit = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianGlobal<br/>FunctionsOfFibre"]
+    m1["JacobianGlobal<br/>FunctionsSurjective"]
+    m2["RelativePicardZero"]
+    m3["OpenCommand"]
+    m4["JacobianIdentity<br/>OfQuotientFibre"]
+    m5["FaithfullyFlatDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GlobalFunctions.JacobianGlobalFunctionsOfFibre](JacobianGlobalFunctionsOfFibre.lean) · [GlobalFunctions.JacobianGlobalFunctionsSurjective](JacobianGlobalFunctionsSurjective.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Rigidity.JacobianIdentityOfQuotientFibre](../Rigidity/JacobianIdentityOfQuotientFibre.lean) · [PolarisedDescent.FaithfullyFlatDescent](../PolarisedDescent/FaithfullyFlatDescent.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannForm | 3 | [GlobalFunctions/JacobianCechRankOfStructureSheaf](JacobianCechRankOfStructureSheaf.lean) → [RiemannForm/ConstantScalarUnique](../RiemannForm/ConstantScalarUnique.lean) |
 | Schemes | 3 | [GlobalFunctions/JacobianGlobalFunctionsOfBaseChange](JacobianGlobalFunctionsOfBaseChange.lean) → [RigidifiedLineBundles/PicardTrivialLocusFinitePresentation](../../Schemes/RigidifiedLineBundles/PicardTrivialLocusFinitePresentation.lean) |
 | CechCohomology | 2 | [GlobalFunctions/JacobianGlobalFunctionsOfFibre](JacobianGlobalFunctionsOfFibre.lean) → [CechCohomology/JacobianInversionOnFirstCohomology](../CechCohomology/JacobianInversionOnFirstCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

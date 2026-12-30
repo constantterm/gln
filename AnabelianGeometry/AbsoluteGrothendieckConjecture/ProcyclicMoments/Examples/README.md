@@ -16,17 +16,61 @@ One exit from this directory is [HaarMeasure](HaarMeasure.lean), imported by [Ab
 
 [Examples/HaarMeasure](HaarMeasure.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HaarMeasure.lean](HaarMeasure.lean#L34) at line 34
+## Statement of `inst_H_char`
 
-~~~lean
-theorem inst_W : HaarMeasureInstance p := by
-~~~
+In this directory, [Examples.HaarMeasure](HaarMeasure.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HaarPlane.lean](HaarPlane.lean#L37) at line 37
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem inst_PC : PC_Inst_Stmt p := by
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
+
+- $( \psi : \mathbf{N1} \thinspace ( \mathsf{Lat} \thinspace p \thinspace \iota ) \thinspace \mathbb{C} \mathbf{N2} [ p ] )$
+
+- $( \mathsf{hm} : \forall x \thinspace y , \psi \thinspace ( x + y ) = \psi \thinspace x \cdot \psi \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `LocallyConstant`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `haarDistribution`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace \psi = 1 \lor \mathbf{N3} \thinspace \psi = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inst_H_char
+    {ι : Type}
+    [Fintype ι]
+    [DecidableEq ι]
+    (ψ : LocallyConstant (Lat p ι) ℂ_[p])
+    (hm : ∀ x y, ψ (x + y) = ψ x * ψ y) :
+    haarDistribution ψ = 1 ∨ haarDistribution ψ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HaarMeasure"]
+    m2["TriangularExample"]
+    m3["HaarPlane"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProcyclicMoments.Statement](../Statement.lean) · [Examples.HaarMeasure](HaarMeasure.lean) · [VanishingCriterion.TriangularExample](../../SecondMomentCircles/VanishingCriterion/TriangularExample.lean) · [Examples.HaarPlane](HaarPlane.lean) · [ProcyclicMoments.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Examples/HaarMeasure](HaarMeasure.lean) → [ProcyclicMoments/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

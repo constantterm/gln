@@ -16,17 +16,48 @@ One exit from this directory is [Induction](Induction.lean), imported by [TraceF
 
 [TruncatedDeterminant/Induction](Induction.lean) → [TrivialDeterminant/Main](../TrivialDeterminant/Main.lean) → … 25 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L375) at line 375
+## Statement of `singleCoeffSeq_eq_zero_of_lt`
 
-~~~lean
-theorem truncDet_deepLevel_eq_one_of (hOne : TruncatedDetZeroEqOne) (hMul : TruncatedDetMul)
-~~~
+In this directory, [TruncatedDeterminant.Induction](Induction.lean#L255) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelIndependence.lean](LevelIndependence.lean#L11) at line 11
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem truncDet_level_indep : TruncatedDetQuotientLevel := by
-~~~
+- $( b : R )$
+
+The conclusion is
+
+$$
+\forall n , n \lt p \to \mathsf{singleCoeffSeq} \thinspace p \thinspace b \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem singleCoeffSeq_eq_zero_of_lt
+    (p : ℕ)
+    (b : R) :
+    ∀ n, n < p → singleCoeffSeq p b n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedOperators"]
+    m1["Induction"]
+    m2["TrivialDeterminant.Main"]
+    m3["DualTraceFormula.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TruncatedDeterminant.IteratedOperators](IteratedOperators.lean) · [TruncatedDeterminant.Induction](Induction.lean) · [TrivialDeterminant.Main](../TrivialDeterminant/Main.lean) · [DualTraceFormula.Main](../DualTraceFormula/Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TrivialDeterminant | 6 | [TruncatedDeterminant/Induction](Induction.lean) → [TrivialDeterminant/Main](../TrivialDeterminant/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

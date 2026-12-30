@@ -16,17 +16,47 @@ One exit from this directory is [FunctionFieldFinite](FunctionFieldFinite.lean),
 
 [Specialization/FunctionFieldFinite](FunctionFieldFinite.lean) → [ConstantReduction/DivisorReduction02](../../Curves/ConstantReduction/DivisorReduction02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionFieldFinite.lean](FunctionFieldFinite.lean#L10) at line 10
+## Statement of `comap_valuation_le_one_iff`
 
-~~~lean
-theorem of_transc {k L : Type} [Field k] [Field L] [Algebra k L] (hL : B.IsFunField k L)
-~~~
+In this directory, [Specialization.UnitsAndCharacteristic](UnitsAndCharacteristic.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldAlgClosed.lean](ResidueFieldAlgClosed.lean#L7) at line 7
+- $( a : M_{1} )$
 
-~~~lean
-theorem isAlgClosed_residueField_valuationSubring₄ {N : Type*} [Field N] [IsAlgClosed N] (O : ValuationSubring N) :
-~~~
+The conclusion is
+
+$$
+( w . \mathsf{comap} \thinspace f ) . \mathsf{valuation} \thinspace a \le 1 \leftrightarrow w . \mathsf{valuation} \thinspace ( f \thinspace a ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comap_valuation_le_one_iff
+    (a : M₁) :
+    (w.comap f).valuation a ≤ 1 ↔ w.valuation (f a) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["UnitsAndCharacteristic"]
+    m2["BoundedFibres"]
+    m3["ConstantCompositum"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [Specialization.UnitsAndCharacteristic](UnitsAndCharacteristic.lean) · [Alignment.BoundedFibres](../../Curves/Alignment/BoundedFibres.lean) · [Places.ConstantCompositum](../../Valuations/Places/ConstantCompositum.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 2 | [Specialization/FunctionFieldFinite](FunctionFieldFinite.lean) → [FixedSeparatingElement/NonseparatingIsPower](../../FieldTheory/FixedSeparatingElement/NonseparatingIsPower.lean) |
 | Valuations | 2 | [Specialization/FunctionFieldFinite](FunctionFieldFinite.lean) → [GaussPointRestriction/FiniteFibresOfPlaces](../../Valuations/GaussPointRestriction/FiniteFibresOfPlaces.lean) |
 | AbelianVarieties | 1 | [Specialization/FunctionFieldFinite](FunctionFieldFinite.lean) → [TorsionZeroCount/TranscendenceDegree](../../AbelianVarieties/TorsionZeroCount/TranscendenceDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

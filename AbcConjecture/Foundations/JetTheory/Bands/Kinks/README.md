@@ -16,17 +16,52 @@ One exit from this directory is [CircleFunctionLattice](CircleFunctionLattice.le
 
 [Kinks/CircleFunctionLattice](CircleFunctionLattice.lean) → [Bands/Kinks](../Kinks.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CircleFunctionLattice.lean](CircleFunctionLattice.lean#L142) at line 142
+## Statement of `ceilAt_window`
 
-~~~lean
-theorem Closed.exists_near (H : Closed R) {m : Measure ℝ} [IsFiniteMeasure m] (h : m (Ico 1 (p : ℝ))ᶜ = 0)
-~~~
+In this directory, [Kinks.CeilingGap](CeilingGap.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeasureUniqueness.lean](MeasureUniqueness.lean#L174) at line 174
+- $( \mathsf{ht} : 0 \lt t )$
 
-~~~lean
-theorem measure_eq_of_profileDefectIntegral : m = m' :=
-~~~
+- $( h \mu : 0 \lt \mu )$
+
+The conclusion is
+
+$$
+t \le \mathsf{ceilAt} \thinspace p \thinspace t \thinspace \mu \land \mathsf{ceilAt} \thinspace p \thinspace t \thinspace \mu \lt p \cdot t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ceilAt_window
+    (ht : 0 < t)
+    (hμ : 0 < μ) :
+    t ≤ ceilAt p t μ ∧ ceilAt p t μ < p * t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandSystem"]
+    m1["CeilingGap"]
+    m2["GeometricOrbitInterval"]
+    m3["MeasureUniqueness"]
+    m4["CircleFunctionLattice"]
+    m5["SecondDifference"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Bands.BandSystem](../BandSystem.lean) · [Kinks.CeilingGap](CeilingGap.lean) · [Real.GeometricOrbitInterval](../../../Preliminaries/Real/GeometricOrbitInterval.lean) · [Kinks.MeasureUniqueness](MeasureUniqueness.lean) · [Kinks.CircleFunctionLattice](CircleFunctionLattice.lean) · [Kinks.SecondDifference](SecondDifference.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Kinks.lean | 3 | [Kinks/CircleFunctionLattice](CircleFunctionLattice.lean) → [Bands/Kinks](../Kinks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

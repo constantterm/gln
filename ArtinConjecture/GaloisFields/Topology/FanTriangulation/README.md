@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Relativ
 
 [FanTriangulation/Main](Main.lean) → [RelativeHomology/TriangulationMonotone](../RelativeHomology/TriangulationMonotone.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `hermitianMatrix_map_add`
 
-~~~lean
-theorem ArtinGalois.LoewnerFineOrderedFan.triangulation_of_orderedFan_holds : ArtinGalois.LoewnerFineOrderedFan.NeighbourhoodTriangulationOfOrderedFan := by
-~~~
+In this directory, [FanTriangulation.ComparableLengths](ComparableLengths.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FineImpliesSmall.lean](FineImpliesSmall.lean#L52) at line 52
+- $( x \thinspace y : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} )$
 
-~~~lean
-theorem fineSmall : FineSmall := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( x + y ) = \mathsf{hm} \thinspace x + \mathsf{hm} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_map_add
+    (x y : Fin N → Fin N → ℝ) :
+    hm (x + y) = hm x + hm y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ComparableLengths"]
+    m2["MemLp"]
+    m3["LoewnerOrder"]
+    m4["FineImpliesSmall"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FanTriangulation.Defs](Defs.lean) · [FanTriangulation.ComparableLengths](ComparableLengths.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [HermitianForms.LoewnerOrder](../../LinearAlgebra/HermitianForms/LoewnerOrder.lean) · [FanTriangulation.FineImpliesSmall](FineImpliesSmall.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareDuality | 1 | [FanTriangulation/Main](Main.lean) → [PoincareDuality/Main](../PoincareDuality/Main.lean) |
 | RelativeHomology | 1 | [FanTriangulation/Main](Main.lean) → [RelativeHomology/TriangulationMonotone](../RelativeHomology/TriangulationMonotone.lean) |
 | SolubleLayers | 1 | [FanTriangulation/FineImpliesSmall](FineImpliesSmall.lean) → [RelativeCycles/FineCones](../../../SolubleLayers/LinearMethod/RelativeCycles/FineCones.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [TangentVariation/Main](Main.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `coll_le`
 
-~~~lean
-theorem tangent (sp : σ.IsReflectionTransition v j.castSucc s) (wild : v.1.place ∈ pPlaces p) (hg : σ.eis.Good 𝔤) (le : e.𝔢 ≤ 𝔤)
-~~~
+In this directory, [TangentVariation.Torus](Torus.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutativeAlgebra.lean](CommutativeAlgebra.lean#L54) at line 54
+- $\lbrace K \rbrace$
 
-~~~lean
-theorem memAt_pow (G : S.Germ r (IsLocalRing.maximalIdeal Λ) ψ φ) {𝔤} (good : S.Good 𝔤) {a} (ha : S.dL a ∉ 𝔤)
-~~~
+The conclusion is
+
+$$
+\sigma . \mathsf{coll} \thinspace v \thinspace i \le K \leftrightarrow \forall h , ( \sigma . \delta . \mathsf{chr} \thinspace ( S . \mathsf{coroot} \thinspace v \thinspace i \thinspace j . \mathsf{succ} \thinspace h ) - 1 : \sigma . B ) \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coll_le
+    {K} :
+    σ.coll v i ≤ K ↔ ∀ h, (σ.δ.chr (S.coroot v i j.succ h) - 1 : σ.B) ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Boundary"]
+    m1["Torus"]
+    m2["StalkReflection"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Frames.Boundary](../Frames/Boundary.lean) · [TangentVariation.Torus](Torus.lean) · [Reflection.StalkReflection](../Reflection/StalkReflection.lean) · [TangentVariation.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EisensteinDivisor | 2 | [TangentVariation/CommutativeAlgebra](CommutativeAlgebra.lean) → [WildCollision/Preliminaries](../../EisensteinDivisor/Continuation/WildCollision/Preliminaries.lean) |
 | Points | 1 | [TangentVariation/Main](Main.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

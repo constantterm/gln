@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [MagnusDegreeThree/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `einv_ofAdd_one_eq_last_inv_atEveryPrime`
 
-~~~lean
-theorem g6n_main_atEveryPrime : G6N_Cut_atEveryPrime p := by
-~~~
+In this directory, [MagnusDegreeThree.InverseCuspGenerator](InverseCuspGenerator.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MagnusAction.lean](MagnusAction.lean#L79) at line 79
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p \thinspace \mathsf{H0} \thinspace V \thinspace \rho \thinspace \alpha \thinspace \beta \thinspace x \thinspace e )$
 
-~~~lean
-theorem ab_act_atEveryPrime (hH : MarkedGroupHypothesesAtEveryPrime p H0 V ρ α β x e) (hμ : IsMagnusSeries₂ p (bs α β x) μ) (n : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `MarkedGroupHypothesesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{einv} \thinspace p \thinspace e \thinspace ( \mathsf{Multiplicative} . \mathsf{ofAdd} \thinspace 1 ) = ( x \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace m ) )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem einv_ofAdd_one_eq_last_inv_atEveryPrime
+    (hH : MarkedGroupHypothesesAtEveryPrime p H0 V ρ α β x e) :
+    einv p e (Multiplicative.ofAdd 1) = (x (Fin.last m))⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusDegreeThree.InverseCuspGenerator"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusDegreeThree.InverseCuspGenerator"]
+    m3["MagnusAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedGroupsManyCusps.Statement](../Statement.lean) · [MagnusDegreeThree.InverseCuspGenerator](InverseCuspGenerator.lean) · [MagnusDegreeThree.InverseCuspGenerator](../../../../AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusDegreeThree/InverseCuspGenerator.lean) · [MagnusDegreeThree.MagnusAction](MagnusAction.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [MagnusDegreeThree/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

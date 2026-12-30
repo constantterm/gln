@@ -16,17 +16,51 @@ One exit from this directory is [Analyticity/Box](Analyticity/Box.lean), importe
 
 [Analyticity/Box](Analyticity/Box.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Analyticity/Box.lean](Analyticity/Box.lean#L52) at line 52
+## Statement of `th_pre`
 
-~~~lean
-theorem main : GeneralLinearForms.GammaMultiplicativity.ZerosUnderRotationsCoprime := by
-~~~
+In this subtree, [ZetaIntegrals.InverseTranspose](ZetaIntegrals/InverseTranspose.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Analyticity/BoxSplitting.lean](Analyticity/BoxSplitting.lean#L60) at line 60
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : GeneralLinearForms.GammaMultiplicativity.ZerosUnderRotationsCoprime → GeneralLinearForms.GammaMultiplicativity.ZerosUnderRotationsNonzero := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R , \mathsf{th} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_pre
+    {R : Type}
+    [CommRing R]
+    {n : ℕ} :
+    ∃ g : GL (Fin n) R, th g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalInvariance"]
+    m1["InverseTranspose"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ZetaIntegrals.LocalInvariance](ZetaIntegrals/LocalInvariance.lean) · [ZetaIntegrals.InverseTranspose](ZetaIntegrals/InverseTranspose.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Subdirectories
 
@@ -90,5 +124,3 @@ theorem main : GeneralLinearForms.GammaMultiplicativity.ZerosUnderRotationsCopri
 | LocalIntertwining | 15 | [Evaluation/CutoffAtPlace](Evaluation/CutoffAtPlace.lean) → [Pairs/Evaluation](../LocalIntertwining/Pairs/Evaluation.lean) |
 | LocalZetaFunction | 10 | [InductiveStep/Truncation](InductiveStep/Truncation.lean) → [LocalAnalysis/Conjugation](../LocalZetaFunction/LocalAnalysis/Conjugation.lean) |
 | FiniteTemperedness | 9 | [Evaluation/HalfPlaneBound](Evaluation/HalfPlaneBound.lean) → [FiniteTemperedness/PointwiseBound](../FiniteTemperedness/PointwiseBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

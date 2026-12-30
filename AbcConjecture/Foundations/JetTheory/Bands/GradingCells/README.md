@@ -16,17 +16,51 @@ One exit from this directory is [Offsets](Offsets.lean), imported by [JetTheory/
 
 [GradingCells/Offsets](Offsets.lean) → [Bands/MixedCells](../MixedCells.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Offsets.lean](Offsets.lean#L78) at line 78
+## Statement of `le_cutFloor`
 
-~~~lean
-theorem exists_offset_inner_gradedFiber_le (hM : M.mass = 1) (H : Comm₂ α α' β β') (hβ : Fil.Opp β' β) (ξ : CurveFiltration Λ M)
-~~~
+In this directory, [GradingCells.Level](Level.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeComparison.lean](LatticeComparison.lean#L150) at line 150
+- $\lbrace R : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_near_isMix (hM : M.mass = 1) (H : Comm₂ α α' β β') (hβ : Fil.Opp β' β) (ξ : CurveFiltration Λ M)
-~~~
+- $\lbrace x : \mathbb{R} \rbrace$
+
+- $\lbrace k : \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+k \le \mathsf{cutFloor} \thinspace R \thinspace x \leftrightarrow ( k : \mathbb{R} ) \le - R \lor ( k : \mathbb{R} ) \le R \land k \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_cutFloor
+    {R : ℕ}
+    {x : ℝ}
+    {k : ℤ} :
+    k ≤ cutFloor R x ↔ (k : ℝ) ≤ -R ∨ (k : ℝ) ≤ R ∧ k ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cells"]
+    m1["Level"]
+    m2["FlatBooleanAlgebra"]
+    m3["LatticeComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GradingCells.Cells](Cells.lean) · [GradingCells.Level](Level.lean) · [Filtrations.FlatBooleanAlgebra](../../../Preliminaries/Filtrations/FlatBooleanAlgebra.lean) · [GradingCells.LatticeComparison](LatticeComparison.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MixedCells.lean | 1 | [GradingCells/Offsets](Offsets.lean) → [Bands/MixedCells](../MixedCells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

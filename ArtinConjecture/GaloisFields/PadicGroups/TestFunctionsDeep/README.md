@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TestFunctionsDeep/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `two_le_q`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sx.ySd_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sx.YSd :=
-~~~
+In this directory, [TestFunctionsDeep.WhittakerSmooth](WhittakerSmooth.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalConstruction.lean](LocalConstruction.lean#L26) at line 26
+- $( x : \mathbf{N1} . \mathsf{LF} )$
 
-~~~lean
-theorem loc2 : LocTestSdP2 := by
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+( 2 : \mathbb{R} ) \le ( x . q : \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_q
+    (x : LocalCorrespondence.LF) :
+    (2 : ℝ) ≤ (x.q : ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerTransport"]
+    m1["WhittakerSmooth"]
+    m2["SphericalIndicator"]
+    m3["WeilCharacterEigenvector"]
+    m4["LocalConstruction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FlickerIntegrals.WhittakerTransport](../../LFunctions/FlickerIntegrals/WhittakerTransport.lean) · [TestFunctionsDeep.WhittakerSmooth](WhittakerSmooth.lean) · [UnramifiedTestFunctions.SphericalIndicator](../UnramifiedTestFunctions/SphericalIndicator.lean) · [WeilDeligne.WeilCharacterEigenvector](../../GaloisRepresentations/WeilDeligne/WeilCharacterEigenvector.lean) · [TestFunctionsDeep.LocalConstruction](LocalConstruction.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TestFunctionsDeep/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

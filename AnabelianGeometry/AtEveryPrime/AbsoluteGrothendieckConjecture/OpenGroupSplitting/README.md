@@ -16,17 +16,51 @@ One exit from this directory is [SenBaseChangeStatements](SenBaseChangeStatement
 
 [OpenGroupSplitting/SenBaseChangeStatements](SenBaseChangeStatements.lean) → [TransportRankOne/PartStatements](../TransportRankOne/PartStatements.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SenBaseChangeStatements.lean](SenBaseChangeStatements.lean#L9) at line 9
+## Statement of `cl_main_of_atEveryPrime`
 
-~~~lean
-def DerivationBaseChangeCompatAtEveryPrime : Prop := 2 ≤ p → ∀ (d e d' e' : ℕ) (act : OpenInertiaAction p (d + 1 + e)) (act' : OpenInertiaAction p (d' + 1 + e'))
-~~~
+In this subtree, [WeightOneQuotient.Main](WeightOneQuotient/Main.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/DeterminantOperator.lean](Assembly/DeterminantOperator.lean#L9) at line 9
+- $( \mathsf{hht} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem senCommutesTwistedEquivariantMap_holds_atEveryPrime : SenCommutesTwistedEquivariantMapAtEveryPrime p := SenEquivariantTransport.senCommutes_of_derivationBaseChangeCompat_atEveryPrime p (SenConju…
-~~~
+Here $\mathbf{N1}$ denotes `hodgeTateDataOfFullPairAtEveryPrime`, $\mathbf{N2}$ denotes `CleanQuotientHodgeTateDataAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_main_of_atEveryPrime
+    (hht : hodgeTateDataOfFullPairAtEveryPrime p) :
+    CleanQuotientHodgeTateDataAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTate.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>OpenGroupSplitting.WeightOneQuotient.Main"]
+    m2["Spanning"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>OpenGroupSplitting.WeightOneQuotient.Main"]
+    m4["Fullness"]
+    m5["FullModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTate.Main](HodgeTate/Main.lean) · [WeightOneQuotient.Main](WeightOneQuotient/Main.lean) · [WeightOneQuotient.Spanning](WeightOneQuotient/Spanning.lean) · [WeightOneQuotient.Main](../../../AbsoluteGrothendieckConjecture/OpenGroupSplitting/WeightOneQuotient/Main.lean) · [PointExistence.Fullness](../SenDataSplitting/PointExistence/Fullness.lean) · [SenOperator.FullModule](../ClosedGroupsModuloCusps/SenOperator/FullModule.lean)
 
 ## Subdirectories
 
@@ -79,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 7 | [WeightOneOccurrence/TateVanishing](WeightOneOccurrence/TateVanishing.lean) → [Classes/AlgebraicPointsKey](../CompleteCurvesLocalTheorem/CrossedProducts/Classes/AlgebraicPointsKey.lean) |
 | TransportRankOne | 7 | [OpenGroupSplitting/Defs](Defs.lean) → [TransportRankOne/PartStatements](../TransportRankOne/PartStatements.lean) |
 | ClosedGroupsModuloCusps | 6 | [Assembly/DeterminantOperator](Assembly/DeterminantOperator.lean) → [InductiveStep/SmallerLatticeMap](../ClosedGroupsModuloCusps/InductiveStep/SmallerLatticeMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

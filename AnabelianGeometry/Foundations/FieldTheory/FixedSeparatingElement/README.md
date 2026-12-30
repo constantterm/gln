@@ -16,17 +16,70 @@ One exit from this directory is [IntegralResidues](IntegralResidues.lean), impor
 
 [FixedSeparatingElement/IntegralResidues](IntegralResidues.lean) → [GenusZero/DataAtGoodPlace](../../FundamentalGroups/GenusZero/DataAtGoodPlace.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralResidues.lean](IntegralResidues.lean#L51) at line 51
+## Statement of `mem_adjoin_of_mem_adjoin_union`
 
-~~~lean
-theorem res_int (u : ValuationSubring (HE.Cl K)) [Finite (IsLocalRing.ResidueField (HE.below u))]
-~~~
+In this directory, [FixedSeparatingElement.NonseparatingIsPower](NonseparatingIsPower.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+- $\lbrace k \thinspace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem fixedSeparatingElement_holds : TowerReductionStatements.FixedSeparatingElement := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace L ]$
+
+- $( N : \mathbf{N1} \thinspace k \thinspace L )$
+
+- $( S : \mathsf{Set} \thinspace L )$
+
+- $( y : L )$
+
+- $( \mathsf{hy} : y \in \mathbf{N1} . \mathsf{adjoin} \thinspace k \thinspace ( ( N : \mathsf{Set} \thinspace L ) \cup S ) )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N1} . \mathsf{adjoin} \thinspace N \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_adjoin_of_mem_adjoin_union
+    {k L : Type}
+    [Field k]
+    [Field L]
+    [Algebra k L]
+    (N : IntermediateField k L)
+    (S : Set L)
+    (y : L)
+    (hy : y ∈ IntermediateField.adjoin k ((N : Set L) ∪ S)) :
+    y ∈ IntermediateField.adjoin N S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InseparableElement"]
+    m1["NonseparatingIsPower"]
+    m2["PurelyInseparableDegree"]
+    m3["FunctionFieldFinite"]
+    m4["FixedTranscendental"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FixedSeparatingElement.InseparableElement](InseparableElement.lean) · [FixedSeparatingElement.NonseparatingIsPower](NonseparatingIsPower.lean) · [FixedSeparatingElement.PurelyInseparableDegree](PurelyInseparableDegree.lean) · [Specialization.FunctionFieldFinite](../../FundamentalGroups/Specialization/FunctionFieldFinite.lean) · [FixedSeparatingElement.FixedTranscendental](FixedTranscendental.lean)
 
 ## Files here
 
@@ -60,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [FixedSeparatingElement/IntegralResidues](IntegralResidues.lean) → [GenusZero/DataAtGoodPlace](../../FundamentalGroups/GenusZero/DataAtGoodPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

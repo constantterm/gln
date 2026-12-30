@@ -16,17 +16,47 @@ One exit from this directory is [MumfordProjectiveKernel](MumfordProjectiveKerne
 
 [TwoChartCech/MumfordProjectiveKernel](MumfordProjectiveKernel.lean) → [SmoothProperCurve/FiniteMapUnitDegree](../../Curves/SmoothProperCurve/FiniteMapUnitDegree.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MumfordProjectiveKernel.lean](MumfordProjectiveKernel.lean#L254) at line 254
+## Statement of `dK_apply`
 
-~~~lean
-theorem TwoChartCech.Mumford.projective_ker_of_fibre_surjective
-~~~
+In this directory, [TwoChartCech.TwoTermComplexBaseChange](TwoTermComplexBaseChange.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelRankFieldExtension.lean](KernelRankFieldExtension.lean#L122) at line 122
+- $( z : \mathsf{K0} \thinspace d )$
 
-~~~lean
-theorem TwoChartCech.finrank_ker_baseChange_eq_of_field_extension
-~~~
+The conclusion is
+
+$$
+\mathsf{dK} \thinspace d \thinspace z = ( z : \mathsf{C0} \times ( \mathsf{Fin} \thinspace ( \mathsf{rank} \thinspace d ) \to R ) ) . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dK_apply
+    (z : K0 d) :
+    dK d z = (z : C0 × (Fin (rank d) → R)).2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["TwoTermComplexBaseChange"]
+    m2["TwoChartCech"]
+    m3["PicardZero<br/>ProperConnected"]
+    m4["GlobalSectionsBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TwoChartCech.TwoTermComplexBaseChange](TwoTermComplexBaseChange.lean) · [CechCohomology.TwoChartCech](../../../Definitions/CechCohomology/TwoChartCech.lean) · [RelativePicard.PicardZeroProperConnected](../../Curves/RelativePicard/PicardZeroProperConnected.lean) · [SmoothProperCurve.GlobalSectionsBaseChange](../../Curves/SmoothProperCurve/GlobalSectionsBaseChange.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 13 | [TwoChartCech/MumfordProjectiveKernel](MumfordProjectiveKernel.lean) → [SmoothProperCurve/FiniteMapUnitDegree](../../Curves/SmoothProperCurve/FiniteMapUnitDegree.lean) |
 | Schemes | 1 | [TwoChartCech/KernelRankFieldExtension](KernelRankFieldExtension.lean) → [TwoAffineOpenCover/CohomologyFieldExtension](../../Schemes/TwoAffineOpenCover/CohomologyFieldExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

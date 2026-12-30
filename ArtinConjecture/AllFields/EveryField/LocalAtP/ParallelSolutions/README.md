@@ -16,17 +16,49 @@ One exit from this directory is [ParallelLoci](ParallelLoci.lean), imported by [
 
 [ParallelSolutions/ParallelLoci](ParallelLoci.lean) → [AnticyclotomicBase/Roots](../AnticyclotomicBase/Roots.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ParallelLoci.lean](ParallelLoci.lean#L30) at line 30
+## Statement of `Pl.co_inj`
 
-~~~lean
-theorem Bases.sub_Z : ∀ᶠ S in far A, (B.Z a n b S).comap (((uP O D Empty _).sub 0 n).hom O) = B.P a n b S := by
-~~~
+In this directory, [ParallelSolutions.ChangeOfRings](ChangeOfRings.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace P \thinspace Q : \mathsf{Pl} \thinspace D \thinspace J \thinspace n \thinspace R \rbrace$
 
-~~~lean
-@[ext] structure Pl extends Sol D.K n R where
-~~~
+The conclusion is
+
+$$
+P = Q \leftrightarrow \forall a , P . \mathsf{co} \thinspace a = Q . \mathsf{co} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pl.co_inj
+    {P Q : Pl D J n R} :
+    P = Q ↔ ∀ a, P.co a = Q.co a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraUnits"]
+    m1["ChangeOfRings"]
+    m2["DeformationProblems"]
+    m3["Operations"]
+    m4["SubalgebraShapes"]
+    m5["Jet"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParallelSolutions.AlgebraUnits](AlgebraUnits.lean) · [ParallelSolutions.ChangeOfRings](ChangeOfRings.lean) · [Representability.DeformationProblems](../../RankInduction/Representability/DeformationProblems.lean) · [ParallelSolutions.Operations](Operations.lean) · [Smoothness.SubalgebraShapes](Smoothness/SubalgebraShapes.lean) · [ParallelLoci.Jet](../ParallelLoci/Jet.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 11 | [ParallelSolutions/ParallelLoci](ParallelLoci.lean) → [TrivialZeros/Main](../../Automorphy/TrivialZeros/Main.lean) |
 | MainConjecture | 8 | [ParallelSolutions/ParallelLoci](ParallelLoci.lean) → [MainConjecture/Sheet](../../MainConjecture/Sheet.lean) |
 | BasePointConstruction | 7 | [ParallelSolutions/AlgebraUnits](AlgebraUnits.lean) → [Sum/Family](../BasePointConstruction/Sum/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

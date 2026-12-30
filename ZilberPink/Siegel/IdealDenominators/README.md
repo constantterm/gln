@@ -16,17 +16,47 @@ One exit from this directory is [PerfectIdealDenominator](PerfectIdealDenominato
 
 [IdealDenominators/PerfectIdealDenominator](PerfectIdealDenominator.lean) → [Assembly/Main](../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PerfectIdealDenominator.lean](PerfectIdealDenominator.lean#L90) at line 90
+## Statement of `toR_mul`
 
-~~~lean
-theorem perfectIdealDenominator_holds (h1 : L1) (h3 : L3) (h5 : L5) : IdealDenominatorBound := by
-~~~
+In this directory, [IdealDenominators.PerfectIdealDenominator](PerfectIdealDenominator.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaDecay.lean](ThetaDecay.lean#L36) at line 36
+- $( A \thinspace B : \mathsf{Mat} \thinspace g \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem thetaDecayBound_holds (_hL2 : L2) (hS4 : S4) (_hA2 : A2) : ThetaNullSizeBound := by
-~~~
+The conclusion is
+
+$$
+\mathsf{toR} \thinspace ( A \cdot B ) = \mathsf{toR} \thinspace A \cdot \mathsf{toR} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toR_mul
+    (A B : Mat g ℚ) :
+    toR (A * B) = toR A * toR B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KillingOperator"]
+    m1["PerfectIdealDenominator"]
+    m2["AuxiliaryStatements"]
+    m3["Main"]
+    m4["Ideals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[IdealDenominators.KillingOperator](KillingOperator.lean) · [IdealDenominators.PerfectIdealDenominator](PerfectIdealDenominator.lean) · [Siegel.AuxiliaryStatements](../AuxiliaryStatements.lean) · [Assembly.Main](../Assembly/Main.lean) · [EffectiveSizes.Ideals](../../SiegelEffective/EffectiveSizes/Ideals.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [IdealDenominators/PerfectIdealDenominator](PerfectIdealDenominator.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | HeightBound | 1 | [IdealDenominators/ThetaDecay](ThetaDecay.lean) → [Branches/RationalPoints](../HeightBound/Branches/RationalPoints.lean) |
 | SiegelEffective | 1 | [IdealDenominators/PerfectIdealDenominator](PerfectIdealDenominator.lean) → [EffectiveSizes/Ideals](../../SiegelEffective/EffectiveSizes/Ideals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

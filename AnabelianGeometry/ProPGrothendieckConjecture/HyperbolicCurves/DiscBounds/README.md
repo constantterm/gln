@@ -16,17 +16,53 @@ One exit from this directory is [RootsOfUnityAction](RootsOfUnityAction.lean), i
 
 [DiscBounds/RootsOfUnityAction](RootsOfUnityAction.lean) → [Division/ChartRing](../MetabelianUnipotent/Division/ChartRing.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsOfUnityAction.lean](RootsOfUnityAction.lean#L104) at line 104
+## Statement of `s0_pt`
 
-~~~lean
-theorem s3_root {y : X.Ω} {s : X.Au} (h : s (y ^ p) = y ^ p) : ∃ μ : Qb p, μ ^ p = 1 ∧ s y = X.c μ * y := by
-~~~
+In this directory, [DiscBounds.DiscConnected](DiscConnected.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateWeightVectors.lean](TateWeightVectors.lean#L43) at line 43
+- $\lbrace Z : \mathsf{Set} \thinspace ( \mathsf{Qb} \thinspace p ) \rbrace$
 
-~~~lean
-theorem vanishingOfVanishingNearOne_of_formRules (hR : RestrictionCompositionFormRules ∧ OrderOfZeroOfForms ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂ ∧ GeneratorsAndCharacterOnLine) : VanishingOfVani…
-~~~
+- $\lbrace z : \mathsf{Qb} \thinspace p \rbrace$
+
+- $( h : z \in Z )$
+
+The conclusion is
+
+$$
+\exists W \in X . \mathsf{PP} \thinspace t \thinspace Z , X . \mathsf{ev} \thinspace W \thinspace t = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s0_pt
+    {Z : Set (Qb p)}
+    {z : Qb p}
+    (h : z ∈ Z) :
+    ∃ W ∈ X.PP t Z, X.ev W t = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["DiscConnected"]
+    m2["Evaluation"]
+    m3["BoundedRationalFunctions"]
+    m4["MaximumPrinciple"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DiscBounds.DiscConnected](DiscConnected.lean) · [Basic.Evaluation](../../SurfaceGroupActions/SenTheory/Basic/Evaluation.lean) · [Charts.BoundedRationalFunctions](../../SurfaceGroupActions/SenTheory/Charts/BoundedRationalFunctions.lean) · [DiscBounds.MaximumPrinciple](MaximumPrinciple.lean)
 
 ## Subdirectories
 
@@ -87,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesOverTowers | 4 | [DiscBounds/ClearingPolesOffSheet](ClearingPolesOffSheet.lean) → [SheetsAndReduction/PolynomialApproximation](../../CurvesOverTowers/SheetsAndReduction/PolynomialApproximation.lean) |
 | ProperCurves | 3 | [DiscBounds/TateWeightVectors](TateWeightVectors.lean) → [ProperCurves/Eigenvectors](../ProperCurves/Eigenvectors.lean) |
 | FieldMaps | 1 | [DiscBounds/TateWeightVectors](TateWeightVectors.lean) → [WeightOneKernel/Elements](../FieldMaps/WeightOneKernel/Elements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ColumnAveraging](ColumnAveraging.lean), importe
 
 [JacquetShalikaBound/ColumnAveraging](ColumnAveraging.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ColumnAveraging.lean](ColumnAveraging.lean#L11) at line 11
+## Statement of `tensor_singleton_one₃`
 
-~~~lean
-theorem main : AdelicAnalysis.St_avg → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef4 → ReductionTheory.St_uni → ColumnAveragingUnderIntegral := by
-~~~
+In this directory, [JacquetShalikaBound.SeriesBound](SeriesBound.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTermPole.lean](ConstantTermPole.lean#L13) at line 13
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → AdelicAnalysis.ArchimedeanFourierTransform → Ade…
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace \lbrace 1 \rbrace = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_singleton_one₃
+    (a : Multiset ℂ) :
+    ten a {1} = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Estimates"]
+    m1["SeriesBound"]
+    m2["SatakeParameterBound"]
+    m3["ResidueRepresentatives"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[JacquetShalikaBound.Estimates](../../JacquetShalikaBound/Estimates.lean) · [JacquetShalikaBound.SeriesBound](SeriesBound.lean) · [JacquetShalikaBound.SatakeParameterBound](SatakeParameterBound.lean) · [LocalField.ResidueRepresentatives](../IwahoriForms/LocalField/ResidueRepresentatives.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementJacquet | 1 | [JacquetShalikaBound/LocalIwasawaRule](LocalIwasawaRule.lean) → [BlockPairing/DeterminantNorms](../GodementJacquet/BlockPairing/DeterminantNorms.lean) |
 | LocalZetaFunction | 1 | [JacquetShalikaBound/NormCharacterAtPlace](NormCharacterAtPlace.lean) → [Characters/PrimePowerOrder](../LocalZetaFunction/Characters/PrimePowerOrder.lean) |
 | SphericalVectors | 1 | [JacquetShalikaBound/LocalIwasawaRule](LocalIwasawaRule.lean) → [Unramified/InducingCharacter](../SphericalVectors/Unramified/InducingCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

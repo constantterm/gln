@@ -16,17 +16,49 @@ One exit from this directory is [CorrespondenceCounts](CorrespondenceCounts.lean
 
 [OrdinaryCount/CorrespondenceCounts](CorrespondenceCounts.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CorrespondenceCounts.lean](CorrespondenceCounts.lean#L921) at line 921
+## Statement of `e1_iff`
 
-~~~lean
-theorem endAbs_of (hC : LevelDoubleCosetDecomposition) (hS : SphericalAlgebraCommutative) (hF : HFin) : EndAbs := by
-~~~
+In this directory, [OrdinaryCount.CosetCount](CosetCount.lean#L181) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeRelations.lean](HeckeRelations.lean#L1471) at line 1471
+- $( w : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) )$
 
-~~~lean
-theorem iwahoriHeckeRelations_of_cosU (h : LevelDoubleCosetDecomposition) : IwahoriHeckeRelations := by
-~~~
+The conclusion is
+
+$$
+\mathsf{WithZero} . \mathsf{exp} \thinspace ( 1 : \mathbb{Z} ) \cdot w \le 1 \leftrightarrow w \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e1_iff
+    (w : WithZero (Multiplicative ℤ)) :
+    WithZero.exp (1 : ℤ) * w ≤ 1 ↔ w < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degrees"]
+    m1["CosetCount"]
+    m2["StandardFlag"]
+    m3["SubspaceProjections"]
+    m4["ParahoricCosets"]
+    m5["HeckeRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrdinaryCount.Degrees](Degrees.lean) · [OrdinaryCount.CosetCount](CosetCount.lean) · [OrdinaryCount.StandardFlag](StandardFlag.lean) · [UnitarySimilitude.SubspaceProjections](../../../../Functoriality/SmallRank/HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [OrdinaryCount.ParahoricCosets](ParahoricCosets.lean) · [OrdinaryCount.HeckeRelations](HeckeRelations.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 3 | [OrdinaryCount/Degrees](Degrees.lean) → [UnitaryVanishing/ComplexFibre](../../EtaleCohomology/UnitaryVanishing/ComplexFibre.lean) |
 | Lattices | 2 | [OrdinaryCount/Degrees](Degrees.lean) → [Flags/FlagAdaptedLatticeBasis](../../Lattices/Flags/FlagAdaptedLatticeBasis.lean) |
 | SiegelParabolic | 1 | [OrdinaryCount/StandardFlag](StandardFlag.lean) → [SiegelParabolic/TransversalCommutation](../SiegelParabolic/TransversalCommutation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

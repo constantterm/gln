@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [VanishingOrder/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `as_iff`
 
-~~~lean
-theorem functionsToModulesAssembly_holds : FunctionsToModulesAssembly p := by
-~~~
+In this directory, [VanishingOrder.Basic](Basic.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderPreservation.lean](OrderPreservation.lean#L71) at line 71
+- $\lbrace u : \mathsf{Fin} \thinspace R \to \mathbf{N1} \thinspace p \thinspace h \rbrace$
 
-~~~lean
-theorem as_iter {h R k L : ℕ} {S : Set (Fin R → padicIntMvPowerSeries p h)} {ζ : Fin h → ℂ_[p]} {δ : Fin R → Fin h → ℤ_[p]}
-~~~
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `VanishesToOrderModuloSpan`, $\mathbf{N3}$ denotes `as_Z`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace S \thinspace \zeta \thinspace k \thinspace u \leftrightarrow u \in \mathbf{N3} \thinspace S \thinspace \zeta \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_iff
+    {u : Fin R → padicComplexPowerSeries p h} :
+    VanishesToOrderModuloSpan p S ζ k u ↔ u ∈ as_Z S ζ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuleStatements"]
+    m1["Basic"]
+    m2["OrderPreservation"]
+    m3["ExponentialDirection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AllJets.ModuleStatements](../ModuleStatements.lean) · [VanishingOrder.Basic](Basic.lean) · [VanishingOrder.OrderPreservation](OrderPreservation.lean) · [TorsionPointJets.ExponentialDirection](../TorsionPointJets/ExponentialDirection.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionPointJets | 2 | [VanishingOrder/Basic](Basic.lean) → [TorsionPointJets/ExponentialDirection](../TorsionPointJets/ExponentialDirection.lean) |
 | AtEveryPrime | 1 | [VanishingOrder/Main](Main.lean) → [VanishingOrder/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/VanishingOrder/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [VanishingOrder/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

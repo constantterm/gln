@@ -16,17 +16,49 @@ One exit from this directory is [Comparison/Tower/Groups](Comparison/Tower/Group
 
 [Tower/Groups](Comparison/Tower/Groups.lean) → [MainTheorem/Pieces](../MainTheorem/Pieces.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Comparison/Tower/Groups.lean](Comparison/Tower/Groups.lean#L32) at line 32
+## Statement of `keeps_ker`
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.LieCover.Exhausts.eventually_group {U : Set p.symmetries} (o : IsOpen U) (sub : ↑((H.action p.zone).fixing (square F k σ)) ⊆ U) :
-~~~
+In this directory, [PiecesTheorem.CellUltrapower](CellUltrapower.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Terms/PowerTransitivity.lean](Terms/PowerTransitivity.lean#L19) at line 19
+- $\lbrace a \thinspace x : \mathsf{Op} \thinspace L \rbrace$
 
-~~~lean
-theorem Presented.copy_twice {ν ν' : Mult ι} (p : Presented ((E.pow ν').pow ν)) (a : Lat.Copy E E') (b : Lat.Copy E' E'') :
-~~~
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace a \thinspace x . \mathsf{ker} \leftrightarrow \exists z , x \cdot a = z \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keeps_ker
+    {a x : Op L} :
+    Keeps a x.ker ↔ ∃ z, x * a = z * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CellUltrapower"]
+    m2["LimitsOfFractions"]
+    m3["Main"]
+    m4["DiffuseExistence"]
+    m5["LocalRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PiecesTheorem.Defs](Defs.lean) · [PiecesTheorem.CellUltrapower](CellUltrapower.lean) · [PiecesTheorem.LimitsOfFractions](LimitsOfFractions.lean) · [Converse.Main](../../../Foundations/Laurent/OperatorCorrespondence/Converse/Main.lean) · [Product.DiffuseExistence](Matrices/Product/DiffuseExistence.lean) · [Product.LocalRing](Matrices/Product/LocalRing.lean)
 
 ## Subdirectories
 
@@ -108,5 +140,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 36 | [Tower/Groups](Comparison/Tower/Groups.lean) → [MainTheorem/Pieces](../MainTheorem/Pieces.lean) |
 | FarBound | 12 | [Base/SurfaceModel](Base/SurfaceModel.lean) → [HalvesExistence/BigPolytope](../FarBound/Wild/Square/HalvesExistence/BigPolytope.lean) |
 | Diagonal | 7 | [AlgebraicClosure/UltraproductOperators](AlgebraicClosure/UltraproductOperators.lean) → [ShtukaModels/ShtukaTotalSpace](../Diagonal/ShtukaModels/ShtukaTotalSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

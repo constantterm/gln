@@ -16,17 +16,45 @@ One exit from this directory is [DirectSumDecomposition](DirectSumDecomposition.
 
 [HolomorphicFunctions/DirectSumDecomposition](DirectSumDecomposition.lean) → [GradedMatrixComparison/Main](../../ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectSumDecomposition.lean](DirectSumDecomposition.lean#L81) at line 81
+## Statement of `discGaussNorm_neg`
 
-~~~lean
-theorem fn_ind : IndependenceStatement p := by
-~~~
+In this directory, [HolomorphicFunctions.WronskianIdentity](WronskianIdentity.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionValues.lean](TorsionValues.lean#L48) at line 48
+- $( f : \mathsf{PowerSeries} \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem fn_fun : FunAuxiliaryStatement p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{discGaussNorm}_{2} \thinspace r \thinspace ( - f ) = \mathsf{discGaussNorm}_{2} \thinspace r \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem discGaussNorm_neg
+    (f : PowerSeries CC) :
+    discGaussNorm₂ r (-f) = discGaussNorm₂ r f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNormMultiplicative"]
+    m1["WronskianIdentity"]
+    m2["FactorialBound"]
+    m3["ExponentialRadius"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HolomorphicFunctions.GaussNormMultiplicative](GaussNormMultiplicative.lean) · [HolomorphicFunctions.WronskianIdentity](WronskianIdentity.lean) · [HolomorphicFunctions.FactorialBound](FactorialBound.lean) · [HolomorphicFunctions.ExponentialRadius](ExponentialRadius.lean)
 
 ## Files here
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionsAndSplittings.lean | 2 | [HolomorphicFunctions/MaximalIdealPowerBound](MaximalIdealPowerBound.lean) → [SenDataSplitting/FunctionsAndSplittings](../FunctionsAndSplittings.lean) |
 | EigensectionClasses | 1 | [HolomorphicFunctions/DirectSumDecomposition](DirectSumDecomposition.lean) → [EigensectionClasses/Eigenfunctions](../EigensectionClasses/Eigenfunctions.lean) |
 | GaussFieldsAndJets.lean | 1 | [HolomorphicFunctions/DirectSumDecomposition](DirectSumDecomposition.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

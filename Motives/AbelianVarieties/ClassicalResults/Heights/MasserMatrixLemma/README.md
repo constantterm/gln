@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [MasserMatrixLemma/Main](Main.lean) → [PeriodTheorem/MasserWustholz](../../AbelianVarieties/PeriodTheorem/MasserWustholz.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `nrm_pos`
 
-~~~lean
-theorem masser {ℓ : ℕ} [Fact ℓ.Prime] {g : ℕ} {X : Family ℓ g} (h : X.HasCurves) :
-~~~
+In a related module on the import path, [SiegelFamily.ShortestVectorLowerBound](../../ModuliSpaces/SiegelFamily/ShortestVectorLowerBound.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaPeriodBound.lean](ThetaPeriodBound.lean#L96) at line 96
+- $( z : E \thinspace g )$
 
-~~~lean
-theorem inv_period_le {g : ℕ} {ι : Type} {period : (HomologyBasisIndex g → ℝ) ≃ₗ[ℝ] EuclideanSpace ℂ (Fin g)}
-~~~
+The conclusion is
+
+$$
+0 \lt F . \mathsf{nrm} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_pos
+    (z : E g) :
+    0 < F.nrm z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaPeriodBound"]
+    m1["ShortestVectorLowerBound"]
+    m2["Curves"]
+    m3["Main"]
+    m4["Defs"]
+    m5["AnalyticPropositions"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[MasserMatrixLemma.ThetaPeriodBound](ThetaPeriodBound.lean) · [SiegelFamily.ShortestVectorLowerBound](../../ModuliSpaces/SiegelFamily/ShortestVectorLowerBound.lean) · [Statement.Curves](../../../../Shtukas/AbelianVarieties/Statement/Curves.lean) · [MasserMatrixLemma.Main](Main.lean) · [SiegelFamily.Defs](../../ModuliSpaces/SiegelFamily/Defs.lean) · [SiegelFamily.AnalyticPropositions](../../ModuliSpaces/SiegelFamily/AnalyticPropositions.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [MasserMatrixLemma/Main](Main.lean) → [PeriodTheorem/MasserWustholz](../../AbelianVarieties/PeriodTheorem/MasserWustholz.lean) |
 | Families | 1 | [MasserMatrixLemma/Main](Main.lean) → [Properties/Moduli](../../Families/Properties/Moduli.lean) |
 | ModuliSpaces | 1 | [MasserMatrixLemma/ThetaPeriodBound](ThetaPeriodBound.lean) → [SiegelFamily/ShortestVectorLowerBound](../../ModuliSpaces/SiegelFamily/ShortestVectorLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

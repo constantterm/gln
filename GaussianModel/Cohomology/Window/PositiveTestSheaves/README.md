@@ -16,17 +16,45 @@ One exit from this directory is [Compression](Compression.lean), imported by [Co
 
 [PositiveTestSheaves/Compression](Compression.lean) → [Window/PositiveTestSheaves](../PositiveTestSheaves.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Compression.lean](Compression.lean#L98) at line 98
+## Statement of `value_mem`
 
-~~~lean
-theorem clMod {V : WindowAlgebraModule k S (E ⊗[k] B)} [Module.Finite S V] [Module.Projective S V] (r : W.test.Regular (V.image (.of fun _ _ : Unit => T))) :
-~~~
+In this directory, [PositiveTestSheaves.Images](Images.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kernel.lean](Kernel.lean#L95) at line 95
+- $( h : d . \mathsf{Flat} \thinspace k \thinspace a )$
 
-~~~lean
-theorem ordinary_mem (W : Window Z E) (N : Z.Mod) [Module.Finite Z.A N] :
-~~~
+The conclusion is
+
+$$
+\mathsf{value} \thinspace k \thinspace d \thinspace a \in \mathsf{realised} \thinspace k \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_mem
+    (h : d.Flat k a) :
+    value k d a ∈ realised k d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheaf"]
+    m1["Images"]
+    m2["Kernel"]
+    m3["Compression"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Window.Sheaf](../Sheaf.lean) · [PositiveTestSheaves.Images](Images.lean) · [PositiveTestSheaves.Kernel](Kernel.lean) · [PositiveTestSheaves.Compression](Compression.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PositiveTestSheaves.lean | 2 | [PositiveTestSheaves/Compression](Compression.lean) → [Window/PositiveTestSheaves](../PositiveTestSheaves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

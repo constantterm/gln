@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/BaseCha
 
 [OrbitSums/Main](Main.lean) → [BaseChange/Part03](../../Assembly/BaseChange/Part03.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `card_stabilizer_subgroup_of_le`
 
-~~~lean
-theorem groupoid_sum_holds : OrbitSumFubini := by
-~~~
+In this directory, [OrbitSums.Stabilizers](Stabilizers.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stabilizers.lean](Stabilizers.lean#L69) at line 69
+- $( S : \mathsf{Subgroup} \thinspace G )$
 
-~~~lean
-theorem card_stabilizer_subgroup_of_le (S : Subgroup G) (x : X) (hx : stabilizer G x ≤ S) :
-~~~
+- $( x : X )$
+
+- $( \mathsf{hx} : \mathsf{stabilizer} \thinspace G \thinspace x \le S )$
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace ( \mathsf{stabilizer} \thinspace S \thinspace x ) = \mathsf{Nat} . \mathsf{card} \thinspace ( \mathsf{stabilizer} \thinspace G \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_stabilizer_subgroup_of_le
+    (S : Subgroup G)
+    (x : X)
+    (hx : stabilizer G x ≤ S) :
+    Nat.card (stabilizer S x) = Nat.card (stabilizer G x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitSums"]
+    m1["Stabilizers"]
+    m2["Fibers"]
+    m3["OrbitStabilizerVolume"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BaseChange.OrbitSums](../../Statements/BaseChange/OrbitSums.lean) · [OrbitSums.Stabilizers](Stabilizers.lean) · [OrbitSums.Fibers](Fibers.lean) · [OrbitCounting.OrbitStabilizerVolume](../../TraceFormula/OrbitCounting/OrbitStabilizerVolume.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [OrbitSums/Main](Main.lean) → [BaseChange/Part03](../../Assembly/BaseChange/Part03.lean) |
 | TraceFormula | 1 | [OrbitSums/Stabilizers](Stabilizers.lean) → [OrbitCounting/OrbitStabilizerVolume](../../TraceFormula/OrbitCounting/OrbitStabilizerVolume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

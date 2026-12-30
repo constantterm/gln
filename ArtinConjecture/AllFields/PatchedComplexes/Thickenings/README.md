@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [Thickenings/Main](Main.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `plus_eq`
 
-~~~lean
-theorem thick (H : IsReal Pa Th) {σ : Spot Th S (Fin.last n)} (s : σ.Seed) : s.ThickMoves := by
-~~~
+In this directory, [Thickenings.SpecialPoint](SpecialPoint.lean#L48) gives the following theorem. Section variables and instances remain in scope.
 
-From [Zariski.lean](Zariski.lean#L102) at line 102
+The conclusion is
 
-~~~lean
-theorem exists_pair {j : Fin (n + 1)} {σ : Spot Th S j} {𝔤 𝔥 c} (a : At Pa σ 𝔤 c) (g₁ : σ.eis.Good 𝔤) (g₂ : σ.eis.Good 𝔥)
-~~~
+$$
+\sigma . \mathsf{eis} . \mathsf{plus} . \mathsf{comap} \thinspace \sigma . \pi = \mathsf{plus} \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem plus_eq :
+    σ.eis.plus.comap σ.π = plus σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeIdeal"]
+    m1["Thickenings.SpecialPoint"]
+    m2["Points.SpecialPoint"]
+    m3["TorusStalk"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Thickenings.FreeIdeal](FreeIdeal.lean) · [Thickenings.SpecialPoint](SpecialPoint.lean) · [Points.SpecialPoint](../Points/SpecialPoint.lean) · [RingTheory.TorusStalk](../RingTheory/TorusStalk.lean) · [Thickenings.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Points | 1 | [Thickenings/Main](Main.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

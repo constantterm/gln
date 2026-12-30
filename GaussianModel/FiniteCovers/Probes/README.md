@@ -16,17 +16,48 @@ One exit from this directory is [Crossing](Crossing.lean), imported by [FiniteCo
 
 [Probes/Crossing](Crossing.lean) → [IsolatedValues/IsolatedPrimes](../IsolatedValues/IsolatedPrimes.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Crossing.lean](Crossing.lean#L114) at line 114
+## Statement of `exists_width`
 
-~~~lean
-theorem passes_at : ∃ C : ℕ, ∀ p ∈ P.good, ∀ ⦃M : Marking P⦄ ⦃w : ℕ⦄ ⦃h ε ξ ℓ Q R : ℝ⦄, (w : ℝ) ∈ Icc (mass M.ψ + 2) Q → ℓ ∈ Icc Q⁻¹ (1 / 2) →
-~~~
+In this directory, [Probes.AverageLaw](AverageLaw.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L124) at line 124
+- $( M : \mathsf{Marking} \thinspace P )$
 
-~~~lean
-theorem Mostly.cost_liouville_inequality_of_depth_ge {f : L.Place → ℝ → ℝ} (c : HasTotalLengthLeCost R f) {Δ η : ℝ} (d : 0 < Δ) (e : 0 < η) :
-~~~
+- $( t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists w : \mathbb{N} , \mathsf{mass} \thinspace M . \psi \lt w \land 1 \le w + t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_width
+    (M : Marking P)
+    (t : ℝ) :
+    ∃ w : ℕ, mass M.ψ < w ∧ 1 ≤ w + t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lattice"]
+    m1["AverageLaw"]
+    m2["Average"]
+    m3["MarkedCombs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Probes.Lattice](Lattice.lean) · [Probes.AverageLaw](AverageLaw.lean) · [Probes.Average](Average.lean) · [IsolatedValues.MarkedCombs](../IsolatedValues/MarkedCombs.lean)
 
 ## Subdirectories
 
@@ -82,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 10 | [Probes/Crossing](Crossing.lean) → [CellTests/DigitRemoval](../GenericPrime/CellTests/DigitRemoval.lean) |
 | Converse | 3 | [Probes/CellwiseFlags](CellwiseFlags.lean) → [GlobalFlags/Defs](../Converse/GlobalFlags/Defs.lean) |
 | Square | 1 | [Probes/Basic](Basic.lean) → [Square/QuotientHypothesis](../Square/QuotientHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

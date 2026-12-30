@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TateModuleSimilitude/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `automorphismMatrixIsSimilitude_of`
 
-~~~lean
-theorem automorphismMatrixIsSimilitude_of (hMx1 : TorsionMapsHaveIntegralMatrices) (hS2 : S2) : AutomorphismMatrixIsSimilitude := by
-~~~
+In this directory, [TateModuleSimilitude.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Congruence.lean](Congruence.lean#L25) at line 25
+- $( \mathsf{hMx1} : \mathbf{N1} )$
 
-~~~lean
-theorem cong (ι : (n → ℚ_[l]) →+ ThetaQuotientGroup T) (Ψ : Matrix n n ℤ_[l]) (hTl : IsTorsionBasisWithWeilPairing l T ζ ι Ψ) (hζ : IsCompatibleRootsOfUnity₄ l ζ)
-~~~
+- $( \mathsf{hS2} : \mathsf{S2} )$
+
+Here $\mathbf{N1}$ denotes `TorsionMapsHaveIntegralMatrices`, $\mathbf{N2}$ denotes `AutomorphismMatrixIsSimilitude`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem automorphismMatrixIsSimilitude_of
+    (hMx1 : TorsionMapsHaveIntegralMatrices)
+    (hS2 : S2) :
+    AutomorphismMatrixIsSimilitude
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruence"]
+    m1["Main"]
+    m2["Statement"]
+    m3["Part07"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TateModuleSimilitude.Congruence](Congruence.lean) · [TateModuleSimilitude.Main](Main.lean) · [TateModulePairing.Statement](../../AbelianVarieties/TateModulePairing/Statement.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean) · [Implications.Part04](../../Assembly/Implications/Part04.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [TateModuleSimilitude/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

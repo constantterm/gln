@@ -16,17 +16,47 @@ One exit from this directory is [DeligneTateReduction](DeligneTateReduction.lean
 
 [GammaFactors/DeligneTateReduction](DeligneTateReduction.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeligneTateReduction.lean](DeligneTateReduction.lean#L17) at line 17
+## Statement of `n_eq_zero`
 
-~~~lean
-def HGammaTate : Prop := TateHat → TateZeta → PsiStd → ArtinAllFieldsProofs.Z.X.HeadTateFE → GammaTate
-~~~
+In this directory, [GammaFactors.TateRationalFunctionEvaluation](TateRationalFunctionEvaluation.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeligneTate.lean](DeligneTate.lean#L31) at line 31
+- $( V : \mathsf{WD} \thinspace x \thinspace 1 )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.G.hGammaTate_holds : ArtinAllFieldsProofs.Z.G.HGammaTate := by
-~~~
+The conclusion is
+
+$$
+V . N = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n_eq_zero
+    (V : WD x 1) :
+    V.N = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeligneTateReduction"]
+    m1["TateRational<br/>FunctionEvaluation"]
+    m2["IsotypicModules"]
+    m3["FunctionalEquation"]
+    m4["DeligneTate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GammaFactors.DeligneTateReduction](DeligneTateReduction.lean) · [GammaFactors.TateRationalFunctionEvaluation](TateRationalFunctionEvaluation.lean) · [LocalComponents.IsotypicModules](../../../../Functoriality/SmallRank/AutomorphicForms/LocalComponents/IsotypicModules.lean) · [TateLocalTheory.FunctionalEquation](../TateLocalTheory/FunctionalEquation.lean) · [GammaFactors.DeligneTate](DeligneTate.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 6 | [GammaFactors/Congruence](Congruence.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) |
 | KatzMeasureExistence | 3 | [GammaFactors/DeligneTate](DeligneTate.lean) → [KatzMeasureExistence/AddingPlace](../KatzMeasureExistence/AddingPlace.lean) |
 | GammaFactorProduct | 1 | [GammaFactors/Congruence](Congruence.lean) → [GammaFactorProduct/GammaOffZero](../GammaFactorProduct/GammaOffZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

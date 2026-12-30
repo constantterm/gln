@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [IdealCut/Exponen
 
 [Kernel/Main](Main.lean) → [ExponentialMoments/RationalBox](../IdealCut/ExponentialMoments/RationalBox.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_next`
 
-~~~lean
-theorem exists_kernel_filtration : ∃ c : ℝ, ∀ {K F : RankTwoForms.Ground} (e : K.Hom F) {R A : (Fun K.k).Sub Unit} {C} {μ ε : ℝ}, 0 < μ → 0 < ε →
-~~~
+In this directory, [Kernel.Induction](Induction.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L100) at line 100
+- $( n : K . S . V . \mathsf{const} \thinspace N^{\prime} )$
 
-~~~lean
-theorem reach (c : F.S.V.const C) (l : C ≤ Fun.map e.emb R) (big : (1 - ε) * rk R ≤ rk C) : Reach e C μ ⊥ A (-(μ * exc R A * (1 - 17 * ε))) := by
-~~~
+- $( i : N \le N^{\prime} )$
+
+- $( j : N^{\prime} \le R )$
+
+The conclusion is
+
+$$
+\exists J^{\prime} , J \le J^{\prime} \land \mathsf{IsStage} \thinspace R \thinspace A \thinspace N^{\prime} \thinspace J^{\prime} \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_next
+    (n : K.S.V.const N')
+    (i : N ≤ N')
+    (j : N' ≤ R) :
+    ∃ J', J ≤ J' ∧ IsStage R A N' J' μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeRefinement"]
+    m1["Induction"]
+    m2["Main"]
+    m3["RationalBox"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Kernel.SlopeRefinement](SlopeRefinement.lean) · [Kernel.Induction](Induction.lean) · [Kernel.Main](Main.lean) · [ExponentialMoments.RationalBox](../IdealCut/ExponentialMoments/RationalBox.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IdealCut | 1 | [Kernel/Main](Main.lean) → [ExponentialMoments/RationalBox](../IdealCut/ExponentialMoments/RationalBox.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

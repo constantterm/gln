@@ -16,17 +16,52 @@ One exit from this directory is [MarkedGroupStatements](MarkedGroupStatements.le
 
 [FreeModules/MarkedGroupStatements](MarkedGroupStatements.lean) → [ClosedSurfaceGroups/Statement](../Statement.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedGroupStatements.lean](MarkedGroupStatements.lean#L12) at line 12
+## Statement of `mem_constants_iff_mem_gauss_constants`
 
-~~~lean
-def MarkedGroupDataExist : Prop :=
-~~~
+In this subtree, [ConstantClasses.TateBoundApproximation](ConstantClasses/TateBoundApproximation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantClasses/NoTwistedInvariants.lean](ConstantClasses/NoTwistedInvariants.lean#L91) at line 91
+- $( s : \mathsf{Src} \thinspace z )$
 
-~~~lean
-theorem tate_bound_and_no_twisted_invariants (p : ℕ) [Fact p.Prime] : TateBoundNoTwistedInvariants p := by
-~~~
+- $( x : s . G . \mathsf{CC} )$
+
+The conclusion is
+
+$$
+x \in s . S . C \leftrightarrow x \in s . G . C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_constants_iff_mem_gauss_constants
+    (s : Src z)
+    (x : s.G.CC) :
+    x ∈ s.S.C ↔ x ∈ s.G.C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurface<br/>Groups.FreeModules.ConstantClasses.TateBoundApproximation"]
+    m2["Statement"]
+    m3["TateBoundBase"]
+    m4["TateBoundGaussField"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurface<br/>Groups.FreeModules.ConstantClasses.TateBoundApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantClasses.Notation](ConstantClasses/Notation.lean) · [ConstantClasses.TateBoundApproximation](ConstantClasses/TateBoundApproximation.lean) · [ConstantClasses.Statement](ConstantClasses/Statement.lean) · [ConstantClasses.TateBoundBase](ConstantClasses/TateBoundBase.lean) · [ConstantClasses.TateBoundGaussField](ConstantClasses/TateBoundGaussField.lean) · [ConstantClasses.TateBoundApproximation](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/FreeModules/ConstantClasses/TateBoundApproximation.lean)
 
 ## Subdirectories
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 4 | [ConstantClasses/NoPersistentConstantClass](ConstantClasses/NoPersistentConstantClass.lean) → [ConstantClasses/OneCuspData](../ConstantClasses/OneCuspData.lean) |
 | ClosedGroupsModuloCusps | 3 | [FreeModules/MarkedGroups](MarkedGroups.lean) → [SurfaceGroupClasses/GradedSenMatrix](../../ClosedGroupsModuloCusps/SurfaceGroupClasses/GradedSenMatrix.lean) |
 | AbelRelation | 2 | [FreeModules/Main](Main.lean) → [AbelRelation/Main](../AbelRelation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

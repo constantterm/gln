@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Lamination/Dimen
 
 [Functions/Main](Main.lean) → [Dimension/Sites](../Dimension/Sites.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `level_le`
 
-~~~lean
-theorem Cuts.schwarz (h : IsNef θ) (w : IsWeight ρ) : ∃ b : ℕ → ℝ, ∀ s τ, IsWeight τ →
-~~~
+In this directory, [Functions.Defs](Defs.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HahnBanach.lean](HahnBanach.lean#L110) at line 110
+- $\lbrace z : P \rbrace$
 
-~~~lean
-theorem _root_.SteinbergRankThree.Spanned.size_le (h : Spanned R Λ s) {A : Finset α} {q : α → ∀ i, Matrix (ι i) (ι i) Cl} (o : ∀ a ∈ A, Ordinary (q a)) (C : ℝ≥0)
-~~~
+- $\lbrace R \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{level} \thinspace z \le R \leftrightarrow z \in \mathsf{region} \thinspace P \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem level_le
+    {z : P}
+    {R} :
+    level z ≤ R ↔ z ∈ region P R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lamination.Defs"]
+    m1["Functions.Defs"]
+    m2["Ordinary"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lamination.Defs](../Defs.lean) · [Functions.Defs](Defs.lean) · [Adic.Ordinary](../../Adic/Ordinary.lean) · [Functions.Basic](Basic.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Dimension | 3 | [Functions/Main](Main.lean) → [Dimension/Sites](../Dimension/Sites.lean) |
 | Frames | 3 | [Functions/Main](Main.lean) → [Division/Monomials](../../Frames/ThickPoints/Rotations/Division/Monomials.lean) |
 | LineBundles | 2 | [Functions/Main](Main.lean) → [Product/WeightLattice](../../LineBundles/Product/WeightLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

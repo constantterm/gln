@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Algebrai
 
 [Comparison/Main](Main.lean) → [AlgebraicClasses/Closure](../../AlgebraicClasses/Closure.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `exists_width`
 
-~~~lean
-theorem same_isTrue {y : C.SurfaceClass} (t : C.IsTrue y) : ((R.same f c).cl y).1 = 0 ∧ RankTwoForms.Surf.IsTrue ((R.same f c).cl y).2 := by
-~~~
+In this directory, [Comparison.HullsOverExtensions](HullsOverExtensions.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hulls.lean](Hulls.lean#L36) at line 36
+- $\lbrace X \thinspace w \rbrace$
 
-~~~lean
-theorem rational (x : (scaled B top).Over X) (r : (T.V.family.scale u).Rational (σ.sys <| X ·)) : (scaled B top).Rational X := by
-~~~
+- $( x : C . V . \mathsf{Width} \thinspace X \thinspace w )$
+
+The conclusion is
+
+$$
+\exists Y , B . V . \mathsf{Finite} \thinspace Y \land f . \mathsf{sys} \thinspace Y = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_width
+    {X w}
+    (x : C.V.Width X w) :
+    ∃ Y, B.V.Finite Y ∧ f.sys Y = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionField"]
+    m1["HullsOverExtensions"]
+    m2["ProductCover"]
+    m3["HullComparison"]
+    m4["Comparison.Main"]
+    m5["ProductGrowth.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Comparison.FunctionField](FunctionField.lean) · [Comparison.HullsOverExtensions](HullsOverExtensions.lean) · [Comparison.ProductCover](ProductCover.lean) · [ClassCalculus.HullComparison](../../../../RankTwo/BaseChange/ClassCalculus/HullComparison.lean) · [Comparison.Main](Main.lean) · [ProductGrowth.Main](../../Tower/Boxes/ProductGrowth/Main.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicClasses | 1 | [Comparison/Main](Main.lean) → [AlgebraicClasses/Closure](../../AlgebraicClasses/Closure.lean) |
 | Boxes | 1 | [Comparison/Values](Values.lean) → [Boxes/Main](../Boxes/Main.lean) |
 | Main.lean | 1 | [Comparison/Main](Main.lean) → [RuledSurface/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

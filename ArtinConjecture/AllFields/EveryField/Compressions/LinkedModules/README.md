@@ -16,17 +16,51 @@ One exit from this directory is [ThinPolynomial](ThinPolynomial.lean), imported 
 
 [LinkedModules/ThinPolynomial](ThinPolynomial.lean) → [ParallelPointConditions/SeparationAtLift](../../../../AllFieldsProofs/EveryField/ParallelPointConditions/SeparationAtLift.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThinPolynomial.lean](ThinPolynomial.lean#L158) at line 158
+## Statement of `tors_iff`
 
-~~~lean
-theorem apart_of (G : 𝔞.Generic A 𝔶 b) (N : Nice ((blk D b).locus 𝔶 S) 𝔷 𝔶) (h : ∀ M, Linked 𝔞 𝔶 b M → ¬ Meets 𝔞 𝔶 M 𝔷) (l : 𝔮 ≤ 𝔷) :
-~~~
+In this subtree, [RigidFaces.MassesMeasures](RigidFaces/MassesMeasures.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntervalInduction.lean](IntervalInduction.lean#L16) at line 16
+- $\lbrace U : \mathsf{OpenSubgroup} \thinspace S . \mathbf{N1} \rbrace$
 
-~~~lean
-theorem noRigidModuleMeets_of_intervals {𝔶 : Ideal (𝒰 (OO W) D.K n)} (y : IsBase A 𝔶) {b : ℕ} (fits : b + 2 * D.b ≤ n) : ∀ᶠ S in high A, ∀ (𝔞 : LevelAlphabet 𝔱 S) (ℓ 𝔰 𝔷),
-~~~
+Here $\mathbf{N1}$ denotes `LevelClassGroup`.
+
+The conclusion is
+
+$$
+( \forall g , \mathsf{IsOfFinOrder} \thinspace g \to g \in U ) \leftrightarrow \exists V , \mathsf{pre} \thinspace V = U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tors_iff
+    {U : OpenSubgroup S.LevelClassGroup} :
+    (∀ g, IsOfFinOrder g → g ∈ U) ↔ ∃ V, pre V = U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MassesMeasures"]
+    m2["RigidMeasureDefs"]
+    m3["RigidAlgebra"]
+    m4["MeasureConvolution"]
+    m5["Sheet"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinkedModules.Defs](Defs.lean) · [RigidFaces.MassesMeasures](RigidFaces/MassesMeasures.lean) · [RigidFaces.RigidMeasureDefs](RigidFaces/RigidMeasureDefs.lean) · [RigidFaces.RigidAlgebra](RigidFaces/RigidAlgebra.lean) · [Theta.MeasureConvolution](RigidFaces/Theta/MeasureConvolution.lean) · [KatzMeasure.Sheet](../../RankInduction/Purity/KatzMeasure/Sheet.lean)
 
 ## Subdirectories
 
@@ -74,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockStep | 1 | [RigidFaces/MassesMeasures](RigidFaces/MassesMeasures.lean) → [Constituents/SimpleModuleAnnihilation](../../BlockStep/Constituents/SimpleModuleAnnihilation.lean) |
 | RankInduction | 1 | [RigidFaces/MassesMeasures](RigidFaces/MassesMeasures.lean) → [KatzMeasure/Sheet](../../RankInduction/Purity/KatzMeasure/Sheet.lean) |
 | ThinPolynomials | 1 | [Linkage/CoefficientAnnihilator](Linkage/CoefficientAnnihilator.lean) → [ThinPolynomials/MatrixCoefficientDefs](../ThinPolynomials/MatrixCoefficientDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

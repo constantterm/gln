@@ -16,17 +16,61 @@ One exit from this directory is [FundamentalGroupSignature](FundamentalGroupSign
 
 [SurfaceSystems/FundamentalGroupSignature](FundamentalGroupSignature.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FundamentalGroupSignature.lean](FundamentalGroupSignature.lean#L20) at line 20
+## Statement of `isSurfaceSystem_boundary_mem`
 
-~~~lean
-theorem surfaceSystem_fundamentalGroup_type : Type_Cut := by
-~~~
+In this directory, [SurfaceSystems.Basic](Basic.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexGroupsInject.lean](VertexGroupsInject.lean#L21) at line 21
+- $\lbrace H : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem surfaceSystem_vertexGroups_inject : VertexGroupsInject := by
-~~~
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $\lbrace w : G \rbrace$
+
+- $\lbrace v : \mathsf{List} \thinspace G \rbrace$
+
+- $( h : \mathbf{N1} \thinspace H \thinspace g \thinspace w \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `isSurfaceSystem`.
+
+The conclusion is
+
+$$
+\forall u \in v , u \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSurfaceSystem_boundary_mem
+    {H : Subgroup G}
+    {g : ℕ}
+    {w : G}
+    {v : List G}
+    (h : isSurfaceSystem H g w v) :
+    ∀ u ∈ v, u ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundarySplitting"]
+    m1["Basic"]
+    m2["Sewing"]
+    m3["ConnectedList"]
+    m4["SystemsOnGraph"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[QuadraticWordNormalForm.BoundarySplitting](../../CurveGroupPresentation/QuadraticWordNormalForm/BoundarySplitting.lean) · [SurfaceSystems.Basic](Basic.lean) · [SurfaceSystems.Sewing](Sewing.lean) · [QuadraticWordNormalForm.ConnectedList](../../CurveGroupPresentation/QuadraticWordNormalForm/ConnectedList.lean) · [SurfaceSystems.SystemsOnGraph](SystemsOnGraph.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 3 | [SurfaceSystems/VertexGroupsInject](VertexGroupsInject.lean) → [FundamentalGroup/Injectivity](../../ClosedProfiniteNodal/FundamentalGroup/Injectivity.lean) |
 | Main.lean | 2 | [SurfaceSystems/FundamentalGroupSignature](FundamentalGroupSignature.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

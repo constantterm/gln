@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [ChainsOfForms/Ba
 
 [CyclicTowerBaseChange/Main](Main.lean) → [BaseChangeOfForms/Conductor](../../../SolubleLayers/AutomorphicForms/ChainsOfForms/BaseChangeOfForms/Conductor.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `satakeAt_iff_of_sameSatakeAE`
 
-~~~lean
-theorem towerImplication_holds : TowerImplication := by
-~~~
+In this directory, [CyclicTowerBaseChange.Factorization](Factorization.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistenceCriterion.lean](ExistenceCriterion.lean#L62) at line 62
+- $\lbrace \varphi \thinspace \psi : \mathbf{N1} . G \thinspace K \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem test_tower (hI : AutomorphicInputs) (B : Base) [IsTotallyComplex K] (hn : 0 < n) {C : Fld} (ht : PrimeDegreeTower K C)
-~~~
+- $( h : \mathsf{SameSatakeAE} \thinspace \varphi \thinspace \psi )$
+
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
+
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{SatAt} \thinspace w \thinspace \varphi \thinspace a \leftrightarrow \mathsf{SatAt} \thinspace w \thinspace \psi \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem satakeAt_iff_of_sameSatakeAE
+    {φ ψ : RamanujanSelberg.G K n → ℂ}
+    (h : SameSatakeAE φ ψ)
+    (w : RamanujanSelberg.Pl K)
+    (a : Multiset ℂ) :
+    SatAt w φ a ↔ SatAt w ψ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicStep"]
+    m1["Factorization"]
+    m2["RestrictionOfSums"]
+    m3["Main"]
+    m4["ExactTwist"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CyclicTowerBaseChange.CyclicStep](CyclicStep.lean) · [CyclicTowerBaseChange.Factorization](Factorization.lean) · [CyclicTowerBaseChange.RestrictionOfSums](RestrictionOfSums.lean) · [AxisTower.Main](../../Families/AxisTower/Main.lean) · [CyclicTwist.ExactTwist](../../Families/CyclicTwist/ExactTwist.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 7 | [CyclicTowerBaseChange/ExistenceCriterion](ExistenceCriterion.lean) → [AutomorphicFamilies/CuspidalAlongTower](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/CuspidalAlongTower.lean) |
 | Assembly | 1 | [CyclicTowerBaseChange/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | StrongMultiplicityOne | 1 | [CyclicTowerBaseChange/RestrictionOfSums](RestrictionOfSums.lean) → [StrongMultiplicityOne/SatakeUniqueness](../StrongMultiplicityOne/SatakeUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

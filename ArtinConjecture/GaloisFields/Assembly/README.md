@@ -16,17 +16,53 @@ One exit from this directory is [BaseChange/DegreeOneTowers](BaseChange/DegreeOn
 
 [BaseChange/DegreeOneTowers](BaseChange/DegreeOneTowers.lean) → [OperationsPreservation/InducedTraces](../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BaseChange/DegreeOneTowers.lean](BaseChange/DegreeOneTowers.lean#L106) at line 106
+## Statement of `p8_all`
 
-~~~lean
-theorem ArtinGalois.EN.nTowOne_holds : ArtinGalois.EN.NTowOne := by
-~~~
+In this subtree, [LocalTheory.TwistExistence](LocalTheory/TwistExistence.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange/SolvableCase.lean](BaseChange/SolvableCase.lean#L108) at line 108
+- $( \mathsf{hz} : \mathsf{P8zero} )$
 
-~~~lean
-theorem ArtinGalois.EN.solvable_baseChange_reduction : ArtinGalois.EN.TowerBaseChangeReduction₂ := by
-~~~
+- $( \mathsf{hs} : \mathsf{P8step} )$
+
+- $( A : \mathsf{Ana} )$
+
+The conclusion is
+
+$$
+\forall R \thinspace r , r \le R \to \mathsf{P8} \thinspace R \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p8_all
+    (hz : P8zero)
+    (hs : P8step)
+    (A : Ana) :
+    ∀ R r, r ≤ R → P8 R r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedFromBorel"]
+    m1["TwistExistence"]
+    m2["Existence"]
+    m3["TrivialCharacter"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InducedRepresentations.InducedFromBorel](InducedRepresentations/InducedFromBorel.lean) · [LocalTheory.TwistExistence](LocalTheory/TwistExistence.lean) · [Twists.Existence](../AutomorphicForms/Twists/Existence.lean) · [ArtinDedekind.TrivialCharacter](../LFunctions/ArtinDedekind/TrivialCharacter.lean) · [Assembly.Part01](../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Subdirectories
 
@@ -78,5 +114,3 @@ theorem ArtinGalois.EN.solvable_baseChange_reduction : ArtinGalois.EN.TowerBaseC
 | AutomorphicForms | 27 | [BaseChange/FieldTowers](BaseChange/FieldTowers.lean) → [CyclicBaseChange/GaloisTower](../AutomorphicForms/CyclicBaseChange/GaloisTower.lean) |
 | GaloisRepresentations | 18 | [BaseChange/DegreeOneTowers](BaseChange/DegreeOneTowers.lean) → [OperationsPreservation/InducedTraces](../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) |
 | AllFieldsProofs | 16 | [BaseChange/ParametersAllPlaces](BaseChange/ParametersAllPlaces.lean) → [Devissage/CohomologyStatement](../../AllFieldsProofs/EveryField/Automorphy/Devissage/CohomologyStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

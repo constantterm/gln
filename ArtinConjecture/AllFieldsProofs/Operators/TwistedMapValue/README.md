@@ -16,11 +16,51 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Operators/Me
 
 [TwistedMapValue/Lemmas](Lemmas.lean) → [MeasureTwist/TwistedMapValue](../MeasureTwist/TwistedMapValue.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L127) at line 127
+## Statement of `rep_triv`
 
-~~~lean
-theorem isotypicSum_central_translate (Z' : OpenSubgroup (Z2 p)ˣ) (χ : (Z2 p)ˣ →* ℂ_[p]ˣ) (hZ' : (Z' : Subgroup (Z2 p)ˣ) ≤ χ.ker) (V : Set (GL (Fin N) K))
-~~~
+In this directory, [TwistedMapValue.Lemmas](Lemmas.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+( \mathsf{triv} \thinspace N ) . \mathsf{rep} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_triv
+    (g : GL (Fin N) ℂ_[p]) :
+    (triv N).rep g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsotypicSum"]
+    m1["Lemmas"]
+    m2["EigenfunctionValue"]
+    m3["LocallyConstantShift"]
+    m4["TwistedMapValue"]
+    m5["SchwartzValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MeasureTwist.IsotypicSum](../MeasureTwist/IsotypicSum.lean) · [TwistedMapValue.Lemmas](Lemmas.lean) · [MeasureTwist.EigenfunctionValue](../MeasureTwist/EigenfunctionValue.lean) · [MeasureTwist.LocallyConstantShift](../MeasureTwist/LocallyConstantShift.lean) · [MeasureTwist.TwistedMapValue](../MeasureTwist/TwistedMapValue.lean) · [TestSetExtension.SchwartzValues](../TestSetExtension/SchwartzValues.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MeasureTwist | 1 | [TwistedMapValue/Lemmas](Lemmas.lean) → [MeasureTwist/TwistedMapValue](../MeasureTwist/TwistedMapValue.lean) |
 | TestSetExtension | 1 | [TwistedMapValue/Lemmas](Lemmas.lean) → [TestSetExtension/SchwartzValues](../TestSetExtension/SchwartzValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

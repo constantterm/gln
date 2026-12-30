@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/FiniteC
 
 [BackAndForthArgument/Main](Main.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `gamePosition_infinite`
 
-~~~lean
-theorem g2_of (hOp : FrattiniOpenness.FrattiniSeriesIsOpen) (hLay : LimitLayers.AllLimitLayers) : BackAndForthGame.SecondAuxiliaryStatement₂ := by
-~~~
+In this directory, [BackAndForthArgument.Relation](Relation.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( \mathsf{hF} : \mathbf{N1} \thinspace F )$
 
-~~~lean
-def SecondAuxiliaryStatement₂ : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `PrimeCharFamilyHypotheses`.
+
+The conclusion is
+
+$$
+\mathsf{Infinite} \thinspace ( \mathsf{NewLimitPlace} \thinspace F \thinspace U \thinspace s \thinspace \mathsf{hs} \thinspace D )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gamePosition_infinite
+    (hF : PrimeCharFamilyHypotheses F) :
+    Infinite (NewLimitPlace F U s hs D)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitMarkedPlaces"]
+    m1["Relation"]
+    m2["ExtensionExistence"]
+    m3["Forth"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BackAndForthArgument.LimitMarkedPlaces](LimitMarkedPlaces.lean) · [BackAndForthArgument.Relation](Relation.lean) · [UltraproductLimits.ExtensionExistence](../UltraproductLimits/ExtensionExistence.lean) · [BackAndForth.Forth](../../Combinatorics/BackAndForth/Forth.lean) · [BackAndForthArgument.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [BackAndForthArgument/Main](Main.lean) → [FiniteClasses/BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) |
 | BackAndForthGluing | 1 | [BackAndForthArgument/Statement](Statement.lean) → [BackAndForthGluing/Main](../BackAndForthGluing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

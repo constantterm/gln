@@ -16,17 +16,54 @@ One exit from this directory is [Polarisable](Polarisable.lean), imported by [Ga
 
 [GaloisRepresentations/Polarisable](Polarisable.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Polarisable.lean](Polarisable.lean#L7) at line 7
+## Statement of `mul_rel`
 
-~~~lean
-def RegAlgTw (f : RamanujanSelberg.Form K) (e : ℤ) : Prop := ∀ τ : K →+* ℂ, ∃ l, RamanujanSelberg.HasInfinitesimalCharacter τ f.φ l ∧ l.Nodup ∧
-~~~
+In a related module on the import path, [UnitaryEndoscopy.RankOneForms](../../AutomorphicForms/UnitaryEndoscopy/RankOneForms.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckePolynomialRationality.lean](HeckePolynomialRationality.lean#L5) at line 5
+- $\lbrace \chi : G \thinspace K \thinspace 1 \to \mathbb{C} \rbrace$
 
-~~~lean
-def Rational : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsCMField K] (f : RamanujanSelberg.Form K), RegAlg f → ConjSelfDual f →
-~~~
+- $( h : \mathbf{N1} . \mathsf{IsCuspForm} \thinspace \chi )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\chi \thinspace 1 \ne 0 \land \forall g \thinspace g^{\prime} , \chi \thinspace ( g \cdot g^{\prime} ) \cdot \chi \thinspace 1 = \chi \thinspace g \cdot \chi \thinspace g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_rel
+    {χ : G K 1 → ℂ}
+    (h : RamanujanSelberg.IsCuspForm χ) :
+    χ 1 ≠ 0 ∧ ∀ g g', χ (g * g') * χ 1 = χ g * χ g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polarisable"]
+    m1["RankOneForms"]
+    m2["ConjugateSelfDual"]
+    m3["Main"]
+    m4["GlobalReciprocity"]
+    m5["FunctionsAnd<br/>Representations"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[GaloisRepresentations.Polarisable](Polarisable.lean) · [UnitaryEndoscopy.RankOneForms](../../AutomorphicForms/UnitaryEndoscopy/RankOneForms.lean) · [GaloisRepresentations.ConjugateSelfDual](ConjugateSelfDual.lean) · [Polarisable.Main](../../GaloisRepresentations/Polarisable/Main.lean) · [EndStatements.GlobalReciprocity](../../../../Reciprocity/RegularWeight/Statements/EndStatements/GlobalReciprocity.lean) · [CuspForms.FunctionsAndRepresentations](../../Assembly/CuspForms/FunctionsAndRepresentations.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphyLifting | 3 | [GaloisRepresentations/ConjugateSelfDual](ConjugateSelfDual.lean) → [AutomorphyLifting/RegularWeightVariant](../AutomorphyLifting/RegularWeightVariant.lean) |
 | ArtinConjecture | 2 | [GaloisRepresentations/ConjugateSelfDual](ConjugateSelfDual.lean) → [AutomorphicForms/Defs](../../../../ArtinConjecture/GaloisFields/Statements/AutomorphicForms/Defs.lean) |
 | AutomorphicForms | 1 | [GaloisRepresentations/Polarisable](Polarisable.lean) → [UnitaryEndoscopy/RankOneForms](../../AutomorphicForms/UnitaryEndoscopy/RankOneForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

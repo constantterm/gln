@@ -16,17 +16,54 @@ One exit from this directory is [FinitePart](FinitePart.lean), imported by [Gene
 
 [WhittakerTestVector/FinitePart](FinitePart.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePart.lean](FinitePart.lean#L28) at line 28
+## Statement of `j_eq`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_up → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → MirabolicExpansion.St_co2 → SmoothVe…
-~~~
+In this directory, [WhittakerTestVector.Equivariance](Equivariance.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L92) at line 92
+- $( \mathsf{st} : \mathbf{N1} \thinspace X \thinspace h \thinspace S \thinspace M_{1} \thinspace M \thinspace e \thinspace l \thinspace T \thinspace P )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_dif → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef3 → ReductionTheory.St_red → MirabolicExpansion.St_co1 →…
-~~~
+- $( g : G \thinspace k \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `RamifiedCutoffData`.
+
+The conclusion is
+
+$$
+X . j \thinspace h \thinspace g = \mathsf{up} \thinspace h \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem j_eq
+    (st : RamifiedCutoffData X h S M₁ M e l T P)
+    (g : G k m) :
+    X.j h g = up h g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cutoff"]
+    m1["Equivariance"]
+    m2["LogDeterminant<br/>NearIdentity"]
+    m3["WhittakerFunction"]
+    m4["FinitePart"]
+    m5["Support"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WhittakerTestVector.Cutoff](Cutoff.lean) · [WhittakerTestVector.Equivariance](Equivariance.lean) · [RankinSelbergUnfolding.LogDeterminantNearIdentity](../RankinSelbergUnfolding/LogDeterminantNearIdentity.lean) · [WhittakerTestVector.WhittakerFunction](WhittakerFunction.lean) · [WhittakerTestVector.FinitePart](FinitePart.lean) · [WhittakerTestVector.Support](Support.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 4 | [WhittakerTestVector/FinitePart](FinitePart.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [WhittakerTestVector/Equivariance](Equivariance.lean) → [GlobalZetaIntegrals/FiniteSupport](../../ArchimedeanConverse/GlobalZetaIntegrals/FiniteSupport.lean) |
 | RankinSelberg | 1 | [WhittakerTestVector/Equivariance](Equivariance.lean) → [RankinSelberg/UnequalRankTranslation](../RankinSelberg/UnequalRankTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Convolution](Convolution.lean), imported by [Ge
 
 [RealInducedVectors/Convolution](Convolution.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Convolution.lean](Convolution.lean#L10) at line 10
+## Statement of `wd_zero`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_r1 → ConverseTheoremPreliminaries.St_r2 → ConverseTheoremPreliminaries.InducedDerivativeBounds → ConverseTheoremPreliminaries.InducedDerivativeTranslateBou…
-~~~
+In this directory, [RealInducedVectors.UnitOfMatrix](UnitOfMatrix.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CutoffIntegrability.lean](CutoffIntegrability.lean#L47) at line 47
+- $( w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace n \times \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem int_cut {β : Mx n ℝ → ℂ} (hβ : Cpt β) {F : GL (Fin n) ℝ → E'} (hF : Continuous F) :
-~~~
+The conclusion is
+
+$$
+\mathsf{wd} \thinspace w \thinspace ( 0 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_zero
+    (w : List (Fin n × Fin n)) :
+    wd w (0 : GL (Fin n) ℝ → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealPrincipalSeries"]
+    m1["UnitOfMatrix"]
+    m2["HahnBanach"]
+    m3["Moments"]
+    m4["TranslationContinuity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.RealPrincipalSeries](../../../GodementJacquet/RealPrincipalSeries.lean) · [RealInducedVectors.UnitOfMatrix](UnitOfMatrix.lean) · [RealInducedVectors.HahnBanach](HahnBanach.lean) · [GaussianIntegrals.Moments](../GaussianIntegrals/Moments.lean) · [RealInducedVectors.TranslationContinuity](TranslationContinuity.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OscillatoryIntegrals | 1 | [RealInducedVectors/CutoffIntegrability](CutoffIntegrability.lean) → [OscillatoryIntegrals/ColumnContinuity](../OscillatoryIntegrals/ColumnContinuity.lean) |
 | Smoothing | 1 | [RealInducedVectors/CutoffIntegrability](CutoffIntegrability.lean) → [Smoothing/SmoothKernels](../Smoothing/SmoothKernels.lean) |
 | ZetaConvergence | 1 | [RealInducedVectors/NearUnit](NearUnit.lean) → [ZetaConvergence/Fubini](../ZetaConvergence/Fubini.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

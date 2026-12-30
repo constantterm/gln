@@ -16,17 +16,48 @@ One exit from this directory is [Lamination](Lamination.lean), imported by [Mode
 
 [FiniteDegreeVote/Lamination](Lamination.lean) → [RationalFrames/TowerProperties](../../Model/RationalFrames/TowerProperties.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lamination.lean](Lamination.lean#L8) at line 8
+## Statement of `on_ev`
 
-~~~lean
-theorem Frames.Generates.generating {Ω : Lin} [Tensor Ω] [Complete Ω] [r : IsRich Ω] {G : DimGroup} {P : Type} [MulAction G P] {S : Variety Ω G P}
-~~~
+In this directory, [FiniteDegreeVote.LinearSystems](LinearSystems.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelProducts.lean](KernelProducts.lean#L19) at line 19
+- $\lbrace a : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace ( P \to \mathsf{Bop} \thinspace K ) \rbrace$
 
-~~~lean
-theorem Variety.Like.generating {S : Variety Ω G P} {S' : Variety Ω' G P'} (h : S'.Like S) [s : S.Generating] : S'.Generating :=
-~~~
+- $\lbrace y \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{On} \thinspace S \thinspace ( \mathsf{ev} \thinspace a \thinspace y ) . \mathsf{graph} \leftrightarrow \forall k \thinspace i , ( a \thinspace k \thinspace i \thinspace y ) . \mathsf{On} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_ev
+    {a : Matrix κ ι (P → Bop K)}
+    {y} :
+    On S (ev a y).graph ↔ ∀ k i, (a k i y).On S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPointFamily"]
+    m1["LinearSystems"]
+    m2["FillingProperties"]
+    m3["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiniteDegreeVote.GenericPointFamily](GenericPointFamily.lean) · [FiniteDegreeVote.LinearSystems](LinearSystems.lean) · [FiniteDegreeVote.FillingProperties](FillingProperties.lean) · [FiniteDegreeVote.Sections](Sections.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 2 | [FiniteDegreeVote/Lamination](Lamination.lean) → [RationalFrames/TowerProperties](../../Model/RationalFrames/TowerProperties.lean) |
 | Canonical | 1 | [FiniteDegreeVote/GenericPointFamily](GenericPointFamily.lean) → [RationalFunctions/Spans](../../Canonical/RationalModel/RationalFunctions/Spans.lean) |
 | Crossing | 1 | [FiniteDegreeVote/GenericPointFamily](GenericPointFamily.lean) → [Fibres/AnnulusSubspaces](../../Crossing/Fibres/AnnulusSubspaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

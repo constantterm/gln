@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/ZetaOp
 
 [TateEquivalence/Main](Main.lean) → [ZetaOperator/TateEquivalence](../TateEquivalence.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L207) at line 207
+## Statement of `mem_units`
 
-~~~lean
-theorem main (lev : IsLev p S) (ch : (p : R) = 0) {τ : Chr q K} (hτ : IsRetr p S τ) (pos : n ≠ 0) (κ : X.KroneckerData (Cyc R q)) {i : ℤ}
-~~~
+In this directory, [TateEquivalence.FibreDecomposition](FibreDecomposition.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreDecomposition.lean](FibreDecomposition.lean#L145) at line 145
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem tate_fib (pos : n ≠ 0) [Fintype H] [IsCyclic H] (P : Per R)
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{AmalgamFibre} . \mathsf{units} \thinspace X \thinspace S \leftrightarrow \mathsf{IsSUnit} \thinspace S \thinspace ( \mathsf{princ} \thinspace u . \mathsf{det} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_units
+    {u} :
+    u ∈ AmalgamFibre.units X S ↔ IsSUnit S (princ u.det)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterCaps"]
+    m1["FibreDecomposition"]
+    m2["AmalgamFibreDefs"]
+    m3["AmalgamBasic"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TateEquivalence.CharacterCaps](CharacterCaps.lean) · [TateEquivalence.FibreDecomposition](FibreDecomposition.lean) · [ZetaOperator.AmalgamFibreDefs](../AmalgamFibreDefs.lean) · [ZetaOperator.AmalgamBasic](../AmalgamBasic.lean) · [TateEquivalence.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TateEquivalence.lean | 1 | [TateEquivalence/Main](Main.lean) → [ZetaOperator/TateEquivalence](../TateEquivalence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

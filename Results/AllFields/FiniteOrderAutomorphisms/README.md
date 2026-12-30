@@ -16,17 +16,49 @@ One exit from this directory is [IsotypicParts](IsotypicParts.lean), imported by
 
 [FiniteOrderAutomorphisms/IsotypicParts](IsotypicParts.lean) → [OpenVarieties/Main](../OpenVarieties/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [IsotypicParts.lean](IsotypicParts.lean#L62) at line 62
+## Statement of `spaceMap_one`
 
-~~~lean
-theorem isotypicParts (hC : St_Characters) (F : Type) [Field F] [NumberField F] (a ε rec) (L : LocalCorrespondence.IsLocalLanglandsData a ε rec) (con : Constituents ε rec F) (tra : Traces F)
-~~~
+In this directory, [FiniteOrderAutomorphisms.ActionLaws](ActionLaws.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LefschetzNumbersTrace.lean](LefschetzNumbersTrace.lean#L72) at line 72
+- $( h : \forall n \thinspace x , u \thinspace n \thinspace x = x )$
 
-~~~lean
-theorem traces (F : Type) [Field F] [NumberField F] : Traces F := by
-~~~
+The conclusion is
+
+$$
+A . \mathsf{spaceMap} \thinspace A \thinspace u = \mathsf{LinearMap} . \mathsf{id}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spaceMap_one
+    (h : ∀ n x, u n x = x) :
+    A.spaceMap A u = LinearMap.id
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ActionLaws"]
+    m2["Models"]
+    m3["ExtTransport"]
+    m4["IsotypicParts"]
+    m5["LefschetzNumbersTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteOrderAutomorphisms.Statement](Statement.lean) · [FiniteOrderAutomorphisms.ActionLaws](ActionLaws.lean) · [OpenVarieties.Models](../OpenVarieties/Models.lean) · [Mixed.ExtTransport](../../Clauses/EtaleCohomology/Mixed/ExtTransport.lean) · [FiniteOrderAutomorphisms.IsotypicParts](IsotypicParts.lean) · [FiniteOrderAutomorphisms.LefschetzNumbersTrace](LefschetzNumbersTrace.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OpenVarieties | 3 | [FiniteOrderAutomorphisms/IsotypicParts](IsotypicParts.lean) → [OpenVarieties/Main](../OpenVarieties/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

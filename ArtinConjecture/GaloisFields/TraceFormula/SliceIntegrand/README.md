@@ -16,17 +16,48 @@ One exit from this directory is [Integrability](Integrability.lean), imported by
 
 [SliceIntegrand/Integrability](Integrability.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrability.lean](Integrability.lean#L11) at line 11
+## Statement of `detPower_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SD.xInt_holds : ArtinGalois.AutomorphicHeckeAnalysis.SD.MajorantIntegralOfFubini := by
-~~~
+In this directory, [SliceIntegrand.ArchimedeanFactor](ArchimedeanFactor.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointwiseBound.lean](PointwiseBound.lean#L6) at line 6
+- $( p : \mathbb{R} )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SD.slice_pointwise_bound_holds : ArtinGalois.AutomorphicHeckeAnalysis.SD.IntegrandDifferentiableContinuous :=
-~~~
+- $( B \thinspace Z : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{hq} \thinspace p \thinspace ( B \cdot Z ) = \mathsf{hq} \thinspace p \thinspace B \cdot \mathsf{hq} \thinspace p \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem detPower_mul
+    (p : ℝ)
+    (B Z : Matrix (Fin N) (Fin N) ℂ) :
+    hq p (B * Z) = hq p B * hq p Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeExpansion"]
+    m1["ArchimedeanFactor"]
+    m2["ComplexPlaceBound"]
+    m3["UniformDerivativeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SliceIntegrand.DerivativeExpansion](DerivativeExpansion.lean) · [SliceIntegrand.ArchimedeanFactor](ArchimedeanFactor.lean) · [ThetaConvergence.ComplexPlaceBound](../../AutomorphicForms/ThetaConvergence/ComplexPlaceBound.lean) · [SliceIntegrand.UniformDerivativeBound](UniformDerivativeBound.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [SliceIntegrand/Integrability](Integrability.lean) → [SliceSquareIntegrability/Statement](../../AutomorphicForms/SliceSquareIntegrability/Statement.lean) |
 | SolubleLayers | 2 | [SliceIntegrand/Integrability](Integrability.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

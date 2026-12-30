@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Projection/Main](Main.lean) → [Family/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `pderiv_linearForm`
 
-~~~lean
-theorem projectionExists (hTan : TangentBound) (hDef : DeformationBound) (hDim : NullDimension)
-~~~
+In this directory, [Projection.Forms](Forms.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tangents.lean](Tangents.lean#L113) at line 113
+- $( l : \sigma \to k )$
 
-~~~lean
-theorem exists_smul_eq_of_even (h2 : (2 : k) ≠ 0) (hθ : IsNull θ) (hn : IsNondegenerate θ)
-~~~
+- $( a : \sigma )$
+
+The conclusion is
+
+$$
+\mathsf{pderiv} \thinspace a \thinspace ( \mathsf{linearForm} \thinspace l ) = C \thinspace ( l \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pderiv_linearForm
+    (l : σ → k)
+    (a : σ) :
+    pderiv a (linearForm l) = C (l a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dimension"]
+    m1["Forms"]
+    m2["Tangents"]
+    m3["ComplexNulls"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Family.Dimension](../Dimension.lean) · [Projection.Forms](Forms.lean) · [Projection.Tangents](Tangents.lean) · [Family.ComplexNulls](../ComplexNulls.lean) · [Projection.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Projection/Main](Main.lean) → [Family/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

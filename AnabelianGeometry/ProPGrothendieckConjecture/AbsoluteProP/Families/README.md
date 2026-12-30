@@ -16,17 +16,50 @@ One exit from this directory is [ProperSubgroupCharacter](ProperSubgroupCharacte
 
 [Families/ProperSubgroupCharacter](ProperSubgroupCharacter.lean) → [Lemmas/Part09](../../LemmasTwo/Part26/Part07/Lemmas/Part09.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProperSubgroupCharacter.lean](ProperSubgroupCharacter.lean#L25) at line 25
+## Statement of `exists_algebraMap_eq_of_isAlgebraic₂`
 
-~~~lean
-theorem hallAutomorphismTheorem_holds : HallAutomorphismTheorem := fun p _ P _ _ H g a => by
-~~~
+In this directory, [Families.ResidueAutomorphismLift](ResidueAutomorphismLift.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupQuotient.lean](GroupQuotient.lean#L42) at line 42
+- $\lbrace y : \Omega \rbrace$
 
-~~~lean
-theorem auxiliary_group_statement_of (_ : BU) : GaloisGroupStatement := auxiliary_group_statement_holds
-~~~
+- $( h : \mathsf{IsAlgebraic} \thinspace K \thinspace y )$
+
+The conclusion is
+
+$$
+\exists a , \mathsf{algebraMap} \thinspace K \thinspace \Omega \thinspace a = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_isAlgebraic₂
+    {y : Ω}
+    (h : IsAlgebraic K y) :
+    ∃ a, algebraMap K Ω a = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonabelianOpenSubgroups"]
+    m1["ResidueAutomorphismLift"]
+    m2["FamilyConstruction"]
+    m3["OpenImageFamilies.Main"]
+    m4["AbsoluteProP.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProSigmaHomConjecture.NonabelianOpenSubgroups](../../ProSigmaHomConjecture/NonabelianOpenSubgroups.lean) · [Families.ResidueAutomorphismLift](ResidueAutomorphismLift.lean) · [OpenImageFamilies.FamilyConstruction](../../SurfaceGroupActions/OpenImageFamilies/FamilyConstruction.lean) · [OpenImageFamilies.Main](../../SurfaceGroupActions/OpenImageFamilies/Main.lean) · [AbsoluteProP.Main](../Main.lean)
 
 ## Files here
 
@@ -93,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [Families/ProperSubgroupCharacter](ProperSubgroupCharacter.lean) → [Lemmas/Part09](../../LemmasTwo/Part26/Part07/Lemmas/Part09.lean) |
 | FunctionFieldOverItself.lean | 1 | [Families/GroupQuotient](GroupQuotient.lean) → [AbsoluteProP/FunctionFieldOverItself](../FunctionFieldOverItself.lean) |
 | LocalFields | 1 | [Families/ProperSubgroupCharacter](ProperSubgroupCharacter.lean) → [LocalFields/SeparationLemma](../LocalFields/SeparationLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

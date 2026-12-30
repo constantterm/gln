@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FieldIsomorphism/Main](Main.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `gl_cs`
 
-~~~lean
-theorem gl_main {c : Prop} (hR : Ram_Cut p) (hL : IsomTheoremAtOneLevel p c) : IsomOfNoFurtherPExtension p c := by
-~~~
+In this directory, [FieldIsomorphism.PointsEquivariance](PointsEquivariance.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamifiedPoints.lean](RamifiedPoints.lean#L23) at line 23
+- $( \mathsf{hC} : \mathsf{Gal} \thinspace C \thinspace \iota \thinspace \mathsf{pr} \thinspace g )$
 
-~~~lean
-theorem gl_ram : Ram_Cut p := by
-~~~
+- $( e : E )$
+
+- $( s : \mathsf{Qb} \thinspace p )$
+
+The conclusion is
+
+$$
+C . \Phi \thinspace e \thinspace ( C . \mathsf{cs} \thinspace s ) = C . \mathsf{cs} \thinspace ( \mathsf{pr} \thinspace e \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_cs
+    (hC : Gal C ι pr g)
+    (e : E)
+    (s : Qb p) :
+    C.Φ e (C.cs s) = C.cs (pr e s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PointsEquivariance"]
+    m2["AutomorphismLifting"]
+    m3["UniquenessEquivariance"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CurveGroupIsomorphisms.Statement](../Statement.lean) · [FieldIsomorphism.PointsEquivariance](PointsEquivariance.lean) · [Descent.AutomorphismLifting](../../FundamentalGroupGenerators/Descent/AutomorphismLifting.lean) · [TowerIsomorphisms.UniquenessEquivariance](../../NodalCurves/TowerIsomorphisms/UniquenessEquivariance.lean) · [FieldIsomorphism.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [FieldIsomorphism/Main](Main.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Potential/IntegralTranslates](Potential/Integra
 
 [Potential/IntegralTranslates](Potential/IntegralTranslates.lean) → [Vectors/GaussListTranslation](../../Crossing/Vectors/GaussListTranslation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Potential/IntegralTranslates.lean](Potential/IntegralTranslates.lean#L55) at line 55
+## Statement of `bdd_and_nonneg_of_mem_defects`
 
-~~~lean
-theorem Sized.level (Z : Sized Y) (S : Y.Stationary) : Level Y := by
-~~~
+In this directory, [GaussUnits.SpanningForms](SpanningForms.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanningForms.lean](SpanningForms.lean#L134) at line 134
+- $\lbrace d \rbrace$
 
-~~~lean
-theorem exists_saturated (h : Y.gauss.Integral (wt n w) a) (p : 0 < t) (q : 0 ≤ θ) (e : 0 < ε) : ∃ w b, Y.gauss.Integral (wt n w) b ∧
-~~~
+- $( h : d \in \mathsf{defects} \thinspace Y )$
+
+The conclusion is
+
+$$
+\mathsf{Bdd} \thinspace d \land 0 \le d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdd_and_nonneg_of_mem_defects
+    {d}
+    (h : d ∈ defects Y) :
+    Bdd d ∧ 0 ≤ d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs02"]
+    m1["SpanningForms"]
+    m2["PotentialAxioms"]
+    m3["GeneralConstants"]
+    m4["Complements"]
+    m5["IdealPeaks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussUnits.Defs02](Defs02.lean) · [GaussUnits.SpanningForms](SpanningForms.lean) · [GaussUnits.PotentialAxioms](PotentialAxioms.lean) · [Forms.GeneralConstants](../../FilledFibre/Forms/GeneralConstants.lean) · [GaussUnits.Complements](Complements.lean) · [Separation.IdealPeaks](../../Canonical/Separation/IdealPeaks.lean)
 
 ## Subdirectories
 
@@ -88,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 2 | [Potential/IntegralTranslates](Potential/IntegralTranslates.lean) → [Vectors/GaussListTranslation](../../Crossing/Vectors/GaussListTranslation.lean) |
 | Lengths | 2 | [GaussUnits/Defs02](Defs02.lean) → [Lengths/TameFibres](../Lengths/TameFibres.lean) |
 | Local | 1 | [GaussUnits/Defs](Defs.lean) → [SlowVariation/CoordinateVariation](../../Local/SlowVariation/CoordinateVariation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

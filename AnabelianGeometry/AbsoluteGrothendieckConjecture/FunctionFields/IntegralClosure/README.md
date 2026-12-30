@@ -16,17 +16,48 @@ One exit from this directory is [IntegralBasis](IntegralBasis.lean), imported by
 
 [IntegralClosure/IntegralBasis](IntegralBasis.lean) → [FunctionFields/IntegralClosure](../IntegralClosure.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralBasis.lean](IntegralBasis.lean#L47) at line 47
+## Statement of `divisor_le_of_forall_le`
 
-~~~lean
-theorem exists_integral_basis_regularOffInfinity : ∃ b : Module.Basis (Fin (Module.finrank (RatFunc k) F)) (RatFunc k) F, ∀ e : F,
-~~~
+In this directory, [IntegralClosure.StrongApproximation](StrongApproximation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrongApproximation.lean](StrongApproximation.lean#L37) at line 37
+- $\lbrace D \thinspace E : \mathsf{Dv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem strong_approximation_off_infinity (S : Finset (Place k F)) (a : Place k F → F) (n : Place k F → ℤ)
-~~~
+- $( h : \forall V : \mathsf{Place} \thinspace k \thinspace F , D \thinspace V \le E \thinspace V )$
+
+The conclusion is
+
+$$
+D \le E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_le_of_forall_le
+    {D E : Dv k F}
+    (h : ∀ V : Place k F, D V ≤ E V) :
+    D ≤ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumOfRiemannRochSpaces"]
+    m1["StrongApproximation"]
+    m2["IntegralClosure"]
+    m3["PolesByResidues"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IntegralClosure.SumOfRiemannRochSpaces](SumOfRiemannRochSpaces.lean) · [IntegralClosure.StrongApproximation](StrongApproximation.lean) · [FunctionFields.IntegralClosure](../IntegralClosure.lean) · [Traces.PolesByResidues](../Traces/PolesByResidues.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralClosure.lean | 2 | [IntegralClosure/IntegralBasis](IntegralBasis.lean) → [FunctionFields/IntegralClosure](../IntegralClosure.lean) |
 | HodgeTateWeights | 1 | [IntegralClosure/SumOfRiemannRochSpaces](SumOfRiemannRochSpaces.lean) → [FixedFieldTower/SeparatingCharacters](../../HodgeTateWeights/FixedFieldTower/SeparatingCharacters.lean) |
 | ProPGrothendieckConjecture | 1 | [IntegralClosure/SumOfRiemannRochSpaces](SumOfRiemannRochSpaces.lean) → [Part05/Part17](../../../ProPGrothendieckConjecture/Curves/Part05/Part17.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

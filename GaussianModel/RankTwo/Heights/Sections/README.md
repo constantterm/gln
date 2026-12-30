@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Heights/
 
 [Sections/Main](Main.lean) → [Heights/TypicalPlace](../TypicalPlace.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `lower_sub`
 
-~~~lean
-theorem Ground.sections (𝒢 : Ground Q R j) (pos : 0 < unit) (𝓛 : Legs S j) (lo : 𝓛.lo = 0) (hi : 𝓛.hi = 1) (e : 𝓛.toSizes = 𝒢.toSizes)
-~~~
+In this directory, [Sections.ScalarCancellation](ScalarCancellation.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L144) at line 144
+- $( A )$
 
-~~~lean
-protected theorem IsPower.perm {Γ} (h : 𝓛.IsPower Z τ ε Γ) (g) : 𝓛.IsPower (perm g Z) τ ε (perm g Γ) where
-~~~
+The conclusion is
+
+$$
+\mathsf{lower} \thinspace c \thinspace ( \mathsf{sub} \thinspace A ) = \mathsf{sub} \thinspace ( c . \mathsf{down} \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lower_sub
+    (A) :
+    lower c (sub A) = sub (c.down A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticePreservingMaps"]
+    m1["Sections.Scalar<br/>Cancellation"]
+    m2["Cancellation"]
+    m3["LatticeBasis"]
+    m4["BoundedHeight.<br/>ScalarCancellation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sections.LatticePreservingMaps](LatticePreservingMaps.lean) · [Sections.ScalarCancellation](ScalarCancellation.lean) · [RichFields.Cancellation](../../../MaassForms/RichFields/Cancellation.lean) · [LatticeBases.LatticeBasis](../../Foundations/LatticeBases/LatticeBasis.lean) · [BoundedHeight.ScalarCancellation](../../Lift/BoundedHeight/ScalarCancellation.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exponents | 2 | [Sections/CongruenceSolutions](CongruenceSolutions.lean) → [Exponents/SignChange](../Exponents/SignChange.lean) |
 | LimitLinearSeries | 1 | [Sections/Defs](Defs.lean) → [LimitLinearSeries/CompleteSystemModule](../LimitLinearSeries/CompleteSystemModule.lean) |
 | TypicalPlace.lean | 1 | [Sections/Main](Main.lean) → [Heights/TypicalPlace](../TypicalPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Locally
 
 [CapProductValue/Main](Main.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L62) at line 62
+## Statement of `cob_cob`
 
-~~~lean
-theorem valJ_holds : ArtinGalois.HeckeEigenStandardLevel.CapFundamentalChainValueOfLeibniz := by
-~~~
+In this directory, [CapProductValue.CoboundarySquared](CoboundarySquared.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShuffleEvaluation.lean](ShuffleEvaluation.lean#L45) at line 45
+- $( c : \mathsf{List} \thinspace I \to A )$
 
-~~~lean
-theorem functional_slantCochainOfChain {r₁ r₂ : ℕ} (e : E ≃ (K →+* ℂ)) (Φ : Finset E) (k : E → ℤ) (hM : Match X e Φ 𝒱 k X.U eq)
-~~~
+- $( s : \mathsf{List} \thinspace I )$
+
+The conclusion is
+
+$$
+\mathsf{cob} \thinspace ( \mathsf{cob} \thinspace c ) \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cob_cob
+    (c : List I → A)
+    (s : List I) :
+    cob (cob c) s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeibnizRule"]
+    m1["CoboundarySquared"]
+    m2["LevelInvariance"]
+    m3["ExactInvariance"]
+    m4["Eigenvalue"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[EilenbergZilber.LeibnizRule](../EilenbergZilber/LeibnizRule.lean) · [CapProductValue.CoboundarySquared](CoboundarySquared.lean) · [CapProductValue.LevelInvariance](LevelInvariance.lean) · [CapProductValue.ExactInvariance](ExactInvariance.lean) · [LocallySymmetricSpaces.Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CapProductValue/Main](Main.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

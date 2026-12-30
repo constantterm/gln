@@ -16,17 +16,49 @@ One exit from this directory is [Part20](Part20.lean), imported by [CurvesPositi
 
 [Part05/Part20](Part20.lean) → [FirstLemmas/Part02](../../LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part02.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part20.lean](Part20.lean#L277) at line 277
+## Statement of `mem_dsB_iff_mem_Ch`
 
-~~~lean
-theorem residueDiscLemma_of : S0 → ResidueDiscLemma := by
-~~~
+In this directory, [Part05.Part21](Part21.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L101) at line 101
+- $\lbrace a : F \rbrace$
 
-~~~lean
-theorem a1_of (s0 : S0) (ds : ResidueDiscLemma) (a0 : A0) : A1 := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{dsB} \thinspace L \thinspace y \leftrightarrow a \in \mathsf{ModelChart} \thinspace L \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_dsB_iff_mem_Ch
+    {a : F} :
+    a ∈ dsB L y ↔ a ∈ ModelChart L y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04.Part12"]
+    m1["Part21"]
+    m2["Part05"]
+    m3["Part23"]
+    m4["FirstLemmas.Part12"]
+    m5["Part06"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part04.Part12](../Part04/Part12.lean) · [Part05.Part21](Part21.lean) · [Statements.Part05](../Statements/Part05.lean) · [Part05.Part23](Part23.lean) · [FirstLemmas.Part12](../../LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part12.lean) · [Part07.Part06](../Part07/Part06.lean)
 
 ## Files here
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part02 | 16 | [Part05/Part04](Part04.lean) → [Part02/Part01](../Part02/Part01.lean) |
 | Part09 | 9 | [Part05/Part01](Part01.lean) → [Part09/Part07](../Part09/Part07.lean) |
 | LemmasNineteen | 8 | [Part05/Part09](Part09.lean) → [LemmasNineteen/Part05](../LemmasNineteen/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

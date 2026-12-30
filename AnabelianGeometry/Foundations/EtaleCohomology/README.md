@@ -16,17 +16,47 @@ One exit from this directory is [LocalSystems/Roots](LocalSystems/Roots.lean), i
 
 [LocalSystems/Roots](LocalSystems/Roots.lean) → [Weights/LocalFactorRoots](../GaloisRepresentations/Weights/LocalFactorRoots.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalSystems/Roots.lean](LocalSystems/Roots.lean#L5) at line 5
+## Statement of `wO`
 
-~~~lean
-theorem localSystem_roots_holds : Rts := by
-~~~
+In this subtree, [Pushforward.FibreGaloisGroup](Pushforward/FibreGaloisGroup.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreTraces/Main.lean](FibreTraces/Main.lean#L7) at line 7
+- $( c )$
 
-~~~lean
-theorem LocalSystemEquidistribution.TM_of_TM_of_T2 (h5 : ProductFormulaTraceTheory.TM) (h2 : ProductFormulaTraceTheory.T2) : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.TM := by
-~~~
+The conclusion is
+
+$$
+e \thinspace c \in w \leftrightarrow c \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wO
+    (c) :
+    e c ∈ w ↔ c ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycles"]
+    m1["FibreGaloisGroup"]
+    m2["NormalizedFibre"]
+    m3["Part01"]
+    m4["FibreCocycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pushforward.Cocycles](Pushforward/Cocycles.lean) · [Pushforward.FibreGaloisGroup](Pushforward/FibreGaloisGroup.lean) · [Pushforward.NormalizedFibre](Pushforward/NormalizedFibre.lean) · [Specialization.Part01](../Valuations/Specialization/Part01.lean) · [Pushforward.FibreCocycles](Pushforward/FibreCocycles.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ theorem LocalSystemEquidistribution.TM_of_TM_of_T2 (h5 : ProductFormulaTraceTheo
 | LFunctions | 4 | [TestFunctions/RankOneSystem](TestFunctions/RankOneSystem.lean) → [LocalFactorComparison/Part06](../LFunctions/LocalFactorComparison/Part06.lean) |
 | FundamentalGroups | 3 | [LocalSystems/Restriction](LocalSystems/Restriction.lean) → [DrinfeldLemma/TensorProductLift](../FundamentalGroups/DrinfeldLemma/TensorProductLift.lean) |
 | AutomorphicForms | 2 | [LocalSystems/Induction](LocalSystems/Induction.lean) → [CuspidalMatching/ConjugateConstituents](../AutomorphicForms/CuspidalMatching/ConjugateConstituents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

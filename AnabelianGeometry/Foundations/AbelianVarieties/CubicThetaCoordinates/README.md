@@ -16,17 +16,68 @@ One exit from this directory is [PointFieldFinitelyGenerated](PointFieldFinitely
 
 [CubicThetaCoordinates/PointFieldFinitelyGenerated](PointFieldFinitelyGenerated.lean) → [EffectiveDivisors/Part01](../../Curves/EffectiveDivisors/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointFieldFinitelyGenerated.lean](PointFieldFinitelyGenerated.lean#L96) at line 96
+## Statement of `exists_mul_eq_of_mem_adjoin_subring`
 
-~~~lean
-theorem exists_finset_pointField_le_adjoin {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k]
-~~~
+In this directory, [CubicThetaCoordinates.PurelyInseparableBound](PurelyInseparableBound.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PurelyInseparableBound.lean](PurelyInseparableBound.lean#L39) at line 39
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_pow_prime_pow_mem_of_fixed (hC0 : C0) {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( R : \mathsf{Subring} \thinspace \Omega )$
+
+- $( \mathsf{hK} : \forall c : K , \mathsf{algebraMap} \thinspace K \thinspace \Omega \thinspace c \in R )$
+
+- $\lbrace \varphi : \Omega \rbrace$
+
+- $( h \varphi : \varphi \in \mathbf{N1} . \mathsf{adjoin} \thinspace K \thinspace ( R : \mathsf{Set} \thinspace \Omega ) )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists r \in R , \exists r^{\prime} \in R , r^{\prime} \ne 0 \land \varphi \cdot r^{\prime} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_eq_of_mem_adjoin_subring
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (R : Subring Ω)
+    (hK : ∀ c : K, algebraMap K Ω c ∈ R)
+    {φ : Ω}
+    (hφ : φ ∈ IntermediateField.adjoin K (R : Set Ω)) :
+    ∃ r ∈ R, ∃ r' ∈ R, r' ≠ 0 ∧ φ * r' = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["PurelyInseparableBound"]
+    m2["FixedField"]
+    m3["ResidueFieldEquality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaFunctions.Statements](../ThetaFunctions/Statements.lean) · [CubicThetaCoordinates.PurelyInseparableBound](PurelyInseparableBound.lean) · [CubicThetaCoordinates.FixedField](FixedField.lean) · [GenericPointPairs.ResidueFieldEquality](../../Curves/GenericPointPairs/ResidueFieldEquality.lean)
 
 ## Files here
 
@@ -64,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 5 | [CubicThetaCoordinates/PointFieldFinitelyGenerated](PointFieldFinitelyGenerated.lean) → [EffectiveDivisors/Part01](../../Curves/EffectiveDivisors/Part01.lean) |
 | SumOfTwoCurves | 3 | [CubicThetaCoordinates/PointFieldFinitelyGenerated](PointFieldFinitelyGenerated.lean) → [SumOfTwoCurves/ExistenceOfPoints](../SumOfTwoCurves/ExistenceOfPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

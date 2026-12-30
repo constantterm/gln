@@ -16,17 +16,52 @@ One exit from this directory is [HomogeneousPrimeAvoidance](HomogeneousPrimeAvoi
 
 [GradedRings/HomogeneousPrimeAvoidance](HomogeneousPrimeAvoidance.lean) → [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HomogeneousPrimeAvoidance.lean](HomogeneousPrimeAvoidance.lean#L137) at line 137
+## Statement of `exists_eval_ne_zero`
 
-~~~lean
-theorem HomogeneousIdeal.exists_homogeneous_pos_mem_forall_notMem
-~~~
+In this directory, [GradedRings.MacaulayHyperplaneRestriction](MacaulayHyperplaneRestriction.lean#L758) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MacaulayHyperplaneRestriction.lean](MacaulayHyperplaneRestriction.lean#L1276) at line 1276
+- $\lbrace G : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace M ) \thinspace K \rbrace$
 
-~~~lean
-theorem MvPolynomial.exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le
-~~~
+- $( \mathsf{hG} : G \ne 0 )$
+
+The conclusion is
+
+$$
+\exists a : \mathsf{Fin} \thinspace M \to K , \mathsf{eval} \thinspace a \thinspace G \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eval_ne_zero
+    {G : MvPolynomial (Fin M) K}
+    (hG : G ≠ 0) :
+    ∃ a : Fin M → K, eval a G ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["MacaulayHyperplane<br/>Restriction"]
+    m2["Statements"]
+    m3["MacaulayPower"]
+    m4["PointOfProjectivePieces"]
+    m5["HilbertFunction<br/>OfMaximalGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [GradedRings.MacaulayHyperplaneRestriction](MacaulayHyperplaneRestriction.lean) · [Compatibility.Statements](../../../../../ForMathlib/Compatibility/Statements.lean) · [CommutativeAlgebra.MacaulayPower](../../../Definitions/CommutativeAlgebra/MacaulayPower.lean) · [HilbertFunctor.PointOfProjectivePieces](../../ModuliSpaces/HilbertFunctor/PointOfProjectivePieces.lean) · [MacaulayGrowth.HilbertFunctionOfMaximalGrowth](../MacaulayGrowth/HilbertFunctionOfMaximalGrowth.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MacaulayGrowth | 2 | [GradedRings/MacaulayHyperplaneRestriction](MacaulayHyperplaneRestriction.lean) → [MacaulayGrowth/HilbertFunctionOfMaximalGrowth](../MacaulayGrowth/HilbertFunctionOfMaximalGrowth.lean) |
 | AbelianVarieties | 1 | [GradedRings/HomogeneousLocalizationFlat](HomogeneousLocalizationFlat.lean) → [FramedPolarised/IdealOfTranslationBySection](../../AbelianVarieties/FramedPolarised/IdealOfTranslationBySection.lean) |
 | Reciprocity | 1 | [GradedRings/HomogeneousPrimeAvoidance](HomogeneousPrimeAvoidance.lean) → [CrystallineClasses/Matching](../../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineClasses/Matching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ProjectorExtension/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `ex_mem_span_X`
 
-~~~lean
-theorem ex_Ext (p : ℕ) [Fact p.Prime] : Pt_Cut p → Ext_Cut p := by
-~~~
+In this directory, [ProjectorExtension.KoszulDegreeThree](KoszulDegreeThree.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialCharacterValue.lean](TrivialCharacterValue.lean#L47) at line 47
+- $( f : \Lambda )$
 
-~~~lean
-theorem ex_eig (hPt : Pt_Cut p) {act : OpenInertiaAction p A.h} {U : padicInertiaSubgroup p → Matrix (Fin A.R) (Fin A.R) (padicIntMvPowerSeries p A.h)}
-~~~
+- $( \mathsf{hf} : \mathsf{constantCoeff} \thinspace f = 0 )$
+
+The conclusion is
+
+$$
+f \in \mathsf{Ideal} . \mathsf{span} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( X : \mathsf{Fin} \thinspace h \to \Lambda ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_mem_span_X
+    (f : Λ)
+    (hf : constantCoeff f = 0) :
+    f ∈ Ideal.span (Set.range (X : Fin h → Λ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulLowDegrees"]
+    m1["KoszulDegreeThree"]
+    m2["KoszulModuloVector"]
+    m3["KoszulVanishing"]
+    m4["Saturation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProjectorExtension.KoszulLowDegrees](KoszulLowDegrees.lean) · [ProjectorExtension.KoszulDegreeThree](KoszulDegreeThree.lean) · [ProjectorExtension.KoszulModuloVector](KoszulModuloVector.lean) · [ProjectorExtension.KoszulVanishing](KoszulVanishing.lean) · [ProjectorExtension.Saturation](Saturation.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalisedRelation | 1 | [ProjectorExtension/TrivialCharacterValue](TrivialCharacterValue.lean) → [LocalisedRelation/TrivialCharacterWeights](../LocalisedRelation/TrivialCharacterWeights.lean) |
 | TransferStatements.lean | 1 | [ProjectorExtension/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
 | TrivialCharacterBasis | 1 | [ProjectorExtension/TrivialCharacterValue](TrivialCharacterValue.lean) → [TrivialCharacterBasis/Statement](../TrivialCharacterBasis/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

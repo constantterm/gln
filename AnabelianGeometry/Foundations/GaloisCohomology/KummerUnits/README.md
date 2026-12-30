@@ -16,17 +16,69 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisCohomology
 
 [KummerUnits/Main](Main.lean) → [KummerApproximation/HilbertNinety](../KummerApproximation/HilbertNinety.lean) → … 32 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `clConst`
 
-~~~lean
-theorem kummerUnits_statement_holds : CrossedMapsToPoints.AuxiliaryStatementTwentyFive :=
-~~~
+In this directory, [KummerUnits.DivisorClassFiniteness](DivisorClassFiniteness.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RadicandOrders.lean](RadicandOrders.lean#L16) at line 16
+- $\lbrace \mathsf{ka}^{\prime} \thinspace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem kummer_radicand_order_dvd_holds : KummerRadicandOrderDivisible := by
-~~~
+- $[ \mathsf{Field} \thinspace \mathsf{ka}^{\prime} ]$
+
+- $[ \mathsf{Finite} \thinspace \mathsf{ka}^{\prime} ]$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathsf{ka}^{\prime} \thinspace K ]$
+
+- $( v : \mathbf{N1} \thinspace K )$
+
+- $( c : \mathsf{ka}^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \mathsf{ka}^{\prime} \thinspace K \thinspace c \in v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clConst
+    {ka' K : Type}
+    [Field ka']
+    [Finite ka']
+    [Field K]
+    [Algebra ka' K]
+    (v : ValuationSubring K)
+    (c : ka') :
+    algebraMap ka' K c ∈ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DivisorClassFiniteness"]
+    m2["FunctionFieldPlaces.Main"]
+    m3["FrobeniusExistence.Main"]
+    m4["KummerUnits.Main"]
+    m5["UnitsFinitelyGenerated"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerUnits.Statement](Statement.lean) · [KummerUnits.DivisorClassFiniteness](DivisorClassFiniteness.lean) · [FunctionFieldPlaces.Main](../../Curves/FunctionFieldPlaces/Main.lean) · [FrobeniusExistence.Main](../../Valuations/FrobeniusExistence/Main.lean) · [KummerUnits.Main](Main.lean) · [KummerUnits.UnitsFinitelyGenerated](UnitsFinitelyGenerated.lean)
 
 ## Files here
 
@@ -60,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KummerApproximation | 1 | [KummerUnits/Main](Main.lean) → [KummerApproximation/HilbertNinety](../KummerApproximation/HilbertNinety.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

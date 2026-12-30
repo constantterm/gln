@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Criti
 
 [Support/Main](Main.lean) → [CriticalPoints/Support](../Support.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L158) at line 158
+## Statement of `std_const`
 
-~~~lean
-theorem to_dom {𝔫} (V : An.Block D 𝔫) {E : PField p} {B : Dom E} {π : Par D.K (2 * D.b) B} {m} (mk : IsMarked π m) {P} (sol : EveryFieldAutomorphy.IsSol S P) (b : B.Pt)
-~~~
+In this directory, [Support.CriticalComplex](CriticalComplex.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CriticalComplex.lean](CriticalComplex.lean#L143) at line 143
+- $( a : A )$
 
-~~~lean
-theorem tow_change (ok : y.st.Ok) (hp : ¬ IsUnit (p : B)) (φ : A →+* B) [IsLocalHom φ] {y' : Datum D.N B S} (sm : y'.Small) {w'} (e : ∀ k, φ (CriticalCoordinate.of y w k) = CriticalCoordinate.of y' w' k)
-~~~
+The conclusion is
+
+$$
+\mathsf{std} \thinspace A \thinspace ( \mathsf{RankInduction}_{2} . \mathsf{Fr} . \mathsf{const} \thinspace A \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem std_const
+    (a : A) :
+    std A (RankInduction₂.Fr.const A a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Annihilator"]
+    m1["CriticalComplex"]
+    m2["LocalDataRing"]
+    m3["Complexes"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Support.Annihilator](Annihilator.lean) · [Support.CriticalComplex](CriticalComplex.lean) · [Support.LocalDataRing](LocalDataRing.lean) · [RankInduction.Complexes](../../../RankInduction/Complexes.lean) · [Support.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Support.lean | 1 | [Support/Main](Main.lean) → [CriticalPoints/Support](../Support.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

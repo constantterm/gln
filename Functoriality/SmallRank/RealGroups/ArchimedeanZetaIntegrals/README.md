@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGroups/Loca
 
 [ArchimedeanZetaIntegrals/Main](Main.lean) → [LocalLanglands/MainTheorems](../../PadicGroups/LocalLanglands/MainTheorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `blockParameter_zero_blocks`
 
-~~~lean
-theorem archC' : ArchimedeanWhittakerTheory.R.ComplexArchimedeanFactorCodiscrete := fun k _ _ n l z α ω a c d e f =>
-~~~
+In this directory, [ArchimedeanZetaIntegrals.ConeSections](ConeSections.lean#L1018) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateFactorIdentities.lean](TateFactorIdentities.lean#L457) at line 457
+- $( c : \mathsf{Par} \thinspace K \thinspace m )$
 
-~~~lean
-theorem archimedean_real_and_complex : UnitaryWhittaker.A.ArchB2 → RankinSelbergTheory.GodementJacquetGammaFactor → UnitaryWhittaker.A.ArchR2 ∧ UnitaryWhittaker.A.ArchC2 := fun B _ => ⟨ArchimedeanExpone…
-~~~
+The conclusion is
+
+$$
+\mathsf{bp} \thinspace ( 0 : \mathsf{RP} \thinspace K \to \mathsf{Fin} \thinspace m \to \mathbb{N} ) \thinspace c = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockParameter_zero_blocks
+    (c : Par K m) :
+    bp (0 : RP K → Fin m → ℕ) c = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TemperedBlocks"]
+    m1["ConeSections"]
+    m2["Statement"]
+    m3["Defs"]
+    m4["Main"]
+    m5["CoefficientsBySections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanZetaIntegrals.TemperedBlocks](TemperedBlocks.lean) · [ArchimedeanZetaIntegrals.ConeSections](ConeSections.lean) · [LanglandsClassification.Statement](../LanglandsClassification/Statement.lean) · [ArchimedeanWhittaker.Defs](../ArchimedeanWhittaker/Defs.lean) · [ArchimedeanZetaIntegrals.Main](Main.lean) · [ArchimedeanZetaIntegrals.CoefficientsBySections](CoefficientsBySections.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementSections | 2 | [ArchimedeanZetaIntegrals/Convergence](Convergence.lean) → [GodementSections/LocalFunctionalEquation](../GodementSections/LocalFunctionalEquation.lean) |
 | Analysis | 1 | [ArchimedeanZetaIntegrals/GammaFactorStatement](GammaFactorStatement.lean) → [VerticalStrips/GammaBounds](../../Analysis/VerticalStrips/GammaBounds.lean) |
 | Assembly | 1 | [ArchimedeanZetaIntegrals/TateFactorIdentities](TateFactorIdentities.lean) → [CMFields/Main](../../Assembly/CMFields/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [CrossedProducts/
 
 [WeightOfLifts/Main](Main.lean) → [BranchPointCharacter/Main](../../WeakMarkings/CrossedProducts/BranchPointCharacter/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L496) at line 496
+## Statement of `sc_weight`
 
-~~~lean
-theorem sc_main : SC_Cut p := by
-~~~
+In this directory, [WeightOfLifts.Main](Main.lean#L382) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hG} : \mathsf{GalHyp} \thinspace p \thinspace \mathsf{H0} \thinspace F \thinspace \rho )$
+
+- $\lbrace d : F \rbrace$
+
+- $( \mathsf{hd} : d \in \mathbf{N1} \thinspace p \thinspace \rho )$
+
+- $( \mathsf{hd1} : d \ne 1 )$
+
+Here $\mathbf{N1}$ denotes `GaloisEigenclassElements`.
+
+The conclusion is
+
+$$
+\exists w : \mathbb{Z} , \forall c , d \in \mathsf{Cyc} \thinspace c \to \mathsf{WtC} \thinspace p \thinspace \rho \thinspace c \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_weight
+    (hG : GalHyp p H0 F ρ)
+    {d : F}
+    (hd : d ∈ GaloisEigenclassElements p ρ)
+    (hd1 : d ≠ 1) :
+    ∃ w : ℤ, ∀ c, d ∈ Cyc c → WtC p ρ c w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightOrthogonality"]
+    m1["WeightOfLifts.Main"]
+    m2["Basic"]
+    m3["GaloisInvarianceOfWeight"]
+    m4["BranchPoint<br/>Character.Main"]
+    m5["BranchPointSection.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformWeights.WeightOrthogonality](../../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) · [WeightOfLifts.Main](Main.lean) · [ProcyclicSubgroups.Basic](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProcyclicSubgroups/Basic.lean) · [UniformWeights.GaloisInvarianceOfWeight](../../ClosedSurfaceWeights/UniformWeights/GaloisInvarianceOfWeight.lean) · [BranchPointCharacter.Main](../../WeakMarkings/CrossedProducts/BranchPointCharacter/Main.lean) · [BranchPointSection.Main](../../NonsplitLocalTheorem/BranchPointSection/Main.lean)
 
 ## Files here
 
@@ -52,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [WeightOfLifts/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
 | NodalCurves | 1 | [WeightOfLifts/Main](Main.lean) → [KummerCocycle/CanonicalGenerator](../../NodalCurves/KummerCocycle/CanonicalGenerator.lean) |
 | NonsplitLocalTheorem | 1 | [WeightOfLifts/Main](Main.lean) → [BranchPointSection/Main](../../NonsplitLocalTheorem/BranchPointSection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

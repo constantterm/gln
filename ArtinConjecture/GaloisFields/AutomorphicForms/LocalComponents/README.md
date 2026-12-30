@@ -16,17 +16,50 @@ One exit from this directory is [InertSatakeParameters](InertSatakeParameters.le
 
 [LocalComponents/InertSatakeParameters](InertSatakeParameters.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertSatakeParameters.lean](InertSatakeParameters.lean#L8) at line 8
+## Statement of `piMul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertEigenvalueMatching.linkU2_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertEigenvalueMatching.LinkU2 := by
-~~~
+In this directory, [LocalComponents.Irreducibility](Irreducibility.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateDual.lean](ConjugateDual.lean#L5) at line 5
+- $( g \thinspace h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace x . K )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.ConjDualFormExistence.starLocB2_holds : ArtinGalois.AutomorphicHeckeAnalysis.ConjDualFormExistence.StarLocB2 := by
-~~~
+- $( v : \sigma . V )$
+
+The conclusion is
+
+$$
+\sigma . \pi \thinspace ( g \cdot h ) \thinspace v = \sigma . \pi \thinspace g \thinspace ( \sigma . \pi \thinspace h \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piMul
+    (g h : GL (Fin n) x.K)
+    (v : σ.V) :
+    σ.π (g * h) v = σ.π g (σ.π h v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Irreducibility"]
+    m2["LocalIrreducibility"]
+    m3["AdelicModelRestriction"]
+    m4["LevelConjugation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Occurrence.Basic](../../Statements/Occurrence/Basic.lean) · [LocalComponents.Irreducibility](Irreducibility.lean) · [MiddleDegreeIrreducibility.LocalIrreducibility](../../HeckeAlgebras/MiddleDegreeIrreducibility/LocalIrreducibility.lean) · [CochainDecomposition.AdelicModelRestriction](../CochainDecomposition/AdelicModelRestriction.lean) · [CompactEigenclasses.LevelConjugation](../CompactEigenclasses/LevelConjugation.lean)
 
 ## Files here
 
@@ -90,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 5 | [LocalComponents/Existence02](Existence02.lean) → [EpsilonFactors/FamilyPoint](../../LFunctions/EpsilonFactors/FamilyPoint.lean) |
 | Families | 4 | [LocalComponents/Existence02](Existence02.lean) → [EigenvalueIntegrality/Main](../../Families/EigenvalueIntegrality/Main.lean) |
 | TraceFormula | 3 | [LocalComponents/EigenPartStabilisers](EigenPartStabilisers.lean) → [TranslationKernel/SatakeSeparation](../../TraceFormula/TranslationKernel/SatakeSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

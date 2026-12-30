@@ -16,11 +16,49 @@ One exit from this directory is [Shtukas](Shtukas.lean), imported by [AllRanks/L
 
 [Defs/Shtukas](Shtukas.lean) → [Limit/Main](../Limit/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Shtukas.lean](Shtukas.lean#L27) at line 27
+## Statement of `fieldBasisSign_eq`
 
-~~~lean
-structure Shtukas where
-~~~
+In a related module on the import path, [RestrictionOfScalars.Defs](../RestrictionOfScalars/Defs.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a )$
+
+The conclusion is
+
+$$
+\mathsf{fieldBasisSign} \thinspace n \thinspace a = 1 \lor \mathsf{fieldBasisSign} \thinspace n \thinspace a = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fieldBasisSign_eq
+    (a) :
+    fieldBasisSign n a = 1 ∨ fieldBasisSign n a = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionOf<br/>Scalars.Defs"]
+    m1["Shtukas"]
+    m2["Toric.Defs"]
+    m3["Chain.Defs"]
+    m4["Main"]
+    m5["ShtukaNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RestrictionOfScalars.Defs](../RestrictionOfScalars/Defs.lean) · [Defs.Shtukas](Shtukas.lean) · [Toric.Defs](../Toric/Defs.lean) · [Chain.Defs](../Chain/Defs.lean) · [Limit.Main](../Limit/Main.lean) · [HodgeSign.ShtukaNumbers](../HodgeSign/ShtukaNumbers.lean)
 
 ## Files here
 
@@ -51,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModeratePlaces | 1 | [Defs/Shtukas](Shtukas.lean) → [ModeratePlaces/ShtukaField](../ModeratePlaces/ShtukaField.lean) |
 | TensorProducts | 1 | [Defs/Shtukas](Shtukas.lean) → [FibreProduct/Defs](../../TensorProducts/FibreProduct/Defs.lean) |
 | VarietyProperties | 1 | [Defs/Shtukas](Shtukas.lean) → [VarietyProperties/Positivity](../VarietyProperties/Positivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

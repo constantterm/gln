@@ -16,17 +16,49 @@ One exit from this directory is [Parts](Parts.lean), imported by [ProPReciprocit
 
 [Prime/Parts](Parts.lean) → [Count/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Parts.lean](Parts.lean#L136) at line 136
+## Statement of `compress_apply`
 
-~~~lean
-theorem independentOfPrime_of_core : IndependentOfPrime :=
-~~~
+In this directory, [Prime.Parts](Parts.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MumfordTate.lean](MumfordTate.lean#L56) at line 56
+- $( X : \mathsf{Mat} \thinspace ( g + g ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem IsAction.specialises_pair (core : MumfordTateTateForms.CoreGen) {Ω Ω' : Mat g ℂ} {ρ ρ'} (h : IsAction Ω ρ)
-~~~
+The conclusion is
+
+$$
+\mathsf{compress} \thinspace R \thinspace X = R . \mathsf{proj} \cdot X \cdot R . \mathsf{incl}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem compress_apply
+    (X : Mat (g + g) ℂ) :
+    compress R X = R.proj * X * R.incl
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MumfordTate"]
+    m1["Parts"]
+    m2["Reduction"]
+    m3["Conjugates"]
+    m4["Main"]
+    m5["IndependenceOfEll"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Prime.MumfordTate](MumfordTate.lean) · [Prime.Parts](Parts.lean) · [Count.Reduction](../Reduction.lean) · [Varieties.Conjugates](../../Family/Varieties/Conjugates.lean) · [Count.Main](../Main.lean) · [TateModule.IndependenceOfEll](../../PrimeTwo/TateModule/IndependenceOfEll.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Prime/Parts](Parts.lean) → [Count/Main](../Main.lean) |
 | PrimeTwo | 1 | [Prime/Parts](Parts.lean) → [TateModule/IndependenceOfEll](../../PrimeTwo/TateModule/IndependenceOfEll.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

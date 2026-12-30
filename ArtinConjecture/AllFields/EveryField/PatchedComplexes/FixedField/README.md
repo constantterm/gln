@@ -16,17 +16,49 @@ One exit from this directory is [LiftFromStages](LiftFromStages.lean), imported 
 
 [FixedField/LiftFromStages](LiftFromStages.lean) → [PatchedComplexes/FixedField](../FixedField.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LiftFromStages.lean](LiftFromStages.lean#L116) at line 116
+## Statement of `mem_wild`
 
-~~~lean
-theorem ok_of_small_of_isDeep {y : Datum N A S} (h : y.Small) (dp : S.IsDeep) (m : ¬ IsUnit (p : A)) : y.st.Ok := by
-~~~
+In this directory, [FixedField.Transport](Transport.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L263) at line 263
+- $( w )$
 
-~~~lean
-theorem isChart : ∀ᶠ i : StageIndex₂ in StageUltrafilter₃, IsChart p (fun v : Tame S => D.gen v i.2) (y.at_ i).poly (nilradical _) := Pat.eventually_stageUltrafilter_iff.2 <| .of_forall fun j => by
-~~~
+The conclusion is
+
+$$
+g \thinspace w \in \mathsf{wild} \thinspace p \thinspace L \leftrightarrow w \in \mathsf{wild} \thinspace p \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wild
+    (w) :
+    g w ∈ wild p L ↔ w ∈ wild p K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stage"]
+    m1["Transport"]
+    m2["FixedFieldDefs"]
+    m3["Basic"]
+    m4["ChoiceOfPrimes"]
+    m5["Comparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrdinaryChains.Stage](../../../Complexes/OrdinaryChains/Stage.lean) · [FixedField.Transport](Transport.lean) · [PatchedComplexes.FixedFieldDefs](../FixedFieldDefs.lean) · [FixedField.Basic](Basic.lean) · [FixedField.ChoiceOfPrimes](ChoiceOfPrimes.lean) · [StageComplexes.Comparison](../../../../AllFieldsProofs/EveryField/Automorphy/StageComplexes/Comparison.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Operators | 2 | [FixedField/FixedLevelCharacters](FixedLevelCharacters.lean) → [EulerCycles/ArtinMap](../../Operators/EulerCycles/ArtinMap.lean) |
 | Analysis | 1 | [FixedField/Basic](Basic.lean) → [BoundedChains/Retraction](../../Analysis/MatrixCoefficients/BoundedChains/Retraction.lean) |
 | BlockStep | 1 | [FixedField/LiftFromStages](LiftFromStages.lean) → [BlockStep/PolarLetter](../../BlockStep/PolarLetter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

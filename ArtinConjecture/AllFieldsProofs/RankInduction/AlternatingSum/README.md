@@ -16,11 +16,53 @@ One exit from this directory is [Sums](Sums.lean), imported by [EveryField/RankI
 
 [AlternatingSum/Sums](Sums.lean) → [RankInduction/Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sums.lean](Sums.lean#L125) at line 125
+## Statement of `zero_mem_glue`
 
-~~~lean
-theorem add' [Mul G] (T T' : G → R) (m : ℕ) (g : Fin m → G) : frobSum (T + T') m g =
-~~~
+In this directory, [AlternatingSum.Sums](Sums.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( b : \mathsf{Bool} )$
+
+- $( J : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace m ) )$
+
+The conclusion is
+
+$$
+( 0 : \mathsf{Fin} \thinspace ( m + 1 ) ) \in \mathsf{glue} \thinspace ( b , J ) \leftrightarrow b = \mathsf{true}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_mem_glue
+    {m : ℕ}
+    (b : Bool)
+    (J : Finset (Fin m)) :
+    (0 : Fin (m + 1)) ∈ glue (b, J) ↔ b = true
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionDefs"]
+    m1["Sums"]
+    m2["Pseudocharacters"]
+    m3["Levels"]
+    m4["GaloisDerivations"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RankInduction.InductionDefs](../../../AllFields/EveryField/RankInduction/InductionDefs.lean) · [AlternatingSum.Sums](Sums.lean) · [RankInduction.Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) · [RankInduction.Levels](../../../AllFields/EveryField/RankInduction/Levels.lean) · [RankInduction.GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [AlternatingSum/Sums](Sums.lean) → [RankInduction/Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

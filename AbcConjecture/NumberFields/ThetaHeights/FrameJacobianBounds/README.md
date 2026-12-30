@@ -16,17 +16,52 @@ One exit from this directory is [LowerBound](LowerBound.lean), imported by [Thet
 
 [FrameJacobianBounds/LowerBound](LowerBound.lean) → [ThetaCone/CodimensionTwo](../ThetaCone/CodimensionTwo.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowerBound.lean](LowerBound.lean#L172) at line 172
+## Statement of `monomialWeight_pair`
 
-~~~lean
-theorem exists_exp_le_norm_frameJacobian (g : ℕ) {c : ℝ} (hc : 0 < c) :
-~~~
+In this directory, [FrameJacobianBounds.LowerBound](LowerBound.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L14) at line 14
+- $( a \thinspace b : \mathsf{Fin} \thinspace g )$
 
-~~~lean
-def ThetaReduction : Prop :=
-~~~
+- $( u : \mathsf{Fin} \thinspace g \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{monomialWeight} \thinspace \lbrace a , b \rbrace \thinspace u = ( u \thinspace a : \mathbb{C} ) \cdot u \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma monomialWeight_pair
+    (a b : Fin g)
+    (u : Fin g → ℝ) :
+    monomialWeight {a, b} u = (u a : ℂ) * u b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivatives"]
+    m1["LowerBound"]
+    m2["GoodLevel"]
+    m3["Defs"]
+    m4["Inequality"]
+    m5["CodimensionTwo"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSeries.Derivatives](../ThetaSeries/Derivatives.lean) · [FrameJacobianBounds.LowerBound](LowerBound.lean) · [Level.GoodLevel](../Level/GoodLevel.lean) · [Level.Defs](../Level/Defs.lean) · [FrameJacobianBounds.Inequality](Inequality.lean) · [ThetaCone.CodimensionTwo](../ThetaCone/CodimensionTwo.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaForms | 2 | [FrameJacobianBounds/Hypotheses](Hypotheses.lean) → [ThetaForms/Statements](../ThetaForms/Statements.lean) |
 | ThetaRing | 2 | [FrameJacobianBounds/TransversalUpperBound](TransversalUpperBound.lean) → [Fiber/Proper](../ThetaRing/Fiber/Proper.lean) |
 | ThetaCone | 1 | [FrameJacobianBounds/LowerBound](LowerBound.lean) → [ThetaCone/CodimensionTwo](../ThetaCone/CodimensionTwo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

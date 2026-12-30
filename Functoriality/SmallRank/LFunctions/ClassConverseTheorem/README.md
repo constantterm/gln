@@ -16,17 +16,52 @@ One exit from this directory is [CommonSubquotient](CommonSubquotient.lean), imp
 
 [ClassConverseTheorem/CommonSubquotient](CommonSubquotient.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonSubquotient.lean](CommonSubquotient.lean#L471) at line 471
+## Statement of `Pkg.mem`
 
-~~~lean
-theorem exists_unlinked_segments_abs_centre_lt_half (E : RankinSelbergTheory.FiniteSegmentExponentBound) {k : CharactersWithLocalConditions.Fld} [NumberField k] {n : ℕ} (π : Cusp k (Fin n)) (v : Automor…
-~~~
+In this directory, [ClassConverseTheorem.SegmentMultiplicativity](SegmentMultiplicativity.lean#L454) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SegmentMultiplicativity.lean](SegmentMultiplicativity.lean#L661) at line 661
+- $( p : \mathsf{Pkg} \thinspace \psi \thinspace D \thinspace n )$
 
-~~~lean
-theorem nice_add_converseDatum [IsCMField k] (EF : BaseChangeAndInduction.EpsFin) {m : ℕ} {T : AutomorphicTensorProduct.Types k (2 * m + 1)} {l : AutomorphicTensorProduct.ArithProgressionWeights k}
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+\exists a \in D , \exists q \in p . \mathsf{Ms} \thinspace a , p . c \thinspace i = \mathsf{cv2} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pkg.mem
+    (p : Pkg ψ D n)
+    (i) :
+    ∃ a ∈ D, ∃ q ∈ p.Ms a, p.c i = cv2 q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonSubquotient"]
+    m1["SegmentMultiplicativity"]
+    m2["ClassConverse<br/>Theorem.Statement"]
+    m3["Segments"]
+    m4["LocalPadding"]
+    m5["Ramanujan.Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassConverseTheorem.CommonSubquotient](CommonSubquotient.lean) · [ClassConverseTheorem.SegmentMultiplicativity](SegmentMultiplicativity.lean) · [ClassConverseTheorem.Statement](Statement.lean) · [IwahoriSegments.Segments](../../PadicGroups/IwahoriSegments/Segments.lean) · [ClassConverseTheorem.LocalPadding](LocalPadding.lean) · [Ramanujan.Statement](../../AutomorphicForms/Ramanujan/Statement.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankinSelbergData | 2 | [ClassConverseTheorem/CommonSubquotient](CommonSubquotient.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../RankinSelbergData/NonvanishingRightOfHalf.lean) |
 | ArtinConjecture | 1 | [ClassConverseTheorem/CommonSubquotient](CommonSubquotient.lean) → [TorusSupport/CharacterExponents](../../../../ArtinConjecture/GaloisFields/PadicGroups/TorusSupport/CharacterExponents.lean) |
 | LandauSiegelZeros | 1 | [ClassConverseTheorem/LocalPadding](LocalPadding.lean) → [LandauSiegelZeros/GammaFactorShape](../LandauSiegelZeros/GammaFactorShape.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

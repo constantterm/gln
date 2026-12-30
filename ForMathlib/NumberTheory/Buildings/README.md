@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Spl
 
 [Buildings/Defs](Defs.lean) → [SplitGroups/Defs](../SplitGroups/Defs.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L174) at line 174
+## Statement of `Lattice.exists_ofBasis`
 
-~~~lean
-@[simp] theorem smul_apply (g : V ≃ₗ[K] V) (x : UltraNorm K V) (v : V) :
-~~~
+In this directory, [Buildings.Gauge](Gauge.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorems.lean](Theorems.lean#L106) at line 106
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem exists_ultraNorm_of_face (hR : (NormedField.valuation (K := K)).Integers R)
-~~~
+- $( b_{0} : \mathsf{Basis} \thinspace \iota \thinspace K \thinspace V )$
+
+- $( L : \mathsf{Lattice} \thinspace R \thinspace K \thinspace V )$
+
+The conclusion is
+
+$$
+\exists b : \mathsf{Basis} \thinspace \iota \thinspace K \thinspace V , \mathsf{ofBasis} \thinspace R \thinspace b = L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lattice.exists_ofBasis
+    [Finite ι]
+    (b₀ : Basis ι K V)
+    (L : Lattice R K V) :
+    ∃ b : Basis ι K V, ofBasis R b = L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orthogonal"]
+    m1["Gauge"]
+    m2["Decomposition"]
+    m3["Faces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Buildings.Orthogonal](Orthogonal.lean) · [Buildings.Gauge](Gauge.lean) · [Buildings.Decomposition](Decomposition.lean) · [Buildings.Faces](Faces.lean)
 
 ## Subdirectories
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SphericalFunctions | 1 | [Buildings/Theorems](Theorems.lean) → [SphericalFunctions/Cartan](../SphericalFunctions/Cartan.lean) |
 | SplitGroups | 1 | [Buildings/Defs](Defs.lean) → [SplitGroups/Defs](../SplitGroups/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [CoefficientMap](CoefficientMap.lean), imported 
 
 [TiltChordComparison/CoefficientMap](CoefficientMap.lean) → [LegendreLift/Main](../../EllipticCurves/LegendreLift/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientMap.lean](CoefficientMap.lean#L9) at line 9
+## Statement of `exists_integer_eq_of_mem_integerSubring`
 
-~~~lean
-theorem tiltSeriesChordHypotheses_holds : TiltSeriesChordHypotheses₂ := by
-~~~
+In this directory, [TiltChordComparison.NormOne](NormOne.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( b : \mathbf{N1} \thinspace l \thinspace \Omega \thinspace \kappa )$
 
-~~~lean
-theorem tiltCoverMapIsPullback_of_chordMap (hP : ChordMapOnCovers) (hN1 : N1) (hN2 : N2) (hG0 : G0) (hL0 : L0) (hL2 : L2) (hG1 : G1)
-~~~
+- $\lbrace c : \mathbb{C} \mathbf{N2} [ l ] \rbrace$
+
+$$
+( \mathsf{hc} : c \in \mathsf{IntegerSubring}_{3} \thinspace k )
+$$
+
+Here $\mathbf{N1}$ denotes `ConstantFieldWithResidueMap`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists d : b . O , b . j \thinspace ( d : \Omega ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_integer_eq_of_mem_integerSubring
+    (b : ConstantFieldWithResidueMap l Ω κ)
+    {c : ℂ_[l]}
+    (hc : c ∈ IntegerSubring₃ k) :
+    ∃ d : b.O, b.j (d : Ω) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralCoefficients"]
+    m1["NormOne"]
+    m2["NormBound"]
+    m3["NonconstantLift"]
+    m4["CoefficientMap"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TiltChordComparison.IntegralCoefficients](IntegralCoefficients.lean) · [TiltChordComparison.NormOne](NormOne.lean) · [TiltChordComparison.NormBound](NormBound.lean) · [ChordDivisor.NonconstantLift](../ChordDivisor/NonconstantLift.lean) · [TiltChordComparison.CoefficientMap](CoefficientMap.lean)
 
 ## Files here
 
@@ -75,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ChordDivisor | 3 | [TiltChordComparison/CoefficientSums](CoefficientSums.lean) → [ChordDivisor/NonconstantLift](../ChordDivisor/NonconstantLift.lean) |
 | EllipticCurves | 2 | [TiltChordComparison/CoefficientMap](CoefficientMap.lean) → [LegendreLift/Main](../../EllipticCurves/LegendreLift/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

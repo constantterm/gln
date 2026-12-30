@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ProjectionFormula/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_tensor_matrices_of_isTensor`
 
-~~~lean
-theorem ArtinGalois.EN.nOpsProj_holds : ArtinGalois.EN.NOpsProj := by
-~~~
+In this directory, [ProjectionFormula.TensorLinearAlgebra](TensorLinearAlgebra.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePlaces.lean](FinitePlaces.lean#L101) at line 101
+- $( h : V . \mathbf{N1} \thinspace V^{\prime} \thinspace U )$
 
-~~~lean
-theorem ind_fin (hS : LocalCorrespondence.LocalDataNonempty) {φ : Fam F} {ψ : Fam K} {η : Fam M} (h1 : Ind η ψ) (h0 : Ind ψ φ) (v : RamanujanSelberg.Pl F)
-~~~
+Here $\mathbf{N1}$ denotes `IsTensorProductWD`.
+
+The conclusion is
+
+$$
+l = n \cdot m \land \exists T \thinspace S , \mathsf{TM} \thinspace V \thinspace V^{\prime} \thinspace U \thinspace T \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tensor_matrices_of_isTensor
+    (h : V.IsTensorProductWD V' U) :
+    l = n * m ∧ ∃ T S, TM V V' U T S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["TensorLinearAlgebra"]
+    m2["RestrictionInduction"]
+    m3["SumOfTwists"]
+    m4["SemisimpleDiagonalisable"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [ProjectionFormula.TensorLinearAlgebra](TensorLinearAlgebra.lean) · [ProjectionFormula.RestrictionInduction](RestrictionInduction.lean) · [EpsilonFactors.SumOfTwists](../../LFunctions/EpsilonFactors/SumOfTwists.lean) · [FamilyEulerProduct.SemisimpleDiagonalisable](../../LFunctions/FamilyEulerProduct/SemisimpleDiagonalisable.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ProjectionFormula/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | LocalFields | 1 | [ProjectionFormula/FinitePlaces](FinitePlaces.lean) → [Extensions/MiddleField](../../LocalFields/Extensions/MiddleField.lean) |
 | RankOneDeterminant | 1 | [ProjectionFormula/FinitePlaces](FinitePlaces.lean) → [RankOneDeterminant/DeterminantOfSum](../RankOneDeterminant/DeterminantOfSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

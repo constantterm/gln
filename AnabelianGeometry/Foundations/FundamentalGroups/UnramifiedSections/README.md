@@ -16,17 +16,49 @@ One exit from this directory is [PointMinusOne](PointMinusOne.lean), imported by
 
 [UnramifiedSections/PointMinusOne](PointMinusOne.lean) → [TraceFunctions/FrobeniusSquares](../../Statements/TraceFunctions/FrobeniusSquares.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointMinusOne.lean](PointMinusOne.lean#L17) at line 17
+## Type of `pl`
 
-~~~lean
-structure Lc (E : PruferCharEmbedding l) (U : TripodTowerAut l → NodeMatrixFamily l 3) (s : ProLSectionHom l W₀) (k : FinitePadicSubfield l) (P : Pc ι) (s₀ : Au l → TripodTowerAut l) (Y : NodeMatrixFami…
-~~~
+In a related module on the import path, [ArtinSchreierPicard.Part01](../../Statements/ArtinSchreierPicard/Part01.lean#L30) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( x : \mathsf{PruferNode} \thinspace l \thinspace 2 )$
 
-~~~lean
-structure Sk (U : TripodTowerAut l → NodeMatrixFamily l 3) (W₀ : Subgroup AbsoluteGaloisGroupRat₃) (S : Set (ValuationSubring ℚ)) (s : AbsoluteGaloisGroupRat₃ → TripodTowerAut l) : Prop where
-~~~
+The result has type
+
+$$
+\mathsf{PruferNode} \thinspace l \thinspace 3
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def pl
+    (x : PruferNode l 2) :
+    PruferNode l 3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["MainStatement"]
+    m2["PointMinusOne"]
+    m3["Defs"]
+    m4["Part05"]
+    m5["FrobeniusSquares"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[ArtinSchreierPicard.Part01](../../Statements/ArtinSchreierPicard/Part01.lean) · [HodgeTate.MainStatement](../../PadicHodgeTheory/HodgeTate/MainStatement.lean) · [UnramifiedSections.PointMinusOne](PointMinusOne.lean) · [UnramifiedSections.Defs](Defs.lean) · [ArtinSchreierPicard.Part05](../../Statements/ArtinSchreierPicard/Part05.lean) · [TraceFunctions.FrobeniusSquares](../../Statements/TraceFunctions/FrobeniusSquares.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [UnramifiedSections/PointMinusOne](PointMinusOne.lean) → [TraceFunctions/FrobeniusSquares](../../Statements/TraceFunctions/FrobeniusSquares.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

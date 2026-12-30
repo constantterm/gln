@@ -16,11 +16,59 @@ One exit from this directory is [ShortVectorInBox](ShortVectorInBox.lean), impor
 
 [PadicSpan/ShortVectorInBox](ShortVectorInBox.lean) → [HodgeTensors/HodgeFormCriterion](../../Motives/HodgeTensors/HodgeFormCriterion.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ShortVectorInBox.lean](ShortVectorInBox.lean#L114) at line 114
+## Statement of `finrank_padicSpan`
 
-~~~lean
-theorem finrank_padicSpan {J : Type} [Fintype J] (l : ℕ) [Fact l.Prime] (W : Submodule ℚ (J → ℚ)) :
-~~~
+In this directory, [PadicSpan.ShortVectorInBox](ShortVectorInBox.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace J : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Fintype} \thinspace J ]$
+
+- $( l : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $( W : \mathsf{Submodule} \thinspace \mathbb{Q} \thinspace ( J \to \mathbb{Q} ) )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \mathbf{N1} [ l ] \thinspace ( \mathsf{padicSpan} \thinspace W \thinspace l ) = \mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_padicSpan
+    {J : Type}
+    [Fintype J]
+    (l : ℕ)
+    [Fact l.Prime]
+    (W : Submodule ℚ (J → ℚ)) :
+    Module.finrank ℚ_[l] (padicSpan W l) = Module.finrank ℚ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ShortVectorInBox"]
+    m2["HodgeFormCriterion"]
+    m3["PadicLimit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaSystems.Defs](../../AbelianVarieties/ThetaSystems/Defs.lean) · [PadicSpan.ShortVectorInBox](ShortVectorInBox.lean) · [HodgeTensors.HodgeFormCriterion](../../Motives/HodgeTensors/HodgeFormCriterion.lean) · [TateForms.PadicLimit](../../GaloisRepresentations/TateForms/PadicLimit.lean)
 
 ## Files here
 
@@ -46,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [PadicSpan/ShortVectorInBox](ShortVectorInBox.lean) → [TateForms/PadicLimit](../../GaloisRepresentations/TateForms/PadicLimit.lean) |
 | Motives | 1 | [PadicSpan/ShortVectorInBox](ShortVectorInBox.lean) → [HodgeTensors/HodgeFormCriterion](../../Motives/HodgeTensors/HodgeFormCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [PrincipalDivisorDegree](PrincipalDivisorDegree.
 
 [SClassGroup/PrincipalDivisorDegree](PrincipalDivisorDegree.lean) → [HyperellipticInvolution/GenusTwo](../HyperellipticInvolution/GenusTwo.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalDivisorDegree.lean](PrincipalDivisorDegree.lean#L18) at line 18
+## Statement of `divisor_deg_add₁₅`
 
-~~~lean
-theorem deg_nonpos_of_isDivOf (hF : IsFunField ka K) {f : K} (hf0 : f ≠ 0) {Df : HDiv ka K}
-~~~
+In this directory, [SClassGroup.RiemannRochUpperBound](RiemannRochUpperBound.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finite.lean](Finite.lean#L21) at line 21
+- $( A \thinspace B : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem finite_sClassGroup [Finite ka] (hF : IsFunField ka K) (S : Set (ValuationSubring K))
-~~~
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( A + B ) = \mathsf{HDiv} . \mathsf{deg} \thinspace A + \mathsf{HDiv} . \mathsf{deg} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_add₁₅
+    (A B : HDiv ka K) :
+    HDiv.deg (A + B) = HDiv.deg A + HDiv.deg B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochZeroDivisor"]
+    m1["RiemannRochUpperBound"]
+    m2["RiemannRochAddPlace"]
+    m3["Main"]
+    m4["PrincipalDivisorDegree"]
+    m5["Divisors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SClassGroup.RiemannRochZeroDivisor](RiemannRochZeroDivisor.lean) · [SClassGroup.RiemannRochUpperBound](RiemannRochUpperBound.lean) · [SClassGroup.RiemannRochAddPlace](RiemannRochAddPlace.lean) · [Genus.Main](../../FunctionFields/Genus/Main.lean) · [SClassGroup.PrincipalDivisorDegree](PrincipalDivisorDegree.lean) · [FrobeniusDifferenceZeros.Divisors](../FrobeniusDifferenceZeros/Divisors.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldPlaces | 3 | [SClassGroup/Finite](Finite.lean) → [FunctionFieldPlaces/PrincipalDegreeZero](../FunctionFieldPlaces/PrincipalDegreeZero.lean) |
 | FundamentalGroups | 3 | [SClassGroup/PrincipalDivisorDegree](PrincipalDivisorDegree.lean) → [MultiplicityOneTower/GroupProperties](../../FundamentalGroups/MultiplicityOneTower/GroupProperties.lean) |
 | ClassFieldTheory | 2 | [SClassGroup/PrincipalDivisorDegree](PrincipalDivisorDegree.lean) → [Reciprocity/PrincipalDivisorDegree](../../ClassFieldTheory/Reciprocity/PrincipalDivisorDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

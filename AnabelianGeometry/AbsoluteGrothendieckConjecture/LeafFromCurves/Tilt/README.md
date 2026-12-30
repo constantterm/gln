@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Tilt/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `s0_eq_zero`
 
-~~~lean
-theorem tiltExistence_holds (p : ℕ) [Fact p.Prime] : TiltExistence p := by
-~~~
+In this directory, [Tilt.Untilt](Untilt.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L61) at line 61
+- $\lbrace x : \mathbf{N1} \thinspace p \thinspace K \rbrace$
 
-~~~lean
-theorem sum_teichmuller_pow_dvd_of_tiltTheta_eq_zero (x : WittVectorUnitBall p (tiltFractionField₂ p K)) (hx : tiltTheta p K x = 0) :
-~~~
+Here $\mathbf{N1}$ denotes `unitBallPreTilt`.
+
+The conclusion is
+
+$$
+\mathsf{untiltToField} \thinspace p \thinspace K \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s0_eq_zero
+    {x : unitBallPreTilt p K} :
+    untiltToField p K x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveStatements"]
+    m1["Untilt"]
+    m2["RootSystemTilts"]
+    m3["FractionField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeafFromCurves.CurveStatements](../CurveStatements.lean) · [Tilt.Untilt](Untilt.lean) · [FontaineTheta.RootSystemTilts](../../GaussFields/FontaineTheta/RootSystemTilts.lean) · [Tilt.FractionField](FractionField.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Tilt/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Parameters/AtEll/Decomposition](Parameters/AtEl
 
 [AtEll/Decomposition](Parameters/AtEll/Decomposition.lean) → [SenTheory/Main](../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Parameters/AtEll/Decomposition.lean](Parameters/AtEll/Decomposition.lean#L114) at line 114
+## Statement of `res_eq_one`
 
-~~~lean
-theorem isWeil {φ : 𝔓.group} (h : HasDegree j φ) : IsWeil j (E.lift φ) := fun f pos ζ root => by
-~~~
+In this directory, [Local.Level](Level.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Periods/PeriodRing.lean](Periods/PeriodRing.lean#L261) at line 261
+- $\lbrace g : \mathsf{Gal} ( \Omega / \mathbb{Q} ) \rbrace$
 
-~~~lean
-@[simp] theorem cyclo_restrict [IsAlgClosed Ω] (g : GalK ℚ_[ℓ]) : cyclo ℓ (restrict e g) = cyclo ℓ g := by
-~~~
+The conclusion is
+
+$$
+N . \mathsf{res} \thinspace g = 1 \leftrightarrow g \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_eq_one
+    {g : Gal(Ω/ℚ)} :
+    N.res g = 1 ↔ g ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteFrobenius"]
+    m1["Level"]
+    m2["Degree"]
+    m3["CompactGroups"]
+    m4["DeRhamExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Primes.AbsoluteFrobenius](../Primes/AbsoluteFrobenius.lean) · [Local.Level](Level.lean) · [WeilGroups.Degree](WeilGroups/Degree.lean) · [Towers.CompactGroups](Towers/CompactGroups.lean) · [Periods.DeRhamExtension](Periods/DeRhamExtension.lean)
 
 ## Subdirectories
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 12 | [Periods/PeriodRing](Periods/PeriodRing.lean) → [Global/DeRhamOfAdmissible](../../../PadicHodgeTheory/DeRham/Global/DeRhamOfAdmissible.lean) |
 | WittVectors | 8 | [Periods/PeriodRing](Periods/PeriodRing.lean) → [WittVectors/IdealsOverAlgebraicClosure](../WittVectors/IdealsOverAlgebraicClosure.lean) |
 | Results | 6 | [AtEll/Decomposition](Parameters/AtEll/Decomposition.lean) → [SenTheory/Main](../../../Results/AllFields/SenTheory/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

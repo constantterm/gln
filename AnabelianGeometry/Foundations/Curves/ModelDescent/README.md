@@ -16,17 +16,68 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ModelDescent/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `const_val`
 
-~~~lean
-theorem curveFormAuxiliaryA_of_derivation (hRa : PlaceDivisorFifthStatement) (hPv : PlaceDivisorSecondStatement) (hCf : CurveWithFormSecondClause) (hDe : DerivationStatement) (hDe2 : DerivationStatement…
-~~~
+In this directory, [ModelDescent.UniformizerCriterion](UniformizerCriterion.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPoint.lean](RationalPoint.lean#L25) at line 25
+- $\lbrace k \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem dnPt_of (hDe : DerivationStatement) (hDe2 : DerivationStatementTwo) (hCf : CurveWithFormSecondClause) (hPv : PlaceDivisorSecondStatement) : CurveDescentToBase.DnPt := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace \Omega ]$
+
+- $\lbrace C : \mathsf{Cv} \thinspace k \thinspace \Omega \rbrace$
+
+$$
+( W : C . \mathsf{CurvePlace}_{2} )
+$$
+
+- $( a : \Omega )$
+
+- $( h : W . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace a ) \lt 1 )$
+
+The conclusion is
+
+$$
+a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_val
+    {k Ω : Type}
+    [Field k]
+    [Field Ω]
+    [Algebra k Ω]
+    {C : Cv k Ω}
+    (W : C.CurvePlace₂)
+    (a : Ω)
+    (h : W.1.valuation (algebraMap Ω C.F a) < 1) :
+    a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonGenericPoints"]
+    m1["UniformizerCriterion"]
+    m2["ZerosAndPoles"]
+    m3["RationalPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ModelDescent.NonGenericPoints](NonGenericPoints.lean) · [ModelDescent.UniformizerCriterion](UniformizerCriterion.lean) · [ConverseTheorem.ZerosAndPoles](../ConverseTheorem/ZerosAndPoles.lean) · [ModelDescent.RationalPoint](RationalPoint.lean)
 
 ## Files here
 
@@ -65,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ModelDescent/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Recurrence](Recurrence.lean), imported by [Galo
 
 [PowerSums/Recurrence](Recurrence.lean) → [Monodromy/Landau](../../GaloisRepresentations/Monodromy/Landau.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Recurrence.lean](Recurrence.lean#L3) at line 3
+## Statement of `newtonPowerSumsBoundRoots_holds`
 
-~~~lean
-theorem rec_holds : Rec := by
-~~~
+In this directory, [PowerSums.NewtonIdentities](NewtonIdentities.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [NewtonIdentities.lean](NewtonIdentities.lean#L34) at line 34
+Here $\mathbf{N1}$ denotes `NewtonPowerSumsBoundRoots`.
 
-~~~lean
-theorem newtonPowerSumsBoundRoots_holds : NewtonPowerSumsBoundRoots := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem newtonPowerSumsBoundRoots_holds :
+    NewtonPowerSumsBoundRoots
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactGroupWithDegree"]
+    m1["NewtonIdentities"]
+    m2["Part03"]
+    m3["Conjunctions"]
+    m4["CoefficientVanishing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnitRoot.CompactGroupWithDegree](../../Statements/UnitRoot/CompactGroupWithDegree.lean) · [PowerSums.NewtonIdentities](NewtonIdentities.lean) · [UnramifiedCorrespondence.Part03](../../Assembly/UnramifiedCorrespondence/Part03.lean) · [UnramifiedCorrespondence.Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) · [PowerSums.CoefficientVanishing](../../LinearAlgebra/PowerSums/CoefficientVanishing.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [PowerSums/NewtonIdentities](NewtonIdentities.lean) → [UnramifiedCorrespondence/Part03](../../Assembly/UnramifiedCorrespondence/Part03.lean) |
 | GaloisRepresentations | 1 | [PowerSums/Recurrence](Recurrence.lean) → [Monodromy/Landau](../../GaloisRepresentations/Monodromy/Landau.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

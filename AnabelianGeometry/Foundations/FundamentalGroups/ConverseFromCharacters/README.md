@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [Curves/ConverseT
 
 [ConverseFromCharacters/Defs](Defs.lean) → [ConverseTheorem/HeckeCharacters](../../Curves/ConverseTheorem/HeckeCharacters.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `mem_act`
 
-~~~lean
-def HasValueAtPlace₆ (u : ValuationSubring (HE.Cl K)) (a c : HE.Cl K) : Prop := u.valuation (a - c) < 1
-~~~
+In this directory, [ConverseFromCharacters.GaloisActionOnPlaces](GaloisActionOnPlaces.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L64) at line 64
+- $\lbrace s : \mathsf{HE} . \mathsf{GK} \thinspace K \rbrace$
 
-~~~lean
-theorem top_gm_isOpen {m : ℕ} (hm : 1 ≤ m) :
-~~~
+- $\lbrace u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \rbrace$
+
+- $\lbrace a : \mathsf{HE} . \mathsf{Cl} \thinspace K \rbrace$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+a \in \mathsf{HE} . \mathsf{act} \thinspace s \thinspace u \leftrightarrow s . \mathsf{symm} \thinspace a \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act
+    {s : HE.GK K}
+    {u : ValuationSubring (HE.Cl K)}
+    {a : HE.Cl K} :
+    a ∈ HE.act s u ↔ s.symm a ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerStatements"]
+    m1["GaloisActionOnPlaces"]
+    m2["AlgebraicClosure"]
+    m3["OpenSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConverseFromCharacters.KummerStatements](KummerStatements.lean) · [ConverseFromCharacters.GaloisActionOnPlaces](GaloisActionOnPlaces.lean) · [FrobeniusExistence.AlgebraicClosure](../../Valuations/FrobeniusExistence/AlgebraicClosure.lean) · [ConverseFromCharacters.OpenSubgroups](OpenSubgroups.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffineTower | 1 | [ConverseFromCharacters/OpenSubgroups](OpenSubgroups.lean) → [AffineTower/ArtinSystemsInertia](../AffineTower/ArtinSystemsInertia.lean) |
 | Curves | 1 | [ConverseFromCharacters/Defs](Defs.lean) → [ConverseTheorem/HeckeCharacters](../../Curves/ConverseTheorem/HeckeCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

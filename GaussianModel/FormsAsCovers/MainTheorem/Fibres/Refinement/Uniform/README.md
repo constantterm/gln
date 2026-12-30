@@ -16,17 +16,45 @@ One exit from this directory is [StrongNorm](StrongNorm.lean), imported by [Stro
 
 [Uniform/StrongNorm](StrongNorm.lean) → [Labels/SolutionBounds](../../../PiecesTheorem/StrongRank/Labels/SolutionBounds.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [StrongNorm.lean](StrongNorm.lean#L99) at line 99
+## Statement of `grows_all`
 
-~~~lean
-theorem exists_strong_all (k : Option (Fin 2)) (y : ℝ) {K : ℝ} (one : 1 ≤ K) : ∃ c ≥ 0, ∀ Q : Fin 2 → C.T.P → ℝ,
-~~~
+In this directory, [Uniform.StrongNorm](StrongNorm.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DensityDecay.lean](DensityDecay.lean#L22) at line 22
+- $( k \thinspace y \thinspace H )$
 
-~~~lean
-theorem hasSmallNormOnCover_all (family : Infinity.True.IsFamily pr) (rank : 2 ≤ frank n) (tame : Cusp.IsTame N φ) [count : ∀ v, Countable (𝒯 v)] {k : List ((P → Q) × ℂ)}
-~~~
+The conclusion is
+
+$$
+\mathsf{Grows} \thinspace ( C . \mathsf{allDensities} \thinspace a \thinspace k \thinspace y \thinspace H )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grows_all
+    (k y H) :
+    Grows (C.allDensities a k y H)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DensityDecay"]
+    m1["StrongNorm"]
+    m2["StrongNormOfDensities"]
+    m3["SolutionBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Uniform.DensityDecay](DensityDecay.lean) · [Uniform.StrongNorm](StrongNorm.lean) · [Norm.StrongNormOfDensities](../../../PiecesTheorem/Norm/StrongNormOfDensities.lean) · [Labels.SolutionBounds](../../../PiecesTheorem/StrongRank/Labels/SolutionBounds.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PiecesTheorem | 1 | [Uniform/StrongNorm](StrongNorm.lean) → [Labels/SolutionBounds](../../../PiecesTheorem/StrongRank/Labels/SolutionBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Zero
 
 [ExplicitFormula/Main](Main.lean) → [Zeros/Primes](../Primes.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Mollifiers.lean](Mollifiers.lean#L199) at line 199
+## Statement of `half_mul`
 
-~~~lean
-theorem of_mollifierFilter (a : IsOpenProfile A) (h : ∀ β, IsMollifier 𝓔 β → 𝓔.Fin (conv A β) ∧ 𝓔.E (conv A β) ≤ c) : 𝓔.Fin A ∧ 𝓔.E A ≤ c := by
-~~~
+In this directory, [ExplicitFormula.Mollifiers](Mollifiers.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Seminorm.lean](Seminorm.lean#L68) at line 68
+- $( y \thinspace z : Z )$
 
-~~~lean
-theorem N_conv (c : IsBdd C) (h : ∀ {f s}, IsSeminormBound 𝓔 f s → IsSeminormBound 𝓔 (conv f C) (r * s)) : N 𝓔 A (conv B C) ≤ r * N 𝓔 A B := by
-~~~
+The conclusion is
+
+$$
+\mathsf{half} \thinspace ( y \cdot z ) = \mathsf{half} \thinspace y \cdot \mathsf{half} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_mul
+    (y z : Z) :
+    half (y * z) = half y * half z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierTransform"]
+    m1["Mollifiers"]
+    m2["TameProfiles"]
+    m3["Seminorm"]
+    m4["TrigonometricPolynomials"]
+    m5["FiniteLoss"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HarmonicAnalysis.FourierTransform](../HarmonicAnalysis/FourierTransform.lean) · [ExplicitFormula.Mollifiers](Mollifiers.lean) · [Zeros.TameProfiles](../TameProfiles.lean) · [ExplicitFormula.Seminorm](Seminorm.lean) · [ExplicitFormula.TrigonometricPolynomials](TrigonometricPolynomials.lean) · [RiemannZeta.FiniteLoss](../RiemannZeta/FiniteLoss.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerProduct | 1 | [ExplicitFormula/Mollifiers](Mollifiers.lean) → [EulerProduct/ExplicitFormula](../EulerProduct/ExplicitFormula.lean) |
 | Primes.lean | 1 | [ExplicitFormula/Main](Main.lean) → [Zeros/Primes](../Primes.lean) |
 | RiemannZeta | 1 | [ExplicitFormula/Mollifiers](Mollifiers.lean) → [RiemannZeta/FiniteLoss](../RiemannZeta/FiniteLoss.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

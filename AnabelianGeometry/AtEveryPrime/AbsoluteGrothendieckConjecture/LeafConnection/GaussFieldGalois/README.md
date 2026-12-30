@@ -16,17 +16,50 @@ One exit from this directory is [GroupExistence](GroupExistence.lean), imported 
 
 [GaussFieldGalois/GroupExistence](GroupExistence.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GroupExistence.lean](GroupExistence.lean#L10) at line 10
+## Statement of `gl_gal_atEveryPrime`
 
-~~~lean
-theorem gl_gal_atEveryPrime (p : ℕ) [Fact p.Prime] : GaloisTheoryStatementAtEveryPrime p := by
-~~~
+In this directory, [GaussFieldGalois.GroupExistence](GroupExistence.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L46) at line 46
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem constantIndependentOfOpenSubgroup_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : ConstantIndependentOfOpenSubgroupAtEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `GaloisTheoryStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_gal_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    GaloisTheoryStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>LeafConnection.GaussFieldGalois.GroupExistence"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.GaussFieldGalois.GroupExistence"]
+    m2["AlmostInvariant<br/>Statements"]
+    m3["CoordinatesAndNorms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaussFieldGalois.GroupExistence](../../../../AbsoluteGrothendieckConjecture/LeafConnection/GaussFieldGalois/GroupExistence.lean) · [GaussFieldGalois.GroupExistence](GroupExistence.lean) · [LeafConnection.AlmostInvariantStatements](../AlmostInvariantStatements.lean) · [LeafConnection.CoordinatesAndNorms](../CoordinatesAndNorms.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CoordinatesAndNorms.lean | 2 | [GaussFieldGalois/GroupExistence](GroupExistence.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

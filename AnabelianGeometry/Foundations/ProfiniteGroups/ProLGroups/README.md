@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [ProLGroups/Defs](Defs.lean) → [SectionDatum/Pushforward](../../FundamentalGroups/SectionDatum/Pushforward.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L6) at line 6
+## Statement of `aug_of_sub_one`
 
-~~~lean
-def CgProL (l : ℕ) (G : Type) [Group G] [TopologicalSpace G] : Prop :=
-~~~
+In this directory, [ProLGroups.GroupAlgebraDifferences](GroupAlgebraDifferences.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L58) at line 58
+- $( q : Q )$
 
-~~~lean
-theorem eq_one_of_fixed_of_eigen {l : ℕ} {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-~~~
+The conclusion is
+
+$$
+\mathsf{aug} \thinspace ( \mathsf{of} \thinspace ( \mathsf{ZMod} \thinspace l ) \thinspace Q \thinspace q - 1 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_of_sub_one
+    (q : Q) :
+    aug (of (ZMod l) Q q - 1) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialIntersection"]
+    m1["GroupAlgebraDifferences"]
+    m2["FoxDerivativeDefs"]
+    m3["FoxDerivative"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLGroups.TrivialIntersection](TrivialIntersection.lean) · [ProLGroups.GroupAlgebraDifferences](GroupAlgebraDifferences.lean) · [ProLGroups.FoxDerivativeDefs](FoxDerivativeDefs.lean) · [ProLGroups.FoxDerivative](FoxDerivative.lean) · [Specialisation.Main](../../FundamentalGroups/Specialisation/Main.lean)
 
 ## Files here
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 6 | [ProLGroups/DatumProL](DatumProL.lean) → [FiniteLevels/FreeProLGroup](../../TraceFormula/FiniteLevels/FreeProLGroup.lean) |
 | StableSubgroups | 4 | [ProLGroups/FaithfulAction](FaithfulAction.lean) → [StableSubgroups/TopologicalGenerators](../StableSubgroups/TopologicalGenerators.lean) |
 | Statements | 4 | [ProLGroups/Defs](Defs.lean) → [MarkedLines/FiveMarkedPoints](../../Statements/MarkedLines/FiveMarkedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

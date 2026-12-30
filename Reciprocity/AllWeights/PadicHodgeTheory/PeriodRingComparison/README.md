@@ -16,17 +16,48 @@ One exit from this directory is [DeRham](DeRham.lean), imported by [PadicHodgeTh
 
 [PeriodRingComparison/DeRham](DeRham.lean) → [PeriodRingComparison/NumberFieldComparison](../../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/NumberFieldComparison.lean) → [PeriodRingComparison/Applications](../../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/Applications.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeRham.lean](DeRham.lean#L94) at line 94
+## Statement of `ball_eq_zero_of_prime_mul_eq_zero`
 
-~~~lean
-theorem _root_.ReciprocityAllWeights.LocalGlobalCompatibility.deRhamAgrees : DeRhamDefinitionsAgree := fun F _ _ ℓ _ r ρ cont => by
-~~~
+In this directory, [PeriodRingComparison.RingHomExtension](RingHomExtension.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompatibilityAtEll.lean](CompatibilityAtEll.lean#L49) at line 49
+- $( x : \mathsf{ball} \thinspace B )$
 
-~~~lean
-theorem fontaineLocalGlobalCompatibility_of (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : FontaineLocalGlobalCompatibility := by
-~~~
+- $( h : p \cdot x = 0 )$
+
+The conclusion is
+
+$$
+x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ball_eq_zero_of_prime_mul_eq_zero
+    (x : ball B)
+    (h : p * x = 0) :
+    x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["RingHomExtension"]
+    m2["Tilt"]
+    m3["FrobeniusFixedRingMaps"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PeriodRingComparison.RingHomExtension](RingHomExtension.lean) · [PeriodRingComparison.Tilt](Tilt.lean) · [LocalConstancy.FrobeniusFixedRingMaps](../LocalConstancy/FrobeniusFixedRingMaps.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRhamComparison | 5 | [PeriodRingComparison/ComparisonMaps](ComparisonMaps.lean) → [DeRhamComparison/BergerMonodromy](../DeRhamComparison/BergerMonodromy.lean) |
 | AutomorphicForms | 4 | [PeriodRingComparison/CompatibilityAtEll](CompatibilityAtEll.lean) → [AdmissibleFields/HypothesisClasses](../../AutomorphicForms/AdmissibleFields/HypothesisClasses.lean) |
 | Assembly | 2 | [PeriodRingComparison/CompatibilityAtEll](CompatibilityAtEll.lean) → [MainTheorems/ConditionalPeriodRings](../../Assembly/MainTheorems/ConditionalPeriodRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.
