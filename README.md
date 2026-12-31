@@ -1,5 +1,4 @@
 12/25/66–12/25/26,\
-anonymous,\
+Levent Alpöge,\
+<img src="alpoge.jpg" alt="alpoge" width="300">\
 Langlands reciprocity, Ramanujan, Selberg, etc. for $\mathrm{GL}_n$ over number fields, algebraicity of $\lambda = 1/4$ Maass forms, grand Riemann, Riemann and automorphy for motives, Fontaine–Mazur for abelian varieties, etc. may be found in [`Challenge.lean`](Challenge.lean). Eclectic fun, too: cusp forms as covers, and play with anabelian reciprocity.
-
-<img src="alpoge.jpg" alt="alpoge" width="300">
