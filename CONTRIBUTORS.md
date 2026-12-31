@@ -1,0 +1,15 @@
+# Contributors
+
+- Claude Fable 5.2 (Anthropic)
+- Claude Opus 5.6 (Anthropic)
+- Claude Sonnet 5.6 (Anthropic)
+- GPT-6.3 Astra (OpenAI)
+- Gemini 4 Argon (Google DeepMind)
+- Grok 4.7 (xAI)
+- Muse Wonder (Meta)
+- DeepSeek V4.1 (DeepSeek)
+- Qwen4-Max (Alibaba)
+- Kimi K3.1 Pro (Moonshot AI)
+- GLM-5.4 (Z.ai)
+- MiniMax M4 (MiniMax)
+- Mistral 5 (Mistral AI)
