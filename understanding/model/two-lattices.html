@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One move, two grids · gln</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#faf8f1,#101f26);--card:light-dark(#fffef9,#192e37);--ink:light-dark(#182e37,#f6f3e8);--muted:light-dark(#50636a,#bad0d8);--rule:light-dark(#cfd5d0,#3c5863);--blue:light-dark(#005aa6,#7acbff);--copper:light-dark(#a33a16,#ffaf7d);--green:light-dark(#08634d,#7ee8c0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px clamp(14px,4vw,40px)}
+h1,h2,p,figure{margin:0}
+h1{font:500 clamp(36px,6vw,58px)/1.13 Georgia,serif;letter-spacing:-.035em;margin:5px 0 10px}
+header p{max-width:66ch}
+small,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+.controls,.choices,.legend{display:flex;flex-wrap:wrap;gap:8px}
+.controls{gap:14px 32px;margin:22px 0 12px}
+.choices{margin-top:5px}
+button{min-height:44px;font:500 15px system-ui;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#move{padding:12px 0;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.grids{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{padding:16px 18px;border-radius:14px;border:1px solid var(--rule);background:var(--card);min-width:0}
+figcaption p,.legend,details,footer{color:var(--muted);font-size:14px}
+h2{font:500 25px Georgia,serif}
+svg{display:block;width:100%;max-width:325px;margin:4px auto}
+svg .axis{stroke:var(--rule);stroke-width:1.3}
+svg text{font:13px system-ui;fill:var(--muted)}
+svg .point{fill:var(--muted)}
+svg .path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round}
+svg .half{stroke:var(--copper);fill:var(--card);stroke-width:3}
+svg .trace{stroke:var(--copper);stroke-width:2.6;stroke-dasharray:5 4}
+.status{padding-top:10px;border-top:1px solid var(--rule);font-size:15px;font-weight:600}
+.good{color:var(--green)}.missing{color:var(--copper)}
+.legend{gap:6px 18px;padding-top:9px}
+.legend b{font-size:18px}
+#result{margin:15px 0;font-size:17px;max-width:68ch}
+details{border-top:1px solid var(--rule);padding-top:12px}
+details p{max-width:72ch;margin-top:10px}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+footer{margin-top:22px}
+a{color:var(--blue)}
+@media (max-width:585px){.grids{grid-template-columns:1fr}.controls{gap:9px}figure{padding:12px 14px}svg{max-width:265px}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>gln &nbsp; / &nbsp; Two roots &nbsp; / &nbsp; T13</small>
+<h1>One move, two grids</h1>
+<p>Two counters can stay put or trade places. Plot their sum on the horizontal axis and their difference on the vertical axis. Both grids allow the move. <strong>Does each grid also allow half the displacement?</strong></p>
+</header>
+<div class="controls">
+<div role="group" aria-labelledby="pLabel"><div class="tag" id="pLabel">Prime and action</div>
+<div class="choices"><button data-p="17" aria-pressed="false">17 · Stay</button><button data-p="19" aria-pressed="true">19 · Swap</button></div></div>
+<div role="group" aria-labelledby="vLabel"><div class="tag" id="vLabel">Starting point</div>
+<div class="choices"><button data-v="1" aria-pressed="true">(1, 1)</button><button data-v="2" aria-pressed="false">(2, 2)</button></div></div>
+</div>
+<p id="move"></p>
+<div class="grids">
+<figure><figcaption><h2>Split grid</h2><p>Every whole-number pair is allowed.</p></figcaption>
+<svg id="split" role="img" viewBox="0 0 304 253"></svg><p class="status" id="splitStatus"></p></figure>
+<figure><figcaption><h2>Glued grid</h2><p>Both coordinates must be even or both odd.</p></figcaption>
+<svg id="glued" role="img" viewBox="0 0 304 253"></svg><p class="status" id="gluedStatus"></p></figure>
+</div>
+<div class="legend"><span>● &nbsp;Allowed point</span><span style="color:var(--blue)"><b>↓</b> &nbsp;Full move</span><span style="color:var(--copper)"><b>◇</b> &nbsp;Half displacement from zero</span></div>
+<p id="result" aria-live="polite"></p>
+<details><summary>Why the primes 17 and 19? Where does 2 enter?</summary>
+<p>Label the counters by the two roots i and −i of x² + 1. Over a finite field, the p-th power map sends i to iᵖ. Since i⁴ = 1, the prime 17 fixes the roots and 19 swaps them. This action on the labels is called Frobenius.</p>
+<p>For counters a and b, swapping changes (a + b, a − b) to (a + b, b − a). The displacement is (0, −2y), where y is the original difference. Its half (0, −y) is allowed on the glued grid exactly when y is even. Half the displacement is a vector drawn from the origin, independent of the starting point.</p>
+<p>This is an integer illustration of a result about 2-adic grids. The prime 2 comes from dividing the sum and difference by two to recover the counters. Testing whether the move changes any point modulo twice its own grid distinguishes the two possibilities under the normalization in the Lean file. A single failure is decisive. A single success is inconclusive.</p>
+</details>
+<footer>Independent example · <a href="https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/ff2c3c788/understanding/lean/TwoLattices.lean#L136-L159">Read the Lean test, lines 136–159</a></footer>
+<noscript>Enable JavaScript to change the prime and starting point.</noscript>
+</main>
+<script>
+const get = id => document.getElementById(id);
+let prime = 19, start = 1;
+const point = (x,y) => ('('+x+', '+y+')').replaceAll('-', '−');
+function draw(id,swap,half) {
+  const svg = get(id);
+  const allowed = (x,y) => id === 'split' || (x-y)%2 === 0;
+  const X = x => 146 + 41*x, Y = y => 123 - 41*y;
+  const x=X(start), y=Y(start), end=Y(-start), hy=Y(half);
+  const ok = allowed(0,half);
+  let marks = '<path class="axis" d="M23 123 H269 M146 16 V229"/>';
+  for(let a=-2;a<=2;a++) {
+    for(let b=-2;b<=2;b++) {
+      if(allowed(a,b)) marks += `<circle class="point" cx="${X(a)}" cy="${Y(b)}" r="3.4"/>`;
+    }
+    marks += `<text x="${X(a)}" y="244" text-anchor="middle">${a}</text>`;
+    marks += `<text x="26" y="${Y(a)+4}" text-anchor="end">${a}</text>`;
+  }
+  marks += '<text x="153" y="16">difference</text><text x="272" y="127">sum</text>';
+  if (swap) {
+    marks += `<path class="path" d="M${x} ${y} V${end-8} m-6 -8 l6 8 6 -8"/>
+      <path class="trace" d="M146 123 V${hy}"/>
+      <circle cx="${x}" cy="${end}" r="5" fill="var(--blue)"/>`;
+  }
+  marks += `<circle class="path" cx="${x}" cy="${y}" r="8"/>
+    <path class="half" d="M146 ${hy-10} l10 10 -10 10 -10 -10 Z"/>`;
+  marks += ok ? `<circle class="point" cx="146" cy="${hy}" r="3"/>` :
+    `<path stroke="var(--copper)" stroke-width="2" d="M143 ${hy-3}l6 6m-6 0l6 -6"/>`;
+  svg.innerHTML = marks;
+  const caption = point(0,half)+(ok ? ' is allowed' : ' is missing');
+  svg.setAttribute('aria-label',id+' grid. '+get('move').textContent+' '+caption);
+  const status = get(id+'Status');
+  status.className = 'status '+(ok ? 'good' : 'missing');
+  status.textContent = (ok ? '✓  ' : '×  ')+caption;
+  return ok;
+}
+function render() {
+  const swap = prime%4 === 3;
+  const finish = swap ? -start : start;
+  const half = (finish-start)/2;
+  for (const b of document.querySelectorAll('button')) {
+    b.setAttribute('aria-pressed',String(b.dataset.p ? +b.dataset.p===prime : +b.dataset.v===start));
+  }
+  get('move').textContent = point(start,start)+' → '+point(start,finish)+'    ·    Half the displacement is '+point(0,half)+'.';
+  draw('split',swap,half);
+  const ok=draw('glued',swap,half);
+  get('result').textContent = !swap ? 'Both points stay still. Every grid contains zero, so this move cannot tell the grids apart. Try 19 with (1, 1).' :
+    ok ? 'Both grids pass this time. Zero and −2 are both even. Try (1, 1) to see a difference.' :
+    'The full move looks identical. Half the displacement has one even coordinate and one odd coordinate. Only the split grid allows it.';
+}
+for(const b of document.querySelectorAll('button')) b.addEventListener('click',()=>{
+  if (b.dataset.p) prime=+b.dataset.p; else start=+b.dataset.v;
+  render();
+});
+render();
+</script>
+</body>
+</html>

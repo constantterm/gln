@@ -1,0 +1,136 @@
+{
+ "verdicts": [
+  {
+   "id": "R4-1",
+   "statement": "The sign rule in the Shtukas package is not assumed. ModeratePlaces/Main.lean:20 supplies it through Sign.signed from two inputs, powers and steadiness.",
+   "verdict": "confirmed",
+   "reasoning": "Sign.signed is a theorem with exactly three hypotheses: 0 < n, HasPowers Y and IsSteady Y. POWERS: hasPowers_numbers is only a change of sign on the labels. It rests on Setting.hasPowers, which rests on Sign.hasPowers, X.lefschetz, X.top_mem_null and Setting.exists_variety. STEADINESS: isSteady_of_seesChains rests on Place.seesChains, which rests on Value.hasChains for the chosen Setting. The Setting comes from Setting.exists_large. The ambient world comes from exists_arith, whose source is the instance Nonempty Origin. The Setting structure has no field asserting a sign, powers or steadiness. The remaining hypotheses of nonempty_shtukas are only [HasField n] and 2 <= frank n. I searched the text of the whole import closure (3,213 files) and found no axiom declaration, sorry or native_decide. So both inputs end in theorems stated with proofs in the source, not in an assumption. I did not audit everything below exists_arith and exists_variety, and nothing was compiled.",
+   "evidence": "ModeratePlaces/Main.lean:20 'Sign.signed (fieldRank_pos n) (hasPowers_numbers ...) (Sign.isSteady_of_seesChains (seesChains values))'; HodgeSign/Main02.lean:173; HodgeSign/Shtukas.lean:7-10; ModeratePlaces/ShtukaField.lean:51 and 73; Values/Main.lean:50; ShtukaLowerBound/Defs.lean:17-29; ShtukaLowerBound/Main.lean:37; AmbientModel/Existence.lean:8-10; SteinbergRankThree/Labels/AmbientField/Origin.lean:35"
+  },
+  {
+   "id": "R4-2",
+   "statement": "Ledger K32: the numerical sign input to Grand.nonempty_shtukas uses powers and steadiness, and the selected construction of powers uses a rational algebra on the ground field.",
+   "verdict": "confirmed",
+   "reasoning": "Both halves are literally in the source. The second half is incomplete, because the same construction also needs the ground field to be 'hard' (IsHard), and that is the less ordinary of the two inputs. Recommended ledger entry: Claude column 'agree', with the refinement below.",
+   "evidence": "ModeratePlaces/Main.lean:20; HodgeSign/Shtukas.lean:8 'Sign.hasPowers (K := Sht.Ground L n)'; HodgeSign/Variety.lean:9 '[OpField K] [Algebra ℚ K] [RamanujanBound.IsHard (lin K)]'; Variety/Shtukas.lean:25 (IsHard), 27 (CharZero), 39-41 (Algebra ℚ)",
+   "corrected_statement": "The sign input to Grand.nonempty_shtukas is a theorem with two inputs, powers and steadiness. The construction of powers requires the ground field Sht.Ground L n to be both a ℚ-algebra and 'hard' (RamanujanBound.IsHard). Both are derived in Variety/Shtukas.lean and Code/Hard.lean, not assumed."
+  },
+  {
+   "id": "R4-3",
+   "statement": "Section 4 describes the proof of X.lefschetz as: build a sheaf, use lift.nonneg S zero and lift'.nonneg S zero, and pass a nonnegative length to a limit.",
+   "verdict": "refuted",
+   "reasoning": "The quotes are accurate, but they cover only one branch of the proof, the degenerate one. The proof splits on 'by_cases! empty', whether the product of all the fibres is numerically zero. If it is, two nonnegativity statements (for the class and for its negative) give zero. That branch does not use IsHard. Otherwise the proof goes through lift.thick, which builds a thickened sheaf, and then T.chi_eq_zero. That lemma is the only place on this path that uses IsHard. A reader of the document would not learn that the main branch or the hardness input exists.",
+   "evidence": "LefschetzLift/Main.lean:49 'by_cases! empty'; the last lines of the same theorem 'obtain ⟨a, γ, n, ⟨T⟩⟩ := lift.thick X V ...' and 'have := T.chi_eq_zero ...'; Transport/Main.lean:223 'theorem Thick.chi_eq_zero [RamanujanBound.IsHard (lin K)] [Algebra ℚ K]'; Transport/Main.lean:47 'RamanujanBound.IsHard.out (L := lin K)'",
+   "corrected_statement": "X.lefschetz has two cases. When the product of the chosen fibres is numerically zero, a class and its negative are both limits of nonnegative lengths, so both vanish. When it is not, the proof builds a 'thick' sheaf and applies Thick.chi_eq_zero, which uses both the ℚ-algebra structure and the hardness of the ground field. The second case is the heavy one."
+  },
+  {
+   "id": "R4-4",
+   "statement": "The hypotheses of X.lefschetz hold for every model that nonempty_power_of_variety needs (Codex's open audit question).",
+   "verdict": "confirmed",
+   "reasoning": "The two special hypotheses, Algebra ℚ K and IsHard (lin K), concern only the ground field K. They do not concern the variety, its dimension or the auxiliary lines. All p-fold products stay over the same K, because exists_prod takes two varieties over K and returns one over K. X.lefschetz is stated for every variety over K, every dimension and every Blocks V, so the universally quantified hypothesis is filled at once. IsHard for K comes from Arith.separating, which gives IsHard (constants L), transported along an embedding to Sht.consts and then to Op of it.",
+   "evidence": "HodgeSign/Variety.lean:13 'fun _ _ _ _ _ X V => X.lefschetz V'; HodgeSign/VarietyPowers.lean:115-116 and 145-153; Variety/Product.lean:314; Code/Hard.lean:189 and 199; Variety/Shtukas.lean:25"
+  },
+  {
+   "id": "R4-5",
+   "statement": "In cross_nonneg the error coefficient may vary with the approximation, but epsilon is chosen for each index after the coefficient, so growth cannot defeat the argument.",
+   "verdict": "confirmed",
+   "reasoning": "Quantifier order: first the constant c (from sign_within), then the bounds d_i and the counts N_i, N'_i. Lemmas degrees and cost give these uniformly for every epsilon in (0,1], so there is no circularity. Only then is epsilon_i set so that (K_i + |y|) epsilon_i <= -x, with K_i = (big(N_i+N'_i)^c + 1) d_i. Here x < 0 is the supposed wrong-sign cross term. The sign estimate gives 2 eps^3 x + eps^6 y >= -K eps^4. Since eps^6 y <= eps^4 |y| and eps^4 (K+|y|) <= -x eps^3, we get 0 <= eps^3 x < 0, a contradiction. The real danger is the opposite one: epsilon must not be too small, because the auxiliary divisor contains eps^(-6) z. The source handles this. N and d are polynomially bounded in the index, so 1/epsilon is too, and that is a required hypothesis of sign_within. The estimate holds only for large indices, and one index is enough.",
+   "evidence": "HodgeSign/PolarisationCost.lean:65 (weight eps^(-6) in pol), 88-121 (degrees: '∀ i, ∀ ε ∈ Set.Ioc 0 1'), 123-126 (cost), 145-180 ('big (...)⁻¹', 'bi.pow 6', '.exists', 'linarith'); HodgeSign/ComplexClasses.lean:94-97; Limit/BoundedFamilies.lean:9,28 (Bounded means at most max(2,|r|)^C)"
+  },
+  {
+   "id": "R4-6",
+   "statement": "The copying argument: if the bound fails, each copy carries an identity with a small parameter, p copies add up to parameter exactly 2, and that forces a product to vanish that is known not to vanish.",
+   "verdict": "confirmed",
+   "reasoning": "The logic and the cited lines are right. Three points that matter are missing. (a) The small-parameter threshold and the nonzero constant s must be the same for all p. The source gets this by running the one-copy argument once on the product over all pairs (p,i), via Copy.pi. Without uniformity 'take p large' would not work. (b) Before any copying, the failed inequality is turned into an exact identity by blow-up-type correction classes, and the explicit constant 'cost' is the price of that step. (c) Besides the p main copies, 4p+1 further copies are used to supply line directions. Steadiness is used so that those lines can be rescaled by real numbers.",
+   "evidence": "HodgeSign/Main02.lean:21-32 (Copy.pi), 84-104, 88 'Option (Fin p × Bool × Bool)', 90 '(Copy.pi c).hasSeed', 97 '2 := by field_simp'; HodgeSign/BlowUp.lean:112 and 149-151 (cost, exists_correction); HodgeSign/Lines.lean:116-118; HodgeSign/String.lean:18,29,48,118; HodgeSign/NumberBounds.lean:55-83",
+   "corrected_statement": "Add: a uniform threshold across all p is essential and is secured by Copy.pi; the failed inequality is first converted into an exact identity with controlled loss; 4p+1 auxiliary copies supply the extra lines."
+  },
+  {
+   "id": "R4-7",
+   "statement": "Characteristic zero enters upstream of the sign estimate, and the document leaves open whether the method needs it.",
+   "verdict": "confirmed",
+   "reasoning": "The document is right, and the answer can be sharpened. On the sign path characteristic zero is used only as a supply of scalars: nonzero integers are invertible, 0,1,2,... are distinct so a Vandermonde matrix inverts, generic scalars live in ℚ(x1,...), and an ultrapower of ℚ serves as an uncountable field. I searched the 2,851-file closure of HodgeSign/Shtukas for Kähler, harmonic, Dolbeault, de Rham, differential-form, étale, crystalline and singular-homology terms. The only hit is algebraic Kähler differentials in a commutative-algebra lemma about regular rings. I found no Hodge theory and no step named or recognisable as generic smoothness. The positivity comes from real-valued lengths being nonnegative.",
+   "evidence": "Use: Transport/AmbientSpace.lean:52-56 'det_vandermonde_ne_zero_iff.2 (Nat.cast_injective ...)'; Complexes/StabilityConditions.lean:112-117 'IsUnit (c : R)'; Families/Defs.lean:68-77 (ℚ-rational functions, CharZero V.K); HodgeSign/UncountableScalars.lean:8-17 (ultrapower of ℚ); Transport/IntegralGrid.lean:39 '[CharZero (Op L)]'. Supply: Variety/Shtukas.lean:27,39. Positivity: LefschetzLift/Main.lean:9-18 'ENNReal.toReal_nonneg'",
+   "corrected_statement": "Characteristic zero enters only through rational scalars (dividing by integers and using integers as distinct points). No transcendental or Hodge-theoretic input was found. The non-elementary inputs are real-valued lengths and the 'hardness' of the ground field."
+  },
+  {
+   "id": "R4-8",
+   "statement": "Missing from the document: the same repository states a Hodge-Riemann sign rule for smooth projective varieties over any infinite field, in any characteristic, by a separate route.",
+   "verdict": "confirmed",
+   "reasoning": "GaussianCohomology.hodge_riemann assumes [Field k] [Infinite k], an OpField R over k with IsHard (lin R), X projective and smooth of pure dimension d, and an ample class. It concludes the alternating positivity on primitive classes. There is no characteristic hypothesis. A companion theorem supplies a hard field over any k of characteristic p. This is strong evidence that the authors do not regard characteristic zero as essential to this kind of sign. Limits: it is a different proof in a different module, and the AllRanks sign path does not import it. It concerns the repository's own cohomology. I found no theorem proving the Prop named Statement.HodgeRiemann, and no mention of that name in Challenge.lean.",
+   "evidence": "GaussianModel/Cohomology/Motive/HodgeRiemann.lean:5-14; GaussianModel/Cohomology/Motive/PrimitiveProjectors.lean:11; GaussianModel/Cohomology/Field/HardPositiveCharacteristic.lean:7-8 'exists_hard_of_charP'; GaussianModel/Cohomology/Statement.lean:244-246 'def HodgeRiemann : Prop'; the import closure of ModeratePlaces.Main has 0 files from Cohomology"
+  },
+  {
+   "id": "R4-9",
+   "statement": "Section 1: the two classes come from a generating series attached to the zero; self-pairing zero comes from s.res_eq_zero Z.upper and the nonzero pairing from s.res_ne_zero with Z.label_ne.",
+   "verdict": "confirmed",
+   "reasoning": "The quotes and flow are right. The document omits the key meaning. It calls lower and upper 'internal coordinates' and stops there. Z.upper, Re s < n/2, says that the zero lies strictly to one side of the critical line. This is where being off the line is used in the contradiction. Both pairings are decided by whether a scaling factor resonates with s. For the self-pairing the exponent is 0, so off the line there is no resonance and it vanishes. For the mirrored partner the exponent is 2 Re s - n, chosen so that it always resonates, and the result is nonzero. If Re s = n/2 the exponents coincide and the 'nonzero' lemma would apply to the self-pairing as well, so the contradiction disappears (inferred from the two lemmas). The internal zero is the mirror image, Re w = n - Re s, of a zero to the right of the line.",
+   "evidence": "Zeros/TwoClasses.lean:61-86, 79 '(b := 0) (c := 1)', 82 's.res_eq_zero Z.upper', 83 '(b := 2 * Z.s.re - frank n)', 86; Zeros/GeometricProgression.lean:92-100; Zeta/EulerProduct/LeadingForms.lean:97 'w.re = n - s.re'; CuspForms/Main.lean:87 (shift s + (n-1)/2)",
+   "corrected_statement": "Add: 'upper' is the off-the-line hypothesis. It is what makes the first class isotropic. On the critical line the same calculation would give a nonzero self-pairing and no contradiction."
+  },
+  {
+   "id": "R4-10",
+   "statement": "Section 2: zero self-pairing plus the sign estimate forces the pairing with the partner to vanish, shown by testing with complex scalars giving +1 and -1.",
+   "verdict": "confirmed",
+   "reasoning": "This is the standard fact that a vector of length zero for a one-signed form is orthogonal to everything the form controls, done with approximate inequalities. The expansion and the scalar test are correct. One clarification: the sign estimate is applied not to ζ itself but to a scalar times the complex conjugate star ζ. That is why it gives num(ξ·ζ) = 0, where the displayed X involves ξ·star ζ. This is allowed because the approximation data are stable under star (Climbs.conj). The document rightly says that isotropy alone is not enough; both classes must also be approximately killed by the auxiliary divisor.",
+   "evidence": "HodgeSign/PolarisationCost.lean:80-83 (Climbs.conj), 182-191 (orthogonal); HodgeSign/Primitive.lean:86-95; HodgeSign/NoPairOfClasses.lean:11-25"
+  },
+  {
+   "id": "R4-11",
+   "statement": "Section 3: three levels (exact relation, small mismatch, limit) carry the sign from the numbers to the completed classes.",
+   "verdict": "confirmed",
+   "reasoning": "I read the definition, the perturbation lemma and the limit lemma. The formulas quoted match: -c S^2 in the definition, mismatch below delta^2 with new bound -c (S + delta L^(n+1))^2, then passage to the limit. The sign enters the limit model as m.signed, filled by Y.signed.",
+   "evidence": "Toric/Defs.lean:37-47; Limit/ToricClasses/ToricSignPerturbationCost.lean:151-203; Limit/ToricClasses/HodgeSignLimit.lean:39-69,96-105; Limit/Main.lean:38 'Y.signed'"
+  },
+  {
+   "id": "R4-12",
+   "statement": "Section 5: only the interior strip uses the sign argument; the edge and the far right are handled by other lemmas, and the public conclusion is nonvanishing for Re s > 1/2 for rank at least two.",
+   "verdict": "confirmed",
+   "reasoning": "The trichotomy at (n+1)/2 and the three named lemmas are as described. The conversion from a zero to the internal Zero goes through an explicit structure with lower and upper bounds and nonvanishing test data.",
+   "evidence": "CuspForms/Main.lean:24-26,58-65,87-89; Zeta/EulerProduct/Main.lean:61-74 and 91-101; Zeta/Main.lean:12-25; Statement.lean:20-21"
+  }
+ ],
+ "answers": [
+  {
+   "question": "(1) Is the sign ever assumed? Follow both inputs down.",
+   "answer": "No assumption was found. Both inputs are theorems. Powers: hasPowers_numbers, then Setting.hasPowers, then Sign.hasPowers, then X.lefschetz, X.top_mem_null and Setting.exists_variety. Steadiness: isSteady_of_seesChains, then Place.seesChains, then Value.hasChains. Both rest on an object of type Setting, produced by Setting.exists_large inside a world produced by exists_arith. The Setting structure has no field asserting the sign. The 3,213 files in the import closure contain no axiom declaration, sorry or native_decide. I read the chain to these existence theorems but did not audit their foundations.",
+   "evidence": "ModeratePlaces/Main.lean:9-20; ModeratePlaces/ShtukaField.lean:51,73; Values/Main.lean:50; HodgeSign/Shtukas.lean:7-10; AmbientModel/Existence.lean:8"
+  },
+  {
+   "question": "(2) What does X.lefschetz say, what is a Power, and are the hypotheses met for every model?",
+   "answer": "X.lefschetz, in ordinary terms: take a function whose fibre F splits into two effective pieces, F = D + D'. Cut everything by further fibres T. Suppose a class φ is null on T·F, and a class q is null, after cutting by T, on the overlap of D and D'. Then the number T·D·q·φ is zero. Inferred reading: a class on D that vanishes where D meets D' extends by zero across the whole fibre, so it can be moved to a nearby fibre, where φ is already null. It resembles the local invariant cycle theorem more than hard Lefschetz. It is a vanishing statement, not a sign statement. A Power(p,r) is a model that behaves like p copies of the original space times r projective lines. Classes that are numerically zero in one copy stay null, products of nonzero top classes stay nonzero, and the Lefschetz rule holds in the model. Lefschetz does not create the product. The product comes from X.exists_prod and the auxiliary lines; Lefschetz fills the required field of the model and shows that null classes have number zero. The hypotheses concern only the ground field K, which is the same for all products, so they hold for every model needed. IsHard is supplied from Arith.separating.",
+   "evidence": "Complexes/NullClasses.lean:157-160 (Lefschetz); HodgeSign/Defs.lean:31-32,36-47; HodgeSign/VarietyPowers.lean:92-106,108-143,145-153; HodgeSign/Variety.lean:13; Variety/Product.lean:314; Code/Hard.lean:189,199; Variety/Shtukas.lean:25"
+  },
+  {
+   "question": "(3) Can the error coefficient grow so fast that no epsilon works?",
+   "answer": "No. The coefficient at index i is fixed before epsilon_i is chosen, and its bounds hold for all epsilon in (0,1]. For that i, the epsilon-cubed signal beats the epsilon-to-the-fourth error once epsilon is below |x|/(K_i+|y|). The sixth-power term is absorbed because eps^6 <= eps^4. The only way growth could hurt is by making epsilon so small that the auxiliary divisor, which carries eps^(-6), leaves the allowed range. That is excluded because K_i grows at most polynomially in i.",
+   "evidence": "HodgeSign/PolarisationCost.lean:88-90,123-126,145-180; HodgeSign/ComplexClasses.lean:94-97"
+  },
+  {
+   "question": "(4) Restate the copying argument in numbered steps.",
+   "answer": "1. Suppose the inequality fails: a class x almost killed by H has a square of the wrong sign, by more than the allowed error.\n2. Add two auxiliary lines and blow-up-type correction classes. The defect disappears exactly. The new class is truly killed by the new H and its square still has the wrong sign. The explicit constant in the theorem pays for this step.\n3. Two more lines are added. The wrong sign now yields, for every small enough rho > 0, a class xi with xi^2 = s times a fixed point-like class, s nonzero. It carries a 'string of parameter rho': H xi = 0, and H splits into pieces Y_j with local quotients psi_j satisfying sum Y_j psi_j = rho xi.\n4. Do this for all numbers of copies p at once, so that the threshold for rho and the number s do not depend on p.\n5. External products add parameters: a string of parameter rho times one of parameter rho' has parameter rho + rho'.\n6. Take p copies with rho = 2/p. For large p this is below the threshold, and the product class has parameter exactly 2.\n7. The Lefschetz rule shows that for parameter exactly 2 the square of the class, cut by one spare line, is numerically zero.\n8. That square is s^p times a nonzero constant times a product of nonzero point classes, which is nonzero by the product rule for powers. Contradiction.\nWhat is taken to a power: the space and the class. What grows: p, the dimension and the number of auxiliary lines. What stays fixed: s, the threshold and the total parameter 2. It is a tensor-power trick in spirit, but it amplifies a small additive parameter up to 2. It does not take p-th roots of a constant.",
+   "evidence": "HodgeSign/Main02.lean:21-32,84-104; HodgeSign/Lines.lean:116-176; HodgeSign/BlowUp.lean:112,149-151; HodgeSign/NegativeSignClass.lean (Seed, hasSeed, hasSeed_even); HodgeSign/String.lean:8-16,18,29,48,118; HodgeSign/NumberBounds.lean:70-83"
+  },
+  {
+   "question": "(5) Does the proof use characteristic zero essentially, as in the classical Hodge standard conjecture?",
+   "answer": "Not through Hodge theory, as far as I can find. Only rational scalars are used: inverting nonzero integers, treating 0,1,2,... as distinct points for interpolation, generic scalars over ℚ, and an ultrapower of ℚ as a large field. Exact places of use: Transport/AmbientSpace.lean:52-56, Complexes/StabilityConditions.lean:112-117, Families/Defs.lean:68-77 and HodgeSign/UncountableScalars.lean:8-17. They enter the sign through the hypotheses of Variety.lefschetz and Variety.top_mem_null. I saw no step that looks impossible to replace with other large fields, but that is my inference. The copying argument itself (HodgeSign/Main02) depends on only 18 repository files and is purely algebraic. Where classical proofs use harmonic forms, this one uses nonnegative real-valued lengths and a 'hard' ground field. The repository also states a Hodge-Riemann sign for smooth projective varieties over any infinite field, with a hard field supplied in characteristic p. If correct, that would be a positive-characteristic result of the kind that is open classically. Whether it yields Grothendieck's conjecture for actual algebraic cycles I did not determine.",
+   "evidence": "Transport/AmbientSpace.lean:52-56; Complexes/StabilityConditions.lean:112-117; LefschetzLift/Main.lean:35; GaussianModel/Cohomology/Motive/HodgeRiemann.lean:5-14; GaussianModel/Cohomology/Field/HardPositiveCharacteristic.lean:7-8"
+  },
+  {
+   "question": "(6) Does the document misstate where the two special classes come from or why the sign forces the pairing to vanish?",
+   "answer": "No outright misstatement, but one important omission. It never says that Z.upper is the 'off the critical line' hypothesis, nor that this is what makes the self-pairing zero. On the line the same calculation would give a nonzero self-pairing, so there would be no contradiction. It should also say that the sign is applied to a multiple of the conjugate of the partner, which is why the plain product num(ξ·ζ) is what vanishes. The partner is the mirror image of a second class built from dual data, not a second copy of the first.",
+   "evidence": "Zeros/TwoClasses.lean:73-86; Zeros/GeometricProgression.lean:92-100; Zeta/Defs.lean:20,29-30; HodgeSign/PolarisationCost.lean:80-83,182-191"
+  }
+ ],
+ "plain_meaning": "Suppose the function had a zero off the central line. From that zero the proof builds two objects. Because the zero is off the line, the first object has length zero. A separate calculation shows that its pairing with the mirror image of the second is not zero.\n\nThere is also a sign rule. For a certain family of objects, lengths cannot be negative beyond a small controlled error. An object of length zero must then pair to zero with everything in that family. If it did not, a tiny nudge would produce a negative length. So the same pairing is both zero and not zero. No such zero exists.\n\nThe sign rule is not assumed. Suppose it failed. Then each copy of the space would carry a small defect, as small as we like. Put many copies together and the defects add up. Choose the number of copies so that the total is exactly two. At exactly two, another rule forces a certain product to vanish. But that product is a product of nonzero things, so it cannot vanish.\n\nThat other rule comes from sizes that are never negative. It uses fractions and whole numbers as scalars. I found no use of the classical theory of harmonic forms. All of this is what the source says. Nobody here compiled it.",
+ "still_open": [
+  "Setting.exists_variety (Variety/Shtukas.lean:49-54, through Variety.Cover.exists_variety) was not audited. It is the step that says the abstract numbers really come from a 'variety' over the ground field, and the whole powers input depends on it.",
+  "The heavy branch of X.lefschetz (Liftable.thick, then Thick.chi_eq_zero in Transport/Main.lean) was traced but not checked step by step. This is where hardness and rational scalars meet, and it deserves its own reading.",
+  "IsHard for the ground field was followed to Arith.separating and exists_arith. The construction behind the instance Nonempty Origin was not read.",
+  "The generating-series instance Zero.HasSeries (GeneratingSeries/Main.lean) was not audited. Both numerical facts about the two classes depend on it.",
+  "Whether GaussianCohomology.hodge_riemann implies Grothendieck's Hodge standard conjecture for algebraic cycles in characteristic p. This needs the link between the repository's ClassSpace and ordinary cycle classes, and Codex or a specialist should read GaussianModel/Cohomology/Variety and GaussianModel/Cohomology/Classes.",
+  "GaussianCohomology.Statement.HodgeRiemann is defined at GaussianModel/Cohomology/Statement.lean:244, but I found no theorem with that name as its type and no mention of it in Challenge.lean. Whether an equivalent statement is published under another name is not known.",
+  "Reading Lefschetz as an analogue of the local invariant cycle theorem is my interpretation and should be checked by an algebraic geometer.",
+  "Whether the AllRanks sign argument could be rerun over a ground field of characteristic p was not tested. I saw no obstruction beyond replacing ℚ by another large field, but that is inferred."
+ ]
+}

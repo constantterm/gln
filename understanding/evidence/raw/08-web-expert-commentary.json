@@ -1,0 +1,350 @@
+{
+ "summary": "VERDICT FOR A NON-SPECIALIST (my inference from the sources below): on the public record as of 2027-01-01, nobody qualified says the new objects are \"the objects casting the shadows\". The informed readers describe a working substitute for the missing geometry, and much of it exists only as numbers or as abstract existence statements. The guides' own phrase for the higher-rank tool is \"the numerical shadow of the intersection theory on moduli of shtukas\": the repository has the shadow, and the moduli space that would cast it is not constructed. Whether a canonical object lies underneath is open.\n\nWHAT IS SOURCED\n\n1. Central object. The Rubinstein-hosted guides (AI-written, \"at the behest of\" Rubinstein) identify a \"model\", not a shtuka. It is a lattice of \"bundles\" with real-valued ranks and heights, \"in the manner of von Neumann's continuous geometries\". A quotient Z of the idèle class group acts on it as a flow, with a map t: Z→R. Translation by z plays a power of Frobenius of \"degree\" X=e^t(z), and primes give closed orbits of length log p. The source calls the stages World, code and Curve. The base object Θ \"plays the role of Spec Z with a flow\".\n\n2. Where it comes from. The model is built from \"charged bits\" (Gaussian-like random variables). Their non-degeneracy rests on a complexity-theory lower bound, the \"crossing tensor\" theorem (\"two wires cannot be made to cross by a small sum of nearly planar networks\"), proved by a diagonal argument. The model is then obtained through rescaled ultralimits and an \"extremal argument\" the guides did not read.\n\n3. How RH is proved. Weil's and Stepanov's function-field argument is re-run inside the model. Riemann–Roch gives a one-sided prime bound with error √X, and Landau's positivity lemma turns that into RH. For GL_r, \"numerical shtukas\" (intersection numbers of degree 2r with a Hodge-index-type sign inequality) forbid a zero off the line.\n\n4. What the guides say is missing or unread.\n- \"Shtuka\" is \"an analogy\". There is no scheme, no global Frobenius, no moduli space and no cohomology.\n- Two of the definitions named shtuka are used by no theorem.\n- The guides know no \"concrete description of the first model\".\n- The deepest step, the sign inequality (S1), \"has the strength of the Hodge index theorem where no surface is known\". The guides write \"We cannot say more about why this works\".\n- The guides did not compile the library and read the foundations mostly as statements.\n\n5. Scholze. His MathOverflow edit of 29.12.26 and footnote 6 of his lecture notes both say the relation to his theory is unclear to him. He states he \"cannot currently construct\" shtukas over Spec(Z).\n\n6. Verification. Sutherland reports 6 of 8 kernel checks passed and nothing rejected. He stresses that whether the statements mean what their names suggest \"is a separate question\".\n\nMY INFERENCE (not sourced)\n\n(a) Signs of real structure: primes as closed orbits of a flow; a Hilbert space on which the flow's frequencies are zeta zeros (\"points are zeros\"); a two-leg \"shtuka field\" with a mirror symmetry; the critical line forced by symmetry alone. These match the Deninger and Scholze pictures in shape.\n\n(b) Signs of scaffolding:\n- The repository holds two RH proofs with disjoint files and different seeds (crossing tensor versus \"non-tree functional\"), and several separately proved model-existence statements.\n- Existence comes through ultralimits and Hahn–Banach-type arguments.\n- \"Points are zeros\" uses RH as an input; it does not explain RH.\n- The Langlands group is \"the group Z of the maximal cover\" of the model, unique only in weak senses.\n\n(c) So the objects behave like a consistent abstract stand-in that lets curve-style proofs run. They are not yet a recognised, canonical geometric source. No named expert has endorsed them as conceptually right, and none has dismissed them.\n\nCAVEATS ON MY SOURCES\n- The guides are AI-written and not certified.\n- I retrieved overview v1.1 and v1.2, not v1.3; www.math.uwaterloo.ca was not reachable directly from this session (it would have to be allowed in the session's network settings), so I read it through the Exa fetch tool.\n- I could not open the Lean Zulip thread. The Zulip quotes from Scholze and Buzzard come from an AI-written news digest (Post-Cutoff).",
+ "central_object_per_experts": "ALL QUOTES HERE ARE FROM THE AI-WRITTEN GUIDES HOSTED BY RUBINSTEIN, unless marked otherwise.\n\nA. THE CENTRAL OBJECT IS \"THE MODEL\", NOT A SHTUKA\nProofs paper (GLN-proofs.pdf, v0.7.1, §1.3, §3, §4.2, §14.1):\n- \"The source builds a category of \"bundles\" whose ranks and degrees are real numbers, on which a group Z with a homomorphism t : Z → R acts; an element z plays the part of a power of Frobenius of degree X = e^{t(z)}.\"\n- \"The bundles of the model are not bundles on a scheme but elements of a lattice with a dimension function, in the manner of von Neumann's continuous geometries\".\n- \"For a number field K the source constructs a family A(z) with the properties (a) and (b), indexed by z in a quotient of the idèle class group C_K instead of m ∈ Z. Then it proves (c) from (b), using the prime ideal theorem. Finally it obtains Riemann–Roch by a limiting process. The family is called a code, and the outcome a curve; both words are the source's.\"\n- \"Key idea. The arithmetic of K enters the model only as congruences of one family along the divisors of the primes. Equidistribution of the primes turns those congruences into invariance under the whole group Z. The analogue on a curve is invariance of the relations under Frobenius.\"\n- Products C×C are imitated by \"an uncountable set of sites\": \"Moving a bundle to fresh sites imitates pulling it back to another factor of C × C. A model with all of this ... is called a World.\"\n- Table 2 of the paper gives the dictionary: sub-bundle ↔ \"bundle; its rank is a real number\"; Fr^m of degree q^m ↔ \"z ∈ Z; translation; X(z) = e^{t(z)}\"; closed point ↔ \"prime v of degree one, with c_v ∈ Z and a divisor D_v\".\n- Primes are closed orbits: \"(M7) Primes give closed orbits. For all but finitely many places v of degree one there is a closed orbit γ ... Nothing is claimed in the other direction: a closed orbit need not come from a prime.\"\n- \"Real ranks are not an ornament: they allow a and b in Section 4.3 to have ratio X^{-1/2}.\"\n- §14.1: \"the base is an object Θ which plays the role of Spec Z with a flow, and a cover of Θ is a Galois extension of its field together with a group acting on it which lifts the flow.\"\nOverview (v1.1/v1.2 §2.2): \"The curve is defined in terms of subobjects, constants, places and sections. There is no need here for a scheme with one absolute Frobenius. Translation is the analogue of Frobenius.\"\n\nB. WHERE THE MODEL COMES FROM (\"GAUSSIAN\", \"CHARGED BITS\", \"CROSSING TENSOR\")\nProofs paper §3.7:\n- The model needs \"a supply of neutral subobjects that are provably in general position. It obtains them as charges: for each real vector ξ ... a random variable q(ξ) of the model ... The picture is q(ξ) = Σ_b ξ_b ε_b with independent centred ε_b; the word Gaussian in the names of the source refers to this.\"\n- Positivity of the covariance comes from a \"cost\" functional whose non-triviality follows from Theorem 3.26 (Seed.claim) on the crossing tensor: \"In words: two wires cannot be made to cross by a small sum of nearly planar networks, even approximately.\" \"The proof in the source is a diagonal argument.\"\n- The chain: \"crossing bound ⟹ cost of an exchange ≥ cρ² ⟹ first model, with charges ⟹ theta family for K ⟹ faithful Lipschitz code ⟹ translation invariance, Riemann–Roch.\"\n- \"The first model, and the passage from it to a World satisfying (3.9) and the slope axiom, we know only through statements.\"\n- §3.9: \"For Theorem 3.26 we know no shorter proof, and no classical statement that implies it. We also do not know a concrete description of the first model, for example as subspaces of a vector space over K with normalized dimension\".\n- §3 opening: \"It is the least classical part of the repository and the part we read least completely\".\n\nC. \"SHTUKAS\" ARE SECONDARY AND MOSTLY ANALOGY\n- Overview §4.4: \"None of the three constructions above comes with such a moduli space. The name is an analogy, and the analogy is closer for some than for others.\"\n- On the two-leg ShtukaCondition: \"no theorem in the repository uses the definition.\"\n- Numerical shtukas: \"shtukas in function rather than form ... What the numerical shtukas record (intersection numbers, a Hodge-type sign, equivariance under changes of adelic frame, and fixed chains seen by the intersection numbers) is the numerical shadow of the intersection theory on moduli of shtukas\".\n- The headline shtukas_definition (shtuka of a Galois representation): \"This is a precise arithmetic analogue of Frobenius transport. It does not assert the existence of a global Frobenius endomorphism of Spec Z or a Drinfeld moduli stack there.\" and \"it resembles a φ-module more than a shtuka.\"\n- Overview v1.2 adds: \"This shtuka field is a field in the library's own sense, a system of subspaces with real-valued ranks. It is built from a generic adelic frame together with a list of algebraic numbers. It carries a flow with a real parameter, which plays the role of Frobenius, and two legs, which are embeddings of a smaller such field.\"\n- Proofs paper §11.4: \"The field Sht stands for the function field of the missing moduli space.\"\n- Proofs paper Table 1: numerical shtukas are \"a system of intersection numbers, with no bundle, no Frobenius and no legs\"; for the definitions ShtukaCondition and Shtuka, \"We found no theorem that uses either.\"\n- The closest thing to a real shtuka is local: \"Local shtukas: Arthur's form ... The closest ... everything takes place at a single place of the field.\"\n\nD. \"POINTS ARE ZEROS\" (headline points_are_zeros_definition)\nProofs paper §1.4 item 25 and §7:\n- \"In the source's model, points of the curve y² = x³ − x span a Hilbert space on which a flow acts. In the simplest case the frequencies of the flow are ordinates of zeros of ζ ... The points live in the model; they are not rational points of an elliptic curve over a number field.\"\n- The theorem is mult_H(s) ≤ ord_s Λ, with equality under a \"hard-world hypothesis\" for which a model \"is shown to exist\".\n- \"It uses the Riemann hypothesis for ζ from Section 5, nothing later in the paper depends on it\".\n- Part (b) asserts \"a phenomenon with no classical counterpart for this curve in characteristic zero.\"\n\nE. LANGLANDS GROUP / \"CUSP FORMS AS COVERS\"\n- Proofs paper: \"The Langlands group L_Q of the model is the group Z of the maximal cover of Θ.\" \"The group does not come from automorphic forms. It comes from the model of Section 3.\"\n- \"A prime p gives closed orbits of length log p, and going once around such an orbit is Fr_p.\"\n- Overview §5.1, on why a Galois group cannot do this job: \"a continuous homomorphism from a profinite group to (R, +) has compact image, so it is trivial.\"\n- Overview §8.1: \"The group need not be the absolute Galois group.\"\n\nF. NEW OBJECTS HAVE NOTHING TO COMPARE WITH\nProofs paper §27.3 item 4: \"The objects that have no classical counterpart. The model, numerical shtukas, covers and the Langlands group of Section 14 are new. For these there is nothing to compare. The check is that they exist, and that the classical statement which a headline draws from them does not mention them.\"\n\nG. THE EARLIER DECEMBER STRUCTURE (\"ArithmeticGaussianGeometry\" / \"AdelicModel\" / \"Number Theory of Everything\")\n- Sutherland's readable edition (names/renames.tsv) describes ArithmeticGaussianGeometry as: \"A Gaussian geometry over ℚ with independence and density of step-generated subspaces, together with, at every prime ℓ, a place, integral realization maps and a local renaming action compatible with the structure, a simultaneous bound over all primes, and, at every prime P, a residue Gaussian geometry over the algebraic closure of F_P with a rank-preserving reduction map.\"\n- The extra test IsFrobeniusRankInvariant: \"the image of the reduction of S mod p under t and under t with all entries raised to the p-th power have the same rank.\"\n- Sutherland's README caveats: \"The machine-made names of this edition are labels and not descriptions\"; the descriptions \"are editorial summaries, written and checked against the source by Claude readers; they are not the authors'\".\n- Rubinstein's 19 Dec page (AI-written): \"All forty-one theorems use one construction, and it lies below the geometry of curves. For each number field it gives a space whose points have heights, in which one can read the digits of integers to a prime base. Its basic rule is that gains at the primes are paid for by size.\" and \"Nor is the construction a shtuka in Drinfeld's sense.\"\n- ULAM.AI (15 Dec, explicitly its own inference) describes \"a rational vector space with a real-valued dimension, Gaussian filtrations indexed by weighted chains of partitions with covariances given by Shannon entropy, a lattice model at every prime, a product inequality, reductions to F_p, and invariance of the reductions under Frobenius\", used \"as a device which computes dimensions of spaces of auxiliary polynomials in Witt coordinates\".\n- In gln this construction reappears as the second RH proof. Proofs paper §6: \"In its main steps it is the proof of Alpöge, Anonymous and Claude\"; \"The only acknowledgement we found in the repository is a comment at the definition of its model, which names Alpöge, Anonymous and Claude and a work of November 2026 called \"Number Theory of Everything\".\" (The comment is at GaussianModel/AbcAndZeta/Model/Adelic/Defs.lean, where AdelicModel is defined.)\n- Proofs paper §6.8 on how it is built: a tensor functional \"that is not a tree\"; \"a curved plane\" whose norm term x² \"later becomes the exponent of a Gaussian, and this is the origin of the inner product\"; losses at primes bounded by a product-formula inequality; \"a module W whose subspaces have real dimensions, as in von Neumann's continuous geometry\"; an \"argument of Hahn–Banach type\"; and \"digits\" whose scale is made multiplicative by Frobenius.",
+ "how_rh_is_proved_per_experts": "SOURCE: the AI-written Rubinstein guides (overview §2–§6; proofs paper §1.3, §2–§6, §9, §11–§12, §27). These describe the proofs; they do not certify them.\n\n0. THE PLAN\n\"The single idea behind the first half of the source is Weil's. For a curve C over a finite field, the Riemann hypothesis follows from an inequality for intersection numbers on the surface C × C, applied to the graph of the Frobenius map. For a number field there is no single Frobenius endomorphism playing this role, nor a known counterpart of the surface with its two projections. The source supplies substitutes, and then repeats Weil's argument\".\n\n1. ORDINARY RH AND HECKE L-FUNCTIONS (first proof; the target is Mathlib's own RiemannHypothesis)\n- Inside the model's \"curve\", a Bézout / Stepanov–Bombieri count uses Riemann–Roch in the form rk M_i ≥ k′·rk K_i − ht K_i. Counting conditions along closed orbits gives an upper bound.\n- The square root: \"The choice h = X^{-1/2} balances them, since then 1/h + hX = 2√X.\"\n- Result, the one-sided Weil bound: Σ_{deg v=1} log Nv · f(c_v z^{-1}) ≤ X∫e^{t(u)} f(u)du + C_f √X.\n- What supplies positivity: \"A one-sided estimate for primes leaves a nonnegative remainder. Landau's argument turns positivity into a zero-free half-plane.\"\n- Only upper bounds are available because \"one cannot prescribe a negative number of zeros\".\n- Real zeros are excluded separately (for ζ by an elementary identity; for other fields by a Galois-averaging device). The functional equation gives the other half of the strip.\n- So in rank one the positivity is dimension counting in the model plus Landau's lemma. It is not a Hodge index theorem.\n- The two exact constants are where \"the arithmetic enters, and it is the first place to look\" (§27.1).\n\n2. SECOND PROOF (Dedekind zeta; the Alpöge–Anonymous–Claude route; \"The two RH arguments share no project source files\")\n- Two bounds for the height of one object are compared, giving \"what the source calls a Castelnuovo–Severi inequality\".\n- Rubinstein's 19 Dec page: \"Two bounds for the height of one object, an upper bound from its size and a lower bound from its local multiplicities, take the place of the Hodge index theorem\".\n- Then the same Landau step. Proofs paper: \"Already for N = 2 the inequality (6.20) implies the Riemann hypothesis for every subfield of L, so a proof of it contains a proof of that hypothesis. The classical point of comparison is Weil's criterion\".\n\n3. RANK TWO\nRH for the partial L-function comes first, through a unitary representation of a \"cover\" group whose L-functions already satisfy RH. Ramanujan then follows by \"deleting an Euler factor\": a large local parameter \"produce[s] a forbidden zero\".\n\n4. RANK ≥ 3: RAMANUJAN FIRST, FROM A SIGN THEOREM\n- \"The geometric construction furnishes a space in characteristic p of dimension 2m with middle-dimensional cycles indexed by lattices ... The sign theorem gives (−1)^m ν ≥ 0\".\n- \"such a sign is predicted by Grothendieck's Hodge standard conjecture, which is known for surfaces (m = 1) but open for m ≥ 2 ... The source proves the sign only for the eigencombinations that arise here, using the covering structure of this particular space. This step deserves particular scrutiny.\"\n- Hermite's criterion then forces |α_i| = 1.\n\n5. GRH FOR GL_r, r ≥ 2 (\"numerical shtukas\")\n- The shtukas are \"not spaces, but systems of numbers with the formal properties of the intersection numbers of cycles on a space of dimension 2n. A zero off the line would produce a class of self-intersection zero that pairs nontrivially with another; the sign of the intersection form forbids this.\"\n- Overview §6.1: classes ξ, ξ′ with I(ξξ*) = 0 and I(ξRξ′) ≠ 0; Cauchy–Schwarz gives a contradiction if the pairing is semidefinite. \"The difficulty is to justify this semidefiniteness for the two particular classes.\"\n- Positivity is property (S1): \"(S1) is the analogue of the Hodge index theorem ... For varieties over a finite field the corresponding statement is Grothendieck's standard conjecture of Hodge type, which is open\".\n- The critical line comes from symmetry alone: \"No intersection number is computed. The weight |det h|^r, which in Section 12 becomes the critical line Re w = r/2, is forced by two symmetries: homogeneity of degree 2r under the flow, and Fourier duality\".\n- How (S1) is proved (skeleton only): a Lefschetz-type \"vanishing statement\" from \"Euler characteristics of sheaves over a ring with a length function, and using that a length is nonnegative\", plus a \"power argument\".\n- The guides' judgement: \"This is the deepest step, and the one we know least well.\" \"We cannot say more about why this works. The analogous statement for varieties over finite fields is an open conjecture ... and we did not find the point of the argument at which characteristic zero, or the special nature of these varieties, is essential. Of all the steps in Sections 11 and 12, this is the one most in need of an independent reading.\"\n- §1.2: such statements \"have the strength of the Hodge index theorem where no surface is known.\"\n\n6. FROM THERE TO EVERYTHING ELSE\nTransfers (base change, induction, \"Artin conjecture for every number field\"), converse theorems with thin families of twists, and the realisation of cusp forms as representations of the model's Langlands group carry GRH to Rankin–Selberg and all L(s,π,r). The transfers are \"the largest part of the source that we did not read\".\n\n7. STATED LIMITS\n- \"We did not compile the library, and nothing here certifies it. The paper is a map of the argument with the hard places marked.\"\n- The theorems are only as good as model existence: \"A theorem about every model is empty if there is none, so these come first.\"\n- Several existence results are non-constructive, e.g. \"an object σ that exists but is not constructed\".",
+ "relation_to_scholze_deninger_connes": "DENINGER (sourced)\n- Overview §4.4: in the two-leg definition \"Frobenius is replaced by a dilation of the real scale, closer to Deninger's dynamical picture than to an endomorphism of Spec Z. The legs are positive real numbers rather than points of Spec Z.\"\n- Proofs paper §14.1: \"The picture of primes as closed orbits of length log p of a flow is Deninger's [40]; the comparison is ours.\" The base Θ \"plays the role of Spec Z with a flow\".\n- Scholze's notes describe the same picture: \"Deninger analogized Spec(Z) to a three-manifold equipped with a flow ... The periodic orbits of the flow should be precisely the embedded circles Spec(F_p) ⊂ Spec(Z), which should be an orbit of length log(p)\".\n- So the repository realises the shape of Deninger's picture (a flow, closed orbits of length log p, zeros as flow frequencies on a Hilbert space) inside an abstract rank lattice. It does not do so on a foliated space with cohomology.\n- My inference: \"points are zeros\" is a Hilbert–Pólya/Deninger-type statement, but it is derived from RH (it \"uses the Riemann hypothesis for ζ\"). It cannot be read as the cause of RH.\n\nSCHOLZE'S SHTUKAS OVER Spec Z (sourced, his own words)\n- MathOverflow answer to Q518553 (10 Dec): \"critically, I think the \"key definition\" mentioned by Alpöge may be different from the definition of shtukas.\"; \"with \"absolute shtuka\" he means the same (hypothetical) object that I call a \"shtuka over Spec(Z)\"\"; for diophantine problems \"it is not so much the shtukas themselves that are relevant, but the space they are defined on, which is some Weil-type incarnation of Spec(Z) that supports a notion of \"differentials\"\".\n- His edits: \"[Edit (14.12.26): The Lean announced by Alpöge has been made public. Alpöge told me that the definition of shtukas is not in there.]\" and \"[Edit (29.12.26): The announced definition of shtukas seems to be in this GitHub repository, which also proves global Langlands among many other things. Independently, a preliminary version of my lecture notes is here. The relation, if any, remains unclear to me.]\"\n- Lecture notes \"Shtukas over Spec(Z): Ein Jugendtraum\" (Dec 2026): \"Dream. There is a theory of shtukas over Spec(Z). ... Disclaimer. I cannot currently construct the theory.\" \"No AI was used in the generation of the ideas, or any part of this manuscript.\" Footnote 6: \"Independently, while this course was going on, a proposed definition of shtukas over Spec(Z) has appeared, resolving virtually all the questions mentioned above, via very heavy use of AI; cf. https://github.com/constantterm/gln. The relation to the contents of this course is not clear to me.\"\n- His intended object is geometric: a functor S ↦ (Spec Z)^Weil_S to \"Gelfand stacks\", with \"an action of R≥1 ... rescaling the norm\", closed subspaces (Spec F_p)^Weil, Fargues–Fontaine curves as quotients, and shtukas as (roughly) \"vector bundles on punctured three-manifolds\".\n- The guide's comparison (overview v1.2, \"Why a real scale?\"): the library's features (filtrations locally constant in a real scale and changing only at legs; scale ×p matched with Frobenius at p; a flow moving both legs) \"can be read in this way. ... This comparison is ours. Scholze mentions the repository in a footnote and writes that its relation to his course is not clear to him. We have not found in the library the space he hopes to attach to Spec Z, bundles on it, or the cohomology of a global moduli space of shtukas. Nor do his notes explain the proof of RH in Section 6, which rests on intersection numbers and their sign.\"\n- ULAM.AI on the December structure: \"the expected notion is a family over test objects S with one action which specialises to all Frobenius maps, while the present one is a single object with two unrelated symmetries and no family\"; \"What is not known to us is any functor.\"\n- An unreviewed Zenodo preprint (C. Zeng, 30 Dec) proposes \"bridge hypotheses (H1)–(H4)\" between the two. It is conditional and not by a known specialist.\n\nF_1 / \"ABSOLUTE\" GEOMETRY (sourced)\n- Scholze's notes: \"A common theme will be that it will actually not be useful to contemplate what F1 might be; I do not believe in Spec(F1), but I believe in (various incarnations of) Spec(Z)×Spec(Z).\"\n- A MathOverflow commenter traces Alpöge's word \"absolute\" to F_1 usage (Manin's \"absolute motives\").\n- Overview: \"There is no need here for a scheme with one absolute Frobenius.\"\n- My inference: the repository's stand-in for \"Spec Z × Spec Z\" is the device of independent \"sites\" (tensor factors) in the World. It is not a fibre product over F_1.\n\nCONNES (not found)\n- I found no passage in the guides and no expert comment comparing the construction with Connes's adèle-class-space or Weil-positivity programme.\n- Scholze's notes only acknowledge \"the long line of works of Connes, Consani and Marcolli pursuing the dream of \"understanding the geometry of Spec(Z)\" along slightly different lines.\"\n- My inference: there is a formal overlap, since the model's flow group Z is a quotient of the idèle class group C_K, the group Connes's approach also acts with. The guides also compare the second proof's inequality to \"Weil's criterion ... positivity of a quadratic functional on test functions\", \"a one-sided, approximate statement of that kind\". No source claims an actual connection.\n\nDRINFELD / LAFFORGUE (sourced)\n- The guides' dimension count for the shtuka field, 2r = (r−1)+(r−1)+1+1, \"is the same count as for Drinfeld's shtukas\"; the group action \"moves the second leg by a power of \"Frobenius\" and fixes the first, as a partial Frobenius does on Drinfeld's moduli space\".\n- But \"The source does not construct a space.\"\n- The mirror symmetry is built \"by reducing the model modulo primes p → ∞, where a genuine Frobenius is available.\"",
+ "expert_assessments": [
+  {
+   "who": "Peter Scholze (MPIM Bonn), MathOverflow answer to Q518553, edit of 29.12.26",
+   "quote": "The announced definition of shtukas seems to be in this GitHub repository, which also proves global Langlands among many other things. Independently, a preliminary version of my lecture notes is here. The relation, if any, remains unclear to me.",
+   "url": "https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe",
+   "date": "2026-12-29"
+  },
+  {
+   "who": "Peter Scholze, same MathOverflow answer (original text 10 Dec, and 14 Dec edit)",
+   "quote": "critically, I think the \"key definition\" mentioned by Alpöge may be different from the definition of shtukas. ... [Edit (14.12.26): The Lean announced by Alpöge has been made public. Alpöge told me that the definition of shtukas is not in there.]",
+   "url": "https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe",
+   "date": "2026-12-10 / 2026-12-14"
+  },
+  {
+   "who": "Peter Scholze, lecture notes 'Shtukas over Spec(Z): Ein Jugendtraum', Lecture I and footnote 6",
+   "quote": "Disclaimer. I cannot currently construct the theory. ... Independently, while this course was going on, a proposed definition of shtukas over Spec(Z) has appeared, resolving virtually all the questions mentioned above, via very heavy use of AI; cf. https://github.com/constantterm/gln. The relation to the contents of this course is not clear to me.",
+   "url": "https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf",
+   "date": "2026-12 (posted about 29 Dec)"
+  },
+  {
+   "who": "Peter Scholze on Lean Zulip, as quoted by the AI-written digest Post-Cutoff (secondary; I did not read the thread itself)",
+   "quote": "Things are proved now ... obviously without any understanding of what's going on … I doubt there's any real trouble generalizing to every reductive group ... maybe there is an extra argument required in general",
+   "url": "https://postcutoff.com/e/2026-12-29-anonymous-lean-langlands-reciprocity-gln-grand-riemann-hypothesis/",
+   "date": "2026-12-29"
+  },
+  {
+   "who": "Andrew Sutherland (MIT), verification page for constantterm/gln",
+   "quote": "Whether they say what their names suggest is a separate question, which these checks do not answer: the challenge defines everything its statements use on top of Mathlib, in 37,779 lines.",
+   "url": "https://math.mit.edu/~drew/gln/",
+   "date": "2026-12-29, updated 2026-12-31"
+  },
+  {
+   "who": "Michael Rubinstein (Waterloo), landing page for the guides (his own note)",
+   "quote": "As he notes, such checks confirm that the proofs are valid, not that the statements mean what their names suggest.",
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/",
+   "date": "2026-12-31"
+  },
+  {
+   "who": "Reading guide 'at the behest of' Rubinstein (AI authors: Claude Opus 5.5/5.6, Codex Astra 6.3, Gemini Neon), overview §4.4, on the name 'shtuka'",
+   "quote": "None of the three constructions above comes with such a moduli space. The name is an analogy, and the analogy is closer for some than for others. ... What they record (intersection numbers, a Hodge-type sign, equivariance under changes of adelic frame, and fixed chains seen by the intersection numbers) is the numerical shadow of the intersection theory on moduli of shtukas",
+   "url": "https://math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-overview.pdf",
+   "date": "2026-12-29 (v1.1)"
+  },
+  {
+   "who": "Same guide, overview v1.2, comparison with Scholze's notes",
+   "quote": "We have not found in the library the space he hopes to attach to Spec Z, bundles on it, or the cohomology of a global moduli space of shtukas. Nor do his notes explain the proof of RH in Section 6, which rests on intersection numbers and their sign.",
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-overview-v1.2.pdf",
+   "date": "2026-12-30"
+  },
+  {
+   "who": "Proofs paper 'at the behest of' Rubinstein (AI authors: Claude Fable 5.2, Codex Astra 6.3, Gemini Neon), §11.7, on the sign inequality behind higher-rank GRH",
+   "quote": "We cannot say more about why this works. The analogous statement for varieties over finite fields is an open conjecture, as noted after Definition 11.5, and we did not find the point of the argument at which characteristic zero, or the special nature of these varieties, is essential. Of all the steps in Sections 11 and 12, this is the one most in need of an independent reading.",
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-proofs.pdf",
+   "date": "2026-12-31"
+  },
+  {
+   "who": "Same proofs paper, §3.9 and §27.3, on the model",
+   "quote": "We also do not know a concrete description of the first model, for example as subspaces of a vector space over K with normalized dimension ... The model, numerical shtukas, covers and the Langlands group of Section 14 are new. For these there is nothing to compare.",
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-proofs.pdf",
+   "date": "2026-12-31"
+  },
+  {
+   "who": "Kevin Buzzard (Imperial) on Lean Zulip, as quoted by Post-Cutoff (secondary)",
+   "quote": "Only GL_n but I would imagine it's only a matter of time before the correct generality is established ... it looks to me like these might all have been proved ... I haven't checked the statements",
+   "url": "https://postcutoff.com/e/2026-12-29-anonymous-lean-langlands-reciprocity-gln-grand-riemann-hypothesis/",
+   "date": "2026-12-29 / 2026-12-31"
+  },
+  {
+   "who": "Kevin Buzzard on Lean Zulip, 28 Dec, before the repository appeared, on reciprocity stated through a Langlands group (as quoted by Post-Cutoff; secondary)",
+   "quote": "someone writing down some group involving generators and relations set up so that it satisfies the formal claim but would clearly not be what an expert wants",
+   "url": "https://postcutoff.com/e/2026-12-29-anonymous-lean-langlands-reciprocity-gln-grand-riemann-hypothesis/",
+   "date": "2026-12-28"
+  },
+  {
+   "who": "John Baez, Mastodon, announcing the repository against his Post-Millennium Problem 1",
+   "quote": "If verified, this would be a small but nontrivial step toward solving problem 1. ... Lean-verified proofs that no humans can understand don't count as solutions, though they could serve as a step toward the ultimate goal.",
+   "url": "https://mathstodon.xyz/@johncarlosbaez/117870063564509659",
+   "date": "2026-12-29"
+  },
+  {
+   "who": "John Baez, reply in the same Mastodon thread",
+   "quote": "It's \"formally verified\" in some sense, but we don't yet know *what* was formally verified! This is far from any sort of \"end state\". It's just the beginning of a long process",
+   "url": "https://mathstodon.xyz/@johncarlosbaez/117870063564509659",
+   "date": "2026-12-31"
+  },
+  {
+   "who": "John Baez, Azimuth blog 'New Number Theory Results' (read via a mirror), on the tensor-geometry ideas shared by the December proofs",
+   "quote": "So what is arithmetic tensor geometry? It's not easy to get good explanations yet: I'm not even sure it makes sense!",
+   "url": "https://www.readpipe.org/posts/63a472f1-ab53-4753-a46f-b3485f4ea3a0",
+   "date": "2026-12-13"
+  },
+  {
+   "who": "Peter Woit (Columbia), Not Even Wrong, comment on his post 'The Singularity', on Alpöge's 'right definition'",
+   "quote": "if the speculation is correct that they have come up with new definitions allowing a reformulation of arithmetic geometry that makes geometric function field arguments now work in the arithmetic case, that's something really dramatic.",
+   "url": "https://www.math.columbia.edu/~woit/wordpress/?p=16037",
+   "date": "2026-12-09"
+  },
+  {
+   "who": "Peter Woit, later comment on the same post",
+   "quote": "I'm getting very confused here: lots of talk of a new definition that will revolutionize mathematics, but it's not getting written down anywhere where people can find it????",
+   "url": "https://www.math.columbia.edu/~woit/wordpress/?p=16037",
+   "date": "2026-12-19"
+  },
+  {
+   "who": "Yiannis Sakellaridis (Johns Hopkins), comment on Woit's blog, speculating before any proofs were released",
+   "quote": "From the announcement only, it's reasonable to speculate that some version of shtukas with multiple legs was found over number fields, with credit given to Scholze and co. If that's the case, and most of the other results follow from it (as many do over function fields), we're very far from the singularity, if that means AI research autonomy.",
+   "url": "https://www.math.columbia.edu/~woit/wordpress/?p=16037",
+   "date": "2026-12-08"
+  },
+  {
+   "who": "Hector Pasten (PUC Chile), to Scientific American, on significance (not on the objects)",
+   "quote": "This already allows you to interpret many objects from number theory in the automorphic world ... That's a really invaluable tool that previously we could only dream of. ... This is something that people saw as being really far in the future",
+   "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
+   "date": "2026-12-29"
+  },
+  {
+   "who": "Timothy Chow, MathOverflow comment on 'What the heck is arithmetic tensor geometry?' (about the December AI theories generally, not gln)",
+   "quote": "Who dares say that they fully understand any one of these multi-hundred-page proofs, let alone the general theory on which these proofs are supposedly based?",
+   "url": "https://mathoverflow.net/questions/519908/what-the-heck-is-arithmetic-tensor-geometry",
+   "date": "2026-12-22"
+  },
+  {
+   "who": "Will Sawin (Princeton), MathOverflow answer on arithmetic tensor geometry (OpenAI's framework, which shares the crossing-tensor root with the Alpöge library; not about gln)",
+   "quote": "The biggest thing I don't understand is why this ends up being so useful. In other words, why is changing (1) and (2) simultaneously the key to proving many other results over Z that were only previously known over F_q[T]?",
+   "url": "https://mathoverflow.net/questions/519908/what-the-heck-is-arithmetic-tensor-geometry",
+   "date": "2026-12-23"
+  },
+  {
+   "who": "Darij Grinberg, MathOverflow comment (on OpenAI's arithmetic tensor geometry, not gln)",
+   "quote": "It's not clear whether the \"there\" is really there. That the Lean proofs compiled doesn't mean that the LLMs were able to meaningfully extract their \"active ingredient\" into anything like a coherent theory",
+   "url": "https://mathoverflow.net/questions/519908/what-the-heck-is-arithmetic-tensor-geometry",
+   "date": "2026-12-22"
+  },
+  {
+   "who": "Daniel Litt (Toronto), X post read via a mirror; about OpenAI's proof of the Tate conjecture for divisors, not gln; relevant only by analogy",
+   "quote": "The reliance on complexity theory (beyond tensor rank) seems to me to be basically set dressing. ... There's a huge amount of choice in the setup--for example, the geometric choices made in the informal argument and the Lean formalization are substantially different.",
+   "url": "https://www.teapawt.org/littmath",
+   "date": "2026-12-25"
+  },
+  {
+   "who": "Frank Calegari (Chicago), Persiflage, on the November RH proof (I found nothing from him on gln)",
+   "quote": "So to put it another way, and to update my initial answer: Amazing! Now the work on RH can begin.",
+   "url": "https://galoisrepresentations.org/2026/11/23/initial-thoughts-on-rh/",
+   "date": "2026-11-23"
+  },
+  {
+   "who": "Terence Tao (UCLA), blog, on the November GRH proof (I found nothing from him on gln)",
+   "quote": "the strategy of proof (which, from very initial analysis, appears to use the full power of modern developments on the Langlands program and arithmetic geometry)",
+   "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+   "date": "2026-11-20"
+  },
+  {
+   "who": "Levent Alpöge (Anthropic), X post of 7 Dec announcing the 41 statements (read via a mirror)",
+   "quote": "6. a plausible candidate notion of absolute shtuki ... the key thing searched for and eventually found was the right definition, at which point everything was ready. in number theory we all felt some such thing must be behind the scenes somewhere ... personally it feels like finally being able to meet the integers for the first time.",
+   "url": "https://teapawt.org/__alpoge__",
+   "date": "2026-12-07"
+  },
+  {
+   "who": "Levent Alpöge, X post of 18 Dec (read via a mirror)",
+   "quote": "While The Definition is pure mathematics, we had some concern it could accelerate cryptographic research, and so were erring on the side of caution and not releasing the arguments until we could further investigate their implications safely.",
+   "url": "https://teapaw.org/__alpoge__/status/2134034224642773475",
+   "date": "2026-12-18"
+  },
+  {
+   "who": "Rubinstein-directed AI write-up of the December Alpöge–Anonymous–Claude release (Sernau's edition)",
+   "quote": "All forty-one theorems use one construction, and it lies below the geometry of curves. ... Nor is the construction a shtuka in Drinfeld's sense.",
+   "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_41_statements/",
+   "date": "2026-12-19"
+  },
+  {
+   "who": "ULAM.AI, 'Shtukas over Spec Z: definition, calculus and use' (AI-lab paper on the December structure; the identification is explicitly its own inference)",
+   "quote": "the expected notion is a family over test objects S with one action which specialises to all Frobenius maps, while the present one is a single object with two unrelated symmetries and no family.",
+   "url": "https://www.ulam.ai/archive/shtukas-over-spec-z.pdf",
+   "date": "2026-12-15"
+  },
+  {
+   "who": "Seewoo Lee (EPFL) on the repository's Maass-form definitions only, as quoted by Post-Cutoff (secondary)",
+   "quote": "I'm pretty sure that the definitions are correct",
+   "url": "https://postcutoff.com/e/2026-12-29-anonymous-lean-langlands-reciprocity-gln-grand-riemann-hypothesis/",
+   "date": "2026-12-30"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/",
+   "title": "The Langlands program over number fields: the Lean repository constantterm/gln (Rubinstein)",
+   "relevance": "Landing page. Lists the claims, names the AI authors of the two guides, and says which versions exist (overview v1.3 of 31 Dec; proofs paper v0.7.1)."
+  },
+  {
+   "url": "https://math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-overview.pdf",
+   "title": "Overview: Riemann, Ramanujan and Selberg (the fetch tool returned v1.1, 29 Dec)",
+   "relevance": "Main source for how RH is proved (§2–§6), what replaces a curve and Frobenius (§2.1–2.4), the three shtuka constructions and 'How far is the name justified?' (§4.4), and covers (§5.1, §8.1)."
+  },
+  {
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-overview-v1.2.pdf",
+   "title": "Overview v1.2 (30 Dec)",
+   "relevance": "Adds 'field in the library's own sense', the shtuka field with two legs, and the 'Why a real scale?' comparison with Scholze's notes, including what was not found in the library."
+  },
+  {
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-proofs.pdf",
+   "title": "The Langlands program over number fields: ideas and structure of the proofs (279 pp., v0.7.1)",
+   "relevance": "Deepest available description: §1.2–1.4 (limits; the 29 statements incl. points_are_zeros and shtukas_definition), §3 (model, codes, World, charged bits, crossing tensor), §4 (Weil inequality), §6.8 (Alpöge-style adelic model), §7 (points and zeros), §11 (numerical shtukas, sign inequality), §14.1 (Langlands group, Deninger), §27 (where the weight lies), App. A.3 (uses of 'shtuka')."
+  },
+  {
+   "url": "https://math.mit.edu/~drew/gln/",
+   "title": "Sutherland: Verification files for Lean proofs of Langlands reciprocity for GL_n",
+   "relevance": "Kernel-check status (6 of 8 passed, nothing rejected), the 29 headline names, and the caveat that checks do not show what the statements mean."
+  },
+  {
+   "url": "https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe",
+   "title": "MathOverflow 518553 with Scholze's answer and edits",
+   "relevance": "Scholze's own words on 'absolute shtuka' = 'shtuka over Spec(Z)', the key-definition caveat, and the 12.12, 14.12, 19.12 and 29.12 edits; also the F_1 comment on 'absolute'."
+  },
+  {
+   "url": "https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf",
+   "title": "Scholze, Shtukas over Spec(Z): Ein Jugendtraum (lecture notes, Dec 2026)",
+   "relevance": "Footnote 6 on the repository; Deninger picture; 'I do not believe in Spec(F1)'; 'I cannot currently construct the theory'; the intended (Spec Z)^Weil with R≥1 action; Connes acknowledgment."
+  },
+  {
+   "url": "https://postcutoff.com/e/2026-12-29-anonymous-lean-langlands-reciprocity-gln-grand-riemann-hypothesis/",
+   "title": "Post-Cutoff: The proof without an author has passed its hardest test (AI-written digest)",
+   "relevance": "Secondary source for Lean Zulip quotes (Scholze, Buzzard, Seewoo Lee), the single code comment naming 'Number Theory of Everything', and who has read which statements."
+  },
+  {
+   "url": "https://kingy.ai/blog/langlands-proof/",
+   "title": "The anonymous Langlands proof shares code with a Claude project",
+   "relevance": "Code-overlap analysis with the December Alpöge release; the AdelicModel comment; summary of the Scholze–Buzzard exchange; Raum's statement audit."
+  },
+  {
+   "url": "https://mathstodon.xyz/@johncarlosbaez/117870063564509659",
+   "title": "John Baez, Mastodon thread of 29–31 Dec on the repository",
+   "relevance": "Baez's assessment: a step, not a solution; 'we don't yet know *what* was formally verified'."
+  },
+  {
+   "url": "https://mathstodon.xyz/@johncarlosbaez/117847202453280950",
+   "title": "John Baez, Mastodon 25 Dec (Post-Millennium Problem 1) and replies",
+   "relevance": "Baez's rules: Lean proofs nobody understands do not count. The post predates the repository."
+  },
+  {
+   "url": "https://www.readpipe.org/posts/63a472f1-ab53-4753-a46f-b3485f4ea3a0",
+   "title": "Baez, New Number Theory Results (13 Dec, mirror)",
+   "relevance": "Baez on arithmetic tensor geometry: 'I'm not even sure it makes sense'."
+  },
+  {
+   "url": "https://www.math.columbia.edu/~woit/wordpress/?p=16037",
+   "title": "Woit, The Singularity (8 Dec) and comments",
+   "relevance": "Quotes Alpöge's 'right definition' announcement; Woit's and Sakellaridis's reactions; commenters on 'Adelic Model' and an AI paraphrase of it."
+  },
+  {
+   "url": "https://www.math.columbia.edu/~woit/wordpress/?p=16084",
+   "title": "Woit, The Case for Human Mathematics (27 Dec)",
+   "relevance": "Scholze podcast and notes; update noting the anonymous drop."
+  },
+  {
+   "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_41_statements/",
+   "title": "Alpöge–Anonymous–Claude Lean files (Sernau's version) described (Rubinstein-directed, 19 Dec)",
+   "relevance": "What the December shared construction is and how it is used (heights, digits, 'gains at the primes are paid for by size'); 'not a shtuka in Drinfeld's sense'."
+  },
+  {
+   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/",
+   "title": "Sutherland: Verification files for Lean proofs of the Alpöge–Anonymous–Claude results",
+   "relevance": "The 12–16 Dec release: 41 statements, readable edition, all checks pass, same meaning caveat."
+  },
+  {
+   "url": "https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/names/renames.tsv",
+   "title": "renames.tsv of Sutherland's readable edition",
+   "relevance": "Editorial descriptions of ArithmeticGaussianGeometry, BinaryGaussianModel and IsFrobeniusRankInvariant."
+  },
+  {
+   "url": "https://github.com/AndrewVSutherland/alpoge-anon-claude",
+   "title": "README of the readable edition",
+   "relevance": "States that names are labels, not descriptions, and that descriptions are by Claude readers, not the authors."
+  },
+  {
+   "url": "https://www.ulam.ai/archive/shtukas-over-spec-z.pdf",
+   "title": "ULAM.AI, Shtukas over Spec Z: definition, calculus and use (15 Dec)",
+   "relevance": "Independent extraction of the December structure; comparison table with Scholze's expected notion; says no functor between them is known."
+  },
+  {
+   "url": "https://leventhorizon.com/entry/missing-definition",
+   "title": "Levent Horizon: Do the public Lean proofs define an absolute shtuka?",
+   "relevance": "Timeline of who named what (ArithmeticGaussianGeometry is an editors' name) and the missing author identification."
+  },
+  {
+   "url": "https://doi.org/10.5281/zenodo.25314480",
+   "title": "Washburn, One Obstruction Under Two Proofs (Zenodo, non-specialist)",
+   "relevance": "Reports that OpenAI's NoCrossing and Alpöge's DyadicCycleLowerBound are equivalent, the dependency chain to ArithmeticGaussianGeometry, and 0 occurrences of 'shtuka' in the December release. Unreviewed."
+  },
+  {
+   "url": "https://mathoverflow.net/questions/519908/what-the-heck-is-arithmetic-tensor-geometry",
+   "title": "MathOverflow 519908: What the heck is arithmetic tensor geometry?",
+   "relevance": "Sawin, Chow and Grinberg on how little is understood of the tensor/complexity layer shared by the December proofs."
+  },
+  {
+   "url": "https://www.teapawt.org/littmath",
+   "title": "Daniel Litt posts (mirror of X)",
+   "relevance": "Litt's view that the complexity-theory layer in an OpenAI proof is 'set dressing' and that the set-up has 'a huge amount of choice'. Not about gln."
+  },
+  {
+   "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
+   "title": "Scientific American, 29 Dec",
+   "relevance": "Pasten's quotes on significance."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51102377",
+   "title": "Hacker News item 51102377",
+   "relevance": "General discussion; I found no identifiable expert assessing the objects. Enthusiastic 'hidden foundation' claims there come from anonymous users who say they do not fully understand the definition."
+  },
+  {
+   "url": "https://teapawt.org/__alpoge__",
+   "title": "Alpöge's X posts of 7 and 18 Dec (mirror)",
+   "relevance": "Primary wording of 'a plausible candidate notion of absolute shtuki' / 'the right definition' and why 'The Definition' was withheld."
+  },
+  {
+   "url": "https://galoisrepresentations.org/2026/11/23/initial-thoughts-on-rh/",
+   "title": "Calegari, Initial Thoughts on RH",
+   "relevance": "Calegari's stance on the November proof; his December posts do not address gln."
+  },
+  {
+   "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+   "title": "Tao, blog post of 20 Nov",
+   "relevance": "Tao's first impression of the November GRH proof; nothing found from him on gln."
+  },
+  {
+   "url": "https://postprint.net/sources/01a2c6bd-10f3-7136-9ff6-ca35cb58ab0d",
+   "title": "Zeng, Lattice-Filtered Shtukas and the Rees Bridge (Zenodo, 30 Dec)",
+   "relevance": "Unreviewed, conditional attempt to connect the repository's filtrations to Scholze's notes. Abstract only read."
+  }
+ ],
+ "could_not_find": [
+  "Overview v1.3 (31 Dec): the fetch tool served cached v1.1 for GLN-overview.pdf, and I read v1.2 by its explicit URL. Direct fetch of www.math.uwaterloo.ca failed (host not resolvable from this session); it would have to be allowed in the session's network settings.",
+  "The Lean Zulip thread 'Langlands for GLn over number fields + other results by anon' itself. Scholze's 'Things are proved now' and Buzzard's remarks are quoted second-hand from Post-Cutoff and kingy.ai.",
+  "Any statement by Terence Tao about constantterm/gln or its objects. I found only his 20 Nov post on the first GRH proof and general Mastodon remarks.",
+  "Any statement by Frank Calegari about constantterm/gln. His posts through 30 Dec do not discuss it.",
+  "Any comparison of the repository's objects with Connes's approach, by the guides or by any expert.",
+  "Any named mathematician asserting that the model, numerical shtukas or 'ArithmeticGaussianGeometry' are the conceptually right objects, or identifying them with Scholze's shtukas over Spec(Z). Equally, no named specialist dismissing them.",
+  "A statement from the repository's author, or from Alpöge after 29 Dec, saying which definition is the announced 'absolute shtuka'. The headline shtukas_definition is described by the guides as 'only an analogy' and as different from the numerical shtukas used for GRH.",
+  "Expert commentary in Hacker News item 51102377: no identifiable expert found.",
+  "Daniel Litt's specific post (status 2136293985635221999) could not be opened. His 25 Dec thread, read via a mirror, concerns OpenAI's Tate-conjecture proof, not gln.",
+  "Timothy Chow's reported statement that the key definition is 'Adelic Model': seen only via a commenter on Woit's blog, not in the original Zulip message.",
+  "W. D. Banks's arXiv 2612.09198 (account of the November proof): not examined.",
+  "Martin Raum's MathInery report and the GitHub issues on the statements: not read directly, only through secondary summaries.",
+  "Independent human reading of the decisive inputs. The guides themselves did not read the proofs of the sign inequality (S1), the slope axiom, the crossing theorem's six claims, or the existence of the ambient models."
+ ]
+}
