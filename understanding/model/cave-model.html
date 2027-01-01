@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cave model of the gln proof</title>
+<meta name="claude:search" content="A plain-language picture of the anonymous 18-million-line Lean proof constantterm/gln, drawn as Plato's cave: a spark, a fire, a second lantern, objects on a ledge and the famous theorems as shadows on the wall. Fifteen numbered parts each say what the piece is, what it does in the proof and how far it can be trusted. Includes a table of where the lines of code sit and a short answer to whether these are the real objects behind the Riemann hypothesis and the Langlands program. An explainer, a proof map, a labelled diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bitter:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a museum exhibit. One dark cutaway drawing of the cave on top, then numbered placards in the order the proof runs. */
+:root{
+  --bg:#eceeed; --surface:#ffffff; --ink:#1a2123; --muted:#566265; --line:#d2d8d7;
+  --accent:#b8440f;
+  --ok:#0f6f63; --new:#4346a8; --risk:#b3261e; --ghost:#6b7779;
+  --ok-bg:#dff1ee; --new-bg:#e6e7fa; --risk-bg:#fbe4e1; --ghost-bg:#e6e9e9;
+  --display:"Bitter", Georgia, "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* the cave drawing keeps one palette in both themes: a cave is dark */
+  --c-rock:#0c1113; --c-air:#172024; --c-ground:#283236; --c-stone:#38454a; --c-stone-top:#4c5b61;
+  --c-wall:#46545a; --c-shadow:#0e1417; --c-text:#e8eeee; --c-dim:#a9b6b8;
+  --c-fire1:#ffe08a; --c-fire2:#ffab3d; --c-fire3:#f0641c; --c-ray:#ffb54d; --c-marker:#ffb54d; --c-day:#cfe5ee;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#121719; --surface:#1b2225; --ink:#e6ecec; --muted:#9caaac; --line:#2f3b3e;
+    --accent:#f29a63;
+    --ok:#57c9b4; --new:#aeb1ff; --risk:#ff9288; --ghost:#94a1a3;
+    --ok-bg:#153a35; --new-bg:#25274f; --risk-bg:#4a1f1b; --ghost-bg:#2a3335;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121719; --surface:#1b2225; --ink:#e6ecec; --muted:#9caaac; --line:#2f3b3e;
+  --accent:#f29a63;
+  --ok:#57c9b4; --new:#aeb1ff; --risk:#ff9288; --ghost:#94a1a3;
+  --ok-bg:#153a35; --new-bg:#25274f; --risk-bg:#4a1f1b; --ghost-bg:#2a3335;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.8rem,4.2vw,2.7rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+code,.mono{font-family:var(--mono);font-size:.84em}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.15rem;max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0;list-style:none;color:var(--muted);font-size:.95rem}
+.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* the drawing */
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line);background:var(--c-rock)}
+.scroll svg{display:block;width:100%;min-width:900px;height:auto}
+figcaption{color:var(--muted);font-size:.95rem;max-width:80ch}
+.t{font-family:var(--body);fill:var(--c-text);font-size:12.5px}
+.t-dim{fill:var(--c-dim)}
+.t-sm{font-size:11.5px}
+.t-wall{fill:#dfe7e8}
+.mk circle{fill:var(--c-marker);stroke:#1a1208;stroke-width:1.5}
+.mk text{font-family:var(--body);font-weight:700;font-size:13px;fill:#1a1208}
+.mk{cursor:pointer}
+.mk:focus-visible{outline:none}
+.mk:focus-visible circle,.mk.is-lit circle{stroke:#ffffff;stroke-width:3.5}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;padding:0;margin:0;list-style:none;font-size:.95rem}
+.legend li{display:flex;gap:8px;align-items:baseline;max-width:34ch}
+.chip{display:inline-block;font-family:var(--mono);font-size:.74rem;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.chip.ok{color:var(--ok);background:var(--ok-bg)}
+.chip.new{color:var(--new);background:var(--new-bg)}
+.chip.risk{color:var(--risk);background:var(--risk-bg)}
+.chip.ghost{color:var(--ghost);background:var(--ghost-bg)}
+
+/* placards */
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--ghost);scroll-margin-top:16px}
+.part[data-s="ok"]{border-top-color:var(--ok)}
+.part[data-s="new"]{border-top-color:var(--new)}
+.part[data-s="risk"]{border-top-color:var(--risk)}
+.part.is-lit{box-shadow:0 0 0 3px var(--accent)}
+.part-head{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c-marker);color:#1a1208;font-weight:700;display:grid;place-items:center;border:1.5px solid #1a1208;font-family:var(--body);font-size:1rem;cursor:pointer;padding:0}
+.part-title{display:flex;flex-direction:column;gap:4px;min-width:0}
+.repo{color:var(--muted);overflow-wrap:anywhere}
+.part dl{margin:0;display:flex;flex-direction:column;gap:8px}
+.part dt{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.part dd{margin:0}
+.part .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.key{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:16px 18px;max-width:80ch}
+
+/* tables */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:none}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict td:first-child{font-weight:700;min-width:15ch}
+section{display:flex;flex-direction:column;gap:14px}
+.prose{max-width:72ch;display:flex;flex-direction:column;gap:10px}
+.note{color:var(--muted);font-size:.95rem;max-width:80ch}
+ul.src{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:.95rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Plain-language model of github.com/constantterm/gln</p>
+  <h1>The 18-million-line proof, as a cave</h1>
+  <p class="lede">Yes, there is a structure underneath the shtuka, and it matters more. Read the picture from left to right. A spark lights a fire. The fire lights a few objects on a ledge, and they throw the first shadows onto the wall. A second, separate lantern is needed for the last and biggest shadow. Nothing here is physical: the fire, the clock and the sheets are pictures of abstract algebra.</p>
+  <ul class="facts">
+    <li><b>129,500</b> files</li>
+    <li><b>18.2 million</b> lines of Lean</li>
+    <li><b>29</b> headline theorems</li>
+    <li><b>6 of 8</b> independent machine checks passed, <b>0</b> failed</li>
+    <li>anonymous, posted <b>29 Dec 2026</b></li>
+  </ul>
+</header>
+
+<figure>
+  <div class="scroll">
+  <svg viewBox="0 0 1200 660" role="img" aria-label="Cutaway of a cave. From left to right: daylight outside that nobody has reached, a spark and a fire, five objects on a stone ledge, a hanging lantern, and a wall showing four shadows: the Riemann hypothesis, the Langlands bridge, the laws for GL n, and abelian varieties. Rays run from the fire through the objects to the shadows, and from the lantern to the Langlands bridge. The whole cave stands on a ground layer, the proof checker.">
+    <defs>
+      <linearGradient id="dayGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#cfe5ee"/>
+        <stop offset="1" stop-color="#172024"/>
+      </linearGradient>
+      <radialGradient id="fireGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ff9a3c" stop-opacity="0.42"/>
+        <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+      </radialGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#a9b6b8"/>
+      </marker>
+    </defs>
+
+    <!-- rock, tunnel to daylight, cave air -->
+    <rect x="0" y="0" width="1200" height="660" fill="#0c1113"/>
+    <polygon points="0,150 178,236 178,470 0,560" fill="url(#dayGrad)"/>
+    <path d="M176,124 Q176,58 262,58 L1108,58 Q1186,58 1186,132 L1186,560 L176,560 Z" fill="#172024"/>
+    <circle cx="312" cy="478" r="235" fill="url(#fireGlow)"/>
+
+    <!-- reading direction -->
+    <line x1="200" y1="34" x2="1150" y2="34" stroke="#a9b6b8" stroke-width="1.2" marker-end="url(#arr)"/>
+    <text class="t t-dim t-sm" x="200" y="24">proved first</text>
+    <text class="t t-dim t-sm" x="1150" y="24" text-anchor="end">proved last</text>
+
+    <!-- 14 daylight -->
+    <circle cx="62" cy="338" r="32" fill="#f4fbfd" fill-opacity="0.55" stroke="#1a2123" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text class="t t-sm" x="62" y="392" text-anchor="middle" fill="#1a2123" style="fill:#1a2123">daylight:</text>
+    <text class="t t-sm" x="62" y="407" text-anchor="middle" style="fill:#1a2123">the space</text>
+    <text class="t t-sm" x="62" y="422" text-anchor="middle" style="fill:#1a2123">nobody built</text>
+
+    <!-- 1 ground -->
+    <rect x="0" y="560" width="1200" height="100" fill="#283236"/>
+    <line x1="0" y1="560" x2="1200" y2="560" stroke="#4c5b61" stroke-width="2"/>
+    <text class="t" x="628" y="617">the ground: a machine that checks every step</text>
+
+    <!-- rays: fire to objects, objects to shadows -->
+    <g stroke="#ffb54d" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="6 5" fill="none">
+      <line x1="340" y1="455" x2="478" y2="434"/>
+      <line x1="340" y1="455" x2="562" y2="440"/>
+      <line x1="340" y1="455" x2="644" y2="440"/>
+      <line x1="340" y1="455" x2="728" y2="440"/>
+      <line x1="340" y1="455" x2="816" y2="438"/>
+      <line x1="620" y1="422" x2="952" y2="158"/>
+      <line x1="702" y1="420" x2="952" y2="258"/>
+      <line x1="786" y1="424" x2="952" y2="356"/>
+      <line x1="864" y1="432" x2="952" y2="454"/>
+    </g>
+
+    <!-- 2 spark -->
+    <polygon points="215,526 219,538 231,542 219,546 215,558 211,546 199,542 211,538" fill="#ffe08a"/>
+    <text class="t t-sm" x="215" y="480" text-anchor="middle">the spark</text>
+
+    <!-- 3 kindling: charged bits -->
+    <g fill="#ffd27a">
+      <circle cx="262" cy="551" r="3.2"/><circle cx="274" cy="546" r="2.6"/><circle cx="285" cy="553" r="3"/>
+      <circle cx="298" cy="549" r="2.4"/><circle cx="330" cy="552" r="3"/><circle cx="343" cy="547" r="2.6"/>
+      <circle cx="355" cy="553" r="3.2"/><circle cx="367" cy="549" r="2.4"/>
+    </g>
+    <text class="t t-sm" x="402" y="520" text-anchor="middle">charged</text>
+    <text class="t t-sm" x="402" y="534" text-anchor="middle">bits</text>
+
+    <!-- 4 fire: the World -->
+    <path d="M312,392 C338,428 368,452 362,500 C358,534 338,552 312,552 C286,552 264,534 262,500 C258,462 292,440 312,392 Z" fill="#f0641c"/>
+    <path d="M312,428 C328,452 346,470 342,504 C339,530 327,546 312,546 C297,546 284,530 282,506 C280,480 300,462 312,428 Z" fill="#ffab3d"/>
+    <path d="M312,470 C320,484 328,496 326,514 C324,530 319,540 312,540 C305,540 299,530 298,516 C297,500 306,488 312,470 Z" fill="#ffe08a"/>
+    <text class="t" x="312" y="350" text-anchor="middle">the fire: a new kind of space</text>
+
+    <!-- ledge -->
+    <rect x="455" y="468" width="432" height="92" fill="#38454a"/>
+    <rect x="455" y="468" width="432" height="6" fill="#4c5b61"/>
+    <g class="t t-sm" text-anchor="middle">
+      <text class="t t-sm" x="505" y="500">integers</text><text class="t t-sm" x="505" y="515">with a clock</text>
+      <text class="t t-sm" x="590" y="500">the curve</text>
+      <text class="t t-sm" x="672" y="500">sheets and</text><text class="t t-sm" x="672" y="515">their group</text>
+      <text class="t t-sm" x="756" y="500">two-pin</text><text class="t t-sm" x="756" y="515">gauge</text>
+      <text class="t t-sm" x="840" y="500">the dial</text>
+      <text class="t t-sm t-dim" x="671" y="545">the ledge: objects built inside the new space</text>
+    </g>
+
+    <!-- 5 clock -->
+    <circle cx="505" cy="436" r="27" fill="#172024" stroke="#e8eeee" stroke-width="2"/>
+    <g stroke="#e8eeee" stroke-width="2">
+      <line x1="505" y1="412" x2="505" y2="418"/><line x1="529" y1="436" x2="523" y2="436"/>
+      <line x1="505" y1="460" x2="505" y2="454"/><line x1="481" y1="436" x2="487" y2="436"/>
+    </g>
+    <line x1="505" y1="436" x2="519" y2="422" stroke="#ffb54d" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="505" cy="436" r="2.5" fill="#ffb54d"/>
+    <line x1="536" y1="446" x2="556" y2="446" stroke="#a9b6b8" stroke-width="1.2" marker-end="url(#arr)"/>
+
+    <!-- 6 curve with closed loops -->
+    <path d="M562,458 C572,430 588,424 598,440 C606,454 616,452 620,432" fill="none" stroke="#e8eeee" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="578" cy="446" r="6" fill="none" stroke="#ffb54d" stroke-width="1.8"/>
+    <circle cx="606" cy="442" r="4" fill="none" stroke="#ffb54d" stroke-width="1.8"/>
+
+    <!-- 8 stack of sheets -->
+    <g fill="#172024" stroke="#e8eeee" stroke-width="1.8" stroke-linejoin="round">
+      <polygon points="644,462 690,462 702,452 656,452"/>
+      <polygon points="644,450 690,450 702,440 656,440"/>
+      <polygon points="644,438 690,438 702,428 656,428"/>
+      <polygon points="644,426 690,426 702,416 656,416"/>
+    </g>
+
+    <!-- 9 two-pin gauge -->
+    <ellipse cx="756" cy="456" rx="32" ry="8" fill="#172024" stroke="#e8eeee" stroke-width="1.8"/>
+    <line x1="744" y1="456" x2="744" y2="420" stroke="#e8eeee" stroke-width="2"/>
+    <line x1="768" y1="456" x2="768" y2="426" stroke="#e8eeee" stroke-width="2"/>
+    <circle cx="744" cy="418" r="4" fill="#ffb54d"/><circle cx="768" cy="424" r="4" fill="#ffb54d"/>
+
+    <!-- 12 dial -->
+    <circle cx="840" cy="438" r="24" fill="#172024" stroke="#e8eeee" stroke-width="2"/>
+    <path d="M824,450 A20,20 0 1 1 856,450" fill="none" stroke="#a9b6b8" stroke-width="1.5"/>
+    <line x1="840" y1="438" x2="852" y2="424" stroke="#ffb54d" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="840" cy="438" r="2.5" fill="#ffb54d"/>
+
+    <!-- 13 unused props on the floor -->
+    <rect x="902" y="545" width="26" height="8" transform="rotate(-14 915 549)" fill="none" stroke="#7c898c" stroke-width="1.8"/>
+    <circle cx="942" cy="551" r="6" fill="none" stroke="#7c898c" stroke-width="1.8"/>
+    <text class="t t-sm t-dim" x="922" y="497" text-anchor="middle">unused</text>
+
+    <!-- 11 lantern: a second, independent light -->
+    <line x1="884" y1="58" x2="884" y2="116" stroke="#a9b6b8" stroke-width="1.5"/>
+    <circle cx="884" cy="134" r="34" fill="#bfe3ff" fill-opacity="0.13"/>
+    <rect x="874" y="116" width="20" height="30" rx="3" fill="#dff1ff" stroke="#e8eeee" stroke-width="1.5"/>
+    <line x1="869" y1="116" x2="899" y2="116" stroke="#e8eeee" stroke-width="2"/>
+    <g stroke="#bfe3ff" stroke-width="1.4" stroke-opacity="0.8" stroke-dasharray="6 5" fill="none">
+      <line x1="897" y1="148" x2="944" y2="244"/>
+      <line x1="895" y1="150" x2="943" y2="342"/>
+    </g>
+    <text class="t t-sm" x="862" y="124" text-anchor="end">a second light:</text>
+    <text class="t t-sm" x="862" y="139" text-anchor="end">older-style machinery</text>
+
+    <!-- wall and shadows -->
+    <rect x="952" y="100" width="222" height="448" rx="6" fill="#46545a"/>
+    <text class="t t-sm t-dim" x="1063" y="90" text-anchor="middle">the wall: what everyone could already see</text>
+    <!-- 7 RH: zeros on one line -->
+    <line x1="1004" y1="128" x2="1004" y2="190" stroke="#0e1417" stroke-width="3"/>
+    <g fill="#0e1417"><circle cx="1004" cy="136" r="4.5"/><circle cx="1004" cy="152" r="4.5"/><circle cx="1004" cy="168" r="4.5"/><circle cx="1004" cy="184" r="4.5"/></g>
+    <text class="t t-wall" x="1030" y="154">Riemann</text><text class="t t-wall" x="1030" y="170">hypothesis</text>
+    <!-- 11 bridge -->
+    <path d="M986,276 Q1004,236 1022,276" fill="none" stroke="#0e1417" stroke-width="4"/>
+    <line x1="980" y1="276" x2="1028" y2="276" stroke="#0e1417" stroke-width="4"/>
+    <text class="t t-wall" x="1040" y="254">Langlands</text><text class="t t-wall" x="1040" y="270">bridge</text>
+    <!-- 10 laws for GLn: a family of lines -->
+    <g stroke="#0e1417" stroke-width="3"><line x1="992" y1="330" x2="992" y2="384"/><line x1="1004" y1="330" x2="1004" y2="384"/><line x1="1016" y1="330" x2="1016" y2="384"/></g>
+    <g fill="#0e1417"><circle cx="992" cy="342" r="3.5"/><circle cx="1004" cy="358" r="3.5"/><circle cx="1016" cy="372" r="3.5"/></g>
+    <text class="t t-wall" x="1034" y="346">laws for GL(n):</text><text class="t t-wall t-sm" x="1034" y="362">grand Riemann,</text><text class="t t-wall t-sm" x="1034" y="377">Ramanujan, Selberg</text>
+    <!-- abelian varieties: a ring shape -->
+    <ellipse cx="1004" cy="456" rx="22" ry="13" fill="#0e1417"/>
+    <ellipse cx="1004" cy="454" rx="9" ry="4" fill="#46545a"/>
+    <text class="t t-wall" x="1040" y="452">abelian</text><text class="t t-wall" x="1040" y="468">varieties</text>
+
+    <!-- numbered markers -->
+    <a class="mk" href="#part-1" data-part="1" aria-label="Part 1, the ground"><circle cx="606" cy="612" r="13"/><text x="606" y="616.5" text-anchor="middle">1</text></a>
+    <a class="mk" href="#part-2" data-part="2" aria-label="Part 2, the spark"><circle cx="215" cy="502" r="13"/><text x="215" y="506.5" text-anchor="middle">2</text></a>
+    <a class="mk" href="#part-3" data-part="3" aria-label="Part 3, charged bits"><circle cx="402" cy="552" r="13"/><text x="402" y="556.5" text-anchor="middle">3</text></a>
+    <a class="mk" href="#part-4" data-part="4" aria-label="Part 4, the fire"><circle cx="312" cy="372" r="13"/><text x="312" y="376.5" text-anchor="middle">4</text></a>
+    <a class="mk" href="#part-5" data-part="5" aria-label="Part 5, integers with a clock"><circle cx="505" cy="392" r="13"/><text x="505" y="396.5" text-anchor="middle">5</text></a>
+    <a class="mk" href="#part-6" data-part="6" aria-label="Part 6, the curve"><circle cx="590" cy="400" r="13"/><text x="590" y="404.5" text-anchor="middle">6</text></a>
+    <a class="mk" href="#part-7" data-part="7" aria-label="Part 7, the Riemann hypothesis"><circle cx="952" cy="158" r="13"/><text x="952" y="162.5" text-anchor="middle">7</text></a>
+    <a class="mk" href="#part-8" data-part="8" aria-label="Part 8, sheets and their group"><circle cx="672" cy="394" r="13"/><text x="672" y="398.5" text-anchor="middle">8</text></a>
+    <a class="mk" href="#part-9" data-part="9" aria-label="Part 9, the two-pin gauge"><circle cx="756" cy="392" r="13"/><text x="756" y="396.5" text-anchor="middle">9</text></a>
+    <a class="mk" href="#part-10" data-part="10" aria-label="Part 10, laws for GL n"><circle cx="952" cy="356" r="13"/><text x="952" y="360.5" text-anchor="middle">10</text></a>
+    <a class="mk" href="#part-11" data-part="11" aria-label="Part 11, the lantern"><circle cx="884" cy="178" r="13"/><text x="884" y="182.5" text-anchor="middle">11</text></a>
+    <a class="mk" href="#part-12" data-part="12" aria-label="Part 12, the Langlands bridge"><circle cx="952" cy="258" r="13"/><text x="952" y="262.5" text-anchor="middle">12</text></a>
+    <a class="mk" href="#part-13" data-part="13" aria-label="Part 13, the dial"><circle cx="840" cy="392" r="13"/><text x="840" y="396.5" text-anchor="middle">13</text></a>
+    <a class="mk" href="#part-14" data-part="14" aria-label="Part 14, unused props"><circle cx="922" cy="520" r="13"/><text x="922" y="524.5" text-anchor="middle">14</text></a>
+    <a class="mk" href="#part-15" data-part="15" aria-label="Part 15, daylight"><circle cx="62" cy="282" r="13"/><text x="62" y="286.5" text-anchor="middle">15</text></a>
+  </svg>
+  </div>
+  <figcaption>The proof runs left to right. Dashed rays show what each shadow is cast by: amber from the fire, pale blue from the lantern. The number on each part matches a card below; select a number to jump to it. On a narrow screen the picture scrolls sideways.</figcaption>
+</figure>
+
+<section aria-labelledby="h-legend">
+  <h2 id="h-legend">How to read the colours</h2>
+  <ul class="legend">
+    <li><span class="chip ok">textbook statement</span><span>About objects every number theorist already uses. On a first reading it says what its name says.</span></li>
+    <li><span class="chip new">new invention</span><span>Made for this proof. There is nothing older to compare it with, so its meaning is not yet reviewed.</span></li>
+    <li><span class="chip risk">riskiest step</span><span>New, and as strong as a famous open problem elsewhere.</span></li>
+    <li><span class="chip ghost">unused or not built</span><span>Present but idle, or missing from the repository altogether.</span></li>
+  </ul>
+  <p class="note">Parts 1 to 14 are all accepted by the proof checker, as reported by MIT. The colours are about meaning, which a checker cannot judge.</p>
+</section>
+
+<section aria-labelledby="h-parts">
+  <h2 id="h-parts">The fifteen parts, in the order the proof runs</h2>
+  <div class="parts">
+
+    <article class="part" id="part-1" data-s="ok">
+      <div class="part-head"><button class="num" type="button" data-show="1" aria-label="Show part 1 in the picture">1</button>
+        <div class="part-title"><h3>The ground: a machine that checks every step</h3><span class="repo mono">Lean kernel · Mathlib · comparator.json</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>A small, strict program. It accepts a proof only if every single step follows from the one before. It does not care who or what wrote the proof.</dd></div>
+        <div><dt>What it does here</dt><dd>Everything above stands on it. Andrew Sutherland at MIT ran it on isolated machines with several independent checkers. Six of eight checks passed. Two gave no answer because the unpacked proof (99.7 GB) is too big for that checker. None failed.</dd></div>
+        <div><dt>The catch</dt><dd>It confirms that the steps follow. It cannot tell whether a definition means what its name suggests. The author wrote 37,779 lines of definitions.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip ok">checked by machine</span></div>
+    </article>
+
+    <article class="part" id="part-2" data-s="new">
+      <div class="part-head"><button class="num" type="button" data-show="2" aria-label="Show part 2 in the picture">2</button>
+        <div class="part-title"><h3>The spark: two wires that cannot be faked</h3><span class="repo mono">Seed.claim · PlanarCrossing/ · about 12,500 lines</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>A puzzle-like fact about wiring. Two wires cannot be made to cross inside a square junction whose connecting cables have room for only about one wire's worth of information. That stays impossible even approximately, and even when a modest number of such junctions are added together.</dd></div>
+        <div><dt>What it does here</dt><dd>It makes the building material stiff. Without it, every size in the model could quietly shrink to zero and the proof would say nothing. It is the one fact the Riemann hypothesis proof is explicitly fed. The proof also leans on classical results about primes that the repository proves separately.</dd></div>
+        <div><dt>The catch</dt><dd>It is a new theorem. The reading guides know no shorter proof of it and no older result that implies it.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip new">new invention</span></div>
+    </article>
+
+    <article class="part" id="part-3" data-s="new">
+      <div class="part-head"><button class="num" type="button" data-show="3" aria-label="Show part 3 in the picture">3</button>
+        <div class="part-title"><h3>The kindling: charged bits</h3><span class="repo mono">ChargedBits/ · FirstChargedBitModelsExist</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>A huge supply of random quantities, called charges. Picture a pile of weighted coin flips. They must average to zero, be independent from one place to the next, and have no extreme outliers. That is bell-curve behaviour only up to a point. The exact bell-curve rule appears in a different part of the repository.</dd></div>
+        <div><dt>What it does here</dt><dd>It supplies pieces that are guaranteed not to line up by accident. Every later counting argument needs that.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip new">new invention</span></div>
+    </article>
+
+    <article class="part" id="part-4" data-s="new">
+      <div class="part-head"><button class="num" type="button" data-show="4" aria-label="Show part 4 in the picture">4</button>
+        <div class="part-title"><h3>The fire: a new kind of space</h3><span class="repo mono">Lin · World · GaussianModel/Foundations/</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>A space where the size of a piece can be any number, such as 0.37, instead of only 1, 2 or 3 dimensions. Each piece also has a height, a measure of how costly it is. The space comes with endless independent copies of itself, so it can be multiplied by itself.</dd></div>
+        <div><dt>What it does here</dt><dd>It stands in for something mathematicians wanted and never had: a surface made of the integers times the integers. Every later object is built inside it. This is the structure that matters more than the shtuka.</dd></div>
+        <div><dt>The catch</dt><dd>It is not one fixed space. The proof passes through a chain of such spaces, each reached as a limit of larger and larger grids of numbers, with several pieces picked by pure existence arguments. Each is proven to exist, and nobody can yet draw one. The reading guides say: "we do not know a concrete description of the first model."</dd></div>
+      </dl>
+      <div class="chips"><span class="chip new">new invention</span><span class="chip ghost">exists, no picture</span></div>
+    </article>
+
+    <article class="part" id="part-5" data-s="new">
+      <div class="part-head"><button class="num" type="button" data-show="5" aria-label="Show part 5 in the picture">5</button>
+        <div class="part-title"><h3>The integers, with a clock attached</h3><span class="repo mono">Code (used for the Riemann hypothesis) · Theta (the "integers code", used from part 8) · Flow</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>The whole numbers placed inside the new space as a moving family of pieces, driven by a clock. The built-in rule: run the clock forward by log p, and the family lines up with itself again at the prime p. The clock is an abstract group with a length attached. It is not physical time.</dd></div>
+        <div><dt>What it does here</dt><dd>Polynomials over a finite field have a built-in clockwork, called Frobenius. That clockwork is why their versions of these problems were solved decades ago. Ordinary numbers have none. This part gives them one.</dd></div>
+        <div><dt>The catch</dt><dd>The primes, their sizes and the fact that they are evenly spread are all written into this definition by hand. They go in here. They are not discovered here.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip new">new invention</span></div>
+    </article>
+
+    <article class="part" id="part-6" data-s="new">
+      <div class="part-head"><button class="num" type="button" data-show="6" aria-label="Show part 6 in the picture">6</button>
+        <div class="part-title"><h3>The curve: the integers start to behave like a curve</h3><span class="repo mono">Code · Curve · RiemannRoch</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>Once the clock rule holds at every prime, and using the known fact that primes are evenly spread, the integers obey a counting law modelled on the one for a curve over a finite field. All but finitely many primes show up as a closed loop. Its length is log p, or a whole-number fraction of that for a negligible set of primes. Different primes give different loops.</dd></div>
+        <div><dt>What it does here</dt><dd>It lets a proof from the 1940s, Weil's proof for curves, run on the real integers.</dd></div>
+        <div><dt>The catch</dt><dd>Curve and Riemann–Roch are the repository's names for its own look-alikes. They are not the textbook objects. No step up to here assumes the Riemann hypothesis.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip new">new invention</span></div>
+    </article>
+
+    <article class="part" id="part-7" data-s="ok">
+      <div class="part-head"><button class="num" type="button" data-show="7" aria-label="Show part 7 in the picture">7</button>
+        <div class="part-title"><h3>Shadow: the Riemann hypothesis</h3><span class="repo mono">Curve.bezout · weilInequality · Landau · RiemannHypothesis</span></div></div>
+      <dl>
+        <div><dt>How the shadow is cast</dt><dd>Count how often two shapes on the curve can cross. That count shows the primes cannot bunch up by more than about the square root of how far you have counted. A classical lemma of Landau turns that one-sided limit into the famous statement: every interesting zero of the zeta function sits on one line.</dd></div>
+        <div><dt>Size</dt><dd>649 files and about 89,000 lines. No shtuka appears anywhere in them.</dd></div>
+        <div><dt>An echo</dt><dd>A later result looks at solutions of the equation y² = x³ − x inside the model. They span a space on which the clock acts like a set of pure tones, and the number of independent solutions at each tone is at most the multiplicity of the matching zero. That result uses the Riemann hypothesis. It does not explain it.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip ok">textbook statement</span></div>
+      <p class="note">The last line is the standard library's own definition, so its meaning is not in doubt.</p>
+    </article>
+
+    <article class="part" id="part-8" data-s="new">
+      <div class="part-head"><button class="num" type="button" data-show="8" aria-label="Show part 8 in the picture">8</button>
+        <div class="part-title"><h3>The stack of sheets, and the group that shuffles them</h3><span class="repo mono">Cover · IsAbsolute · Langlands · IsCover</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>Lay sheets over the integers-with-a-clock, like the floors of a spiral car park. Take the tallest stack possible. The moves that shuffle its floors while the clock runs form a group.</dd></div>
+        <div><dt>What it does here</dt><dd>The repository treats this as the long-sought Langlands group. Each wave-like pattern (a cusp form) becomes one way this group can act, and going once around the loop of p plays the role of Frobenius at p. This is the "cusp forms as covers" in the README.</dd></div>
+        <div><dt>The catch</dt><dd>The group is shown to exist by an argument that itself uses the Riemann hypothesis, and is then picked by the axiom of choice. It is not assembled from cusp forms. Two groups that fit the rules are proven alike only in a weaker sense than being the same group. Nobody outside has confirmed that it is the group experts mean.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip new">new invention</span><span class="chip ghost">exists, no picture</span></div>
+    </article>
+
+    <article class="part" id="part-9" data-s="risk">
+      <div class="part-head"><button class="num" type="button" data-show="9" aria-label="Show part 9 in the picture">9</button>
+        <div class="part-title"><h3>The two-pin gauge: shtukas, as numbers</h3><span class="repo mono">Grand.Sht · Grand.Shtukas ("numerical shtukas")</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>For the bigger symmetry groups, GL(n) with n at least 2, a larger object with two marked points called legs, and a table of intersection numbers that must always have the right sign.</dd></div>
+        <div><dt>What it does here</dt><dd>A zero off the line would force a number with the wrong sign. So there is no such zero. This covers rank 2 and higher. Rank 1 and the zeta function itself need no shtuka (part 7).</dd></div>
+        <div><dt>The catch</dt><dd>The space these numbers should be read off is not built. Only the numbers are, and they are fixed by existence arguments, with no formula. The guides call them "the numerical shadow" of the real thing. The sign rule is as strong as a well-known open conjecture in ordinary geometry, and the guides single it out as the step "most in need of an independent reading".</dd></div>
+      </dl>
+      <div class="chips"><span class="chip risk">riskiest step</span></div>
+    </article>
+
+    <article class="part" id="part-10" data-s="ok">
+      <div class="part-head"><button class="num" type="button" data-show="10" aria-label="Show part 10 in the picture">10</button>
+        <div class="part-title"><h3>Shadow: the laws for GL(n)</h3><span class="repo mono">grandRiemann · ramanujan_selberg</span></div></div>
+      <dl>
+        <div><dt>What it says</dt><dd>The Riemann hypothesis for the whole family of related functions, not only zeta. Ramanujan's size limit at every place. Selberg's one-quarter bound.</dd></div>
+        <div><dt>How the shadow is cast</dt><dd>The statements are about genuine cusp forms on GL(n) over every number field, on a first-pass reading. The fire proves them directly over the rational numbers. Carrying them to every number field needs the lantern (part 11).</dd></div>
+      </dl>
+      <div class="chips"><span class="chip ok">textbook statement</span></div>
+    </article>
+
+    <article class="part" id="part-11" data-s="ok">
+      <div class="part-head"><button class="num" type="button" data-show="11" aria-label="Show part 11 in the picture">11</button>
+        <div class="part-title"><h3>The lantern: a second, separate light</h3><span class="repo mono">ArtinConjecture/ · Functoriality/ · part of Reciprocity/ · about 35,000 files</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>A very large block of machinery in the older, classical style. It owes nothing to the fire: it uses no result from the new space.</dd></div>
+        <div><dt>What it does here</dt><dd>It proves the transfers: ways of moving a wave pattern from one number field to another, and of combining two patterns. That includes base change, automorphic induction and the strong form of Artin's conjecture, over every number field.</dd></div>
+        <div><dt>The catch</dt><dd>These are famous open problems too, and this block claims them by classical-style methods alone. A checker agent confirmed what feeds what. Nobody on my side has read how these proofs work, and the reading guides call this the largest part they did not read.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip ok">textbook statement</span><span class="chip ghost">route not read</span></div>
+    </article>
+
+    <article class="part" id="part-12" data-s="ok">
+      <div class="part-head"><button class="num" type="button" data-show="12" aria-label="Show part 12 in the picture">12</button>
+        <div class="part-title"><h3>Shadow: the Langlands bridge</h3><span class="repo mono">galois_to_automorphic · automorphic_to_galois</span></div></div>
+      <dl>
+        <div><dt>What it says</dt><dd>A two-way dictionary between equations (Galois representations) and waves (automorphic forms), for GL(n) over every number field. With it come base change, Artin's conjecture and Sato–Tate.</dd></div>
+        <div><dt>How the shadow is cast</dt><dd>By both lights together. The fire gives the results over the rational numbers: the zeros on the line, the group, and the match between cusp forms and the group. The lantern's transfers carry them to every number field. Classical methods for Galois representations then finish the dictionary, with the grand Riemann hypothesis as one of their inputs.</dd></div>
+        <div><dt>How sure</dt><dd>A checker agent confirmed this order from the proof terms and the import graph. Nobody on my side has read the final steps line by line.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip ok">textbook statement</span><span class="chip ghost">last steps not read</span></div>
+    </article>
+
+    <article class="part" id="part-13" data-s="new">
+      <div class="part-head"><button class="num" type="button" data-show="13" aria-label="Show part 13 in the picture">13</button>
+        <div class="part-title"><h3>The dial: the "absolute shtuka" candidate</h3><span class="repo mono">ShtukaOf · RepresentationHasShtuka · shtukas_definition</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>For each well-behaved Galois representation, a family of lattice-like gadgets with one dial. Turning the dial by a factor of p is the same as applying Frobenius at p.</dd></div>
+        <div><dt>What it does here</dt><dd>It is a headline result in its own right. The same machinery also powers a theorem that Galois representations which look as if they come from abelian varieties really do. That theorem is reused in several results about abelian varieties and curves.</dd></div>
+        <div><dt>The catch</dt><dd>It is built after the Riemann hypothesis, on top of it. It has no legs and no space of its own. The abelian-variety theorem also draws on the repository's abc-type results, so it does not follow from the dial alone. The guides say it "resembles a φ-module more than a shtuka". Peter Scholze wrote: "The relation, if any, remains unclear to me."</dd></div>
+      </dl>
+      <div class="chips"><span class="chip new">new invention</span></div>
+    </article>
+
+    <article class="part" id="part-14" data-s="ghost">
+      <div class="part-head"><button class="num" type="button" data-show="14" aria-label="Show part 14 in the picture">14</button>
+        <div class="part-title"><h3>Props left on the floor</h3><span class="repo mono">ShtukaCondition · MainClauses.Defs.Shtuka</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>The definitions that look most like Drinfeld's original shtuka, with legs and modifications.</dd></div>
+        <div><dt>What it does here</dt><dd>Nothing. They are written down and imported, and no theorem uses them.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip ghost">unused</span></div>
+    </article>
+
+    <article class="part" id="part-15" data-s="ghost">
+      <div class="part-head"><button class="num" type="button" data-show="15" aria-label="Show part 15 in the picture">15</button>
+        <div class="part-title"><h3>Daylight: the space nobody has built</h3><span class="repo mono">not in the repository</span></div></div>
+      <dl>
+        <div><dt>What it is</dt><dd>What experts expected the true source to be: an actual geometric space for the integers with a clock, with bundles on it and a family of shtukas whose shape forces everything on the wall.</dd></div>
+        <div><dt>Where it stands</dt><dd>Peter Scholze is lecturing on this dream now and writes: "Disclaimer. I cannot currently construct the theory." The repository gets its shadows without going outside.</dd></div>
+      </dl>
+      <div class="chips"><span class="chip ghost">not built</span></div>
+    </article>
+
+  </div>
+</section>
+
+<section aria-labelledby="h-real">
+  <h2 id="h-real">So, are these the real objects casting the shadows?</h2>
+  <div class="tablebox">
+    <table class="verdict">
+      <thead><tr><th>Question</th><th>Answer</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Do they exist, and are the theorems really about them?</td><td><span class="chip ok">yes</span></td><td>Several independent checkers accept every step.</td></tr>
+        <tr><td>Are they one definite, well-understood thing?</td><td><span class="chip new">not yet</span></td><td>The fire (4) and the group (8) are proven to exist through limits and existence arguments. Nobody has a concrete description. The group is unique only in a weak sense.</td></tr>
+        <tr><td>Do the shadows come out of them, instead of being fed in?</td><td><span class="chip new">partly</span></td><td>The primes are fed in at part 5. What comes out is new: the square-root law, the zeros on the line, the group. The Langlands bridge also needs the lantern, a separate block that owes nothing to these objects.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="key">It is a working projector. It throws the right shadows, and a machine confirms that. Whether it is the true source, or a clever stand-in for a source still outside the cave, is open. No named expert has endorsed it as the right object, and none has dismissed it.</p>
+</section>
+
+<section aria-labelledby="h-size">
+  <h2 id="h-size">Where the 18 million lines sit</h2>
+  <p class="prose">About a fifth of the code is the new space and the things built directly in it. The largest other blocks are the lantern, which is independent of it, and results about curves that sit on top of both.</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Folder</th><th>In plain words</th><th>Lines</th><th>Files</th><th>Files that name the new space</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">AnabelianGeometry</td><td>Curves and their symmetry groups (section conjecture)</td><td class="n">4,203,762</td><td class="n">42,847</td><td class="n">0</td></tr>
+        <tr><td class="mono">GaussianModel</td><td>The new space: parts 2 to 10</td><td class="n">3,434,429</td><td class="n">26,908</td><td class="n">26,425</td></tr>
+        <tr><td class="mono">ArtinConjecture</td><td>The lantern (part 11)</td><td class="n">2,794,446</td><td class="n">24,666</td><td class="n">0</td></tr>
+        <tr><td class="mono">Functoriality</td><td>The lantern (part 11)</td><td class="n">2,548,482</td><td class="n">6,318</td><td class="n">0</td></tr>
+        <tr><td class="mono">Reciprocity</td><td>Part lantern, part the final bridge (part 12)</td><td class="n">1,675,239</td><td class="n">5,016</td><td class="n">45</td></tr>
+        <tr><td class="mono">AlgebraicGeometry</td><td>Curves and abelian schemes</td><td class="n">1,018,298</td><td class="n">2,747</td><td class="n">0</td></tr>
+        <tr><td class="mono">AbcConjecture</td><td>abc-type results, not in the README</td><td class="n">689,004</td><td class="n">5,183</td><td class="n">1</td></tr>
+        <tr><td class="mono">AutomorphicForms</td><td>The wave side</td><td class="n">666,753</td><td class="n">7,839</td><td class="n">643</td></tr>
+        <tr><td class="mono">AbelianVarieties</td><td>Abelian varieties</td><td class="n">380,710</td><td class="n">2,470</td><td class="n">0</td></tr>
+        <tr><td class="mono">Results</td><td>Final assembly of the 29 theorems</td><td class="n">194,511</td><td class="n">1,742</td><td class="n">72</td></tr>
+        <tr><td class="mono">Motives</td><td>The dial (part 13)</td><td class="n">175,871</td><td class="n">1,235</td><td class="n">242</td></tr>
+        <tr><td class="mono">ZilberPink</td><td>Zilber–Pink results, not in the README</td><td class="n">171,688</td><td class="n">939</td><td class="n">0</td></tr>
+        <tr><td class="mono">ForMathlib</td><td>General-purpose lemmas</td><td class="n">104,878</td><td class="n">767</td><td class="n">0</td></tr>
+        <tr><td class="mono">PCurvature</td><td>Differential equations (Grothendieck–Katz)</td><td class="n">71,056</td><td class="n">659</td><td class="n">94</td></tr>
+        <tr><td class="mono">PadicHodgeTheory</td><td>p-adic Hodge theory</td><td class="n">35,241</td><td class="n">160</td><td class="n">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Counts are mine, from the repository as cloned on 1 Jan 2027. The last column is a rough text search for the new space's names, so it undercounts files that depend on it only through other files. For example, 46 files in AnabelianGeometry depend on it that way.</p>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How this model was made</h2>
+  <div class="prose">
+    <p>I read the key definitions and proof files in the repository myself, and sent seven reader agents through the rest. I also used the reading guides hosted by Michael Rubinstein, which are written by AI models at his request and are not a certification.</p>
+    <p>A first, broad second-opinion pass was cut short by a usage limit. A smaller one then checked seventeen of this page's claims against the source. Twelve held, some with tighter wording, and five needed corrections, which are now made. The biggest was the lantern: the classical machinery is an independent second source, not something the fire powers. The checkers read the code and did not run it. No human specialist has reviewed the repository's definitions end to end.</p>
+  </div>
+  <ul class="src">
+    <li><a href="https://github.com/constantterm/gln">The repository: constantterm/gln</a></li>
+    <li><a href="https://math.mit.edu/~drew/gln/">Andrew Sutherland's verification page (MIT)</a></li>
+    <li><a href="https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/">Reading guides hosted by Michael Rubinstein (Waterloo)</a></li>
+    <li><a href="https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe">Peter Scholze's MathOverflow answer and its edits</a></li>
+    <li><a href="https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf">Scholze's lecture notes, "Shtukas over Spec(Z): Ein Jugendtraum"</a></li>
+    <li><a href="https://www.youtube.com/watch?v=By_HHhNTX_U">"Numbers Are Just Shadows", the video the cave line comes from</a></li>
+  </ul>
+</section>
+
+</div>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function flash(el){ if(!el) return; el.classList.add('is-lit'); setTimeout(function(){ el.classList.remove('is-lit'); }, 2200); }
+  document.querySelectorAll('.mk').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var card = document.getElementById('part-' + a.getAttribute('data-part'));
+      if(!card) return;
+      card.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+      flash(card);
+    });
+  });
+  document.querySelectorAll('.num').forEach(function(b){
+    b.addEventListener('click', function(){
+      var mk = document.querySelector('.mk[data-part="' + b.getAttribute('data-show') + '"]');
+      var fig = document.querySelector('figure');
+      if(fig) fig.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+      flash(mk);
+    });
+  });
+})();
+</script>
+</body>
+</html>

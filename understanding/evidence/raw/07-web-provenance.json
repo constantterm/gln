@@ -1,0 +1,239 @@
+{
+ "summary": "CORRECTION TO THE TASK PREMISE: the repository is NOT undiscussed. Within three days it drew very heavy public coverage. Everything below is from web sources retrieved on 2027-01-01, and I label what I read directly and what is secondhand.\n\nA. WHAT I VERIFIED DIRECTLY\n1. The repo files (fetched from raw.githubusercontent.com, which is reachable):\n- README, `comparator.json`, `lean-toolchain` and `Challenge.lean` match the task description.\n- `Challenge.lean` has 37,779 lines and no comment lines. The toolchain is Lean v4.34.1.\n- `comparator.json` names challenge module `Challenge`, solution module `Results.All`, 3,858 theorem names, and the axioms propext, Quot.sound and Classical.choice.\n- `Results.riemann_hypothesis_standard_and_pairs` ends with `_root_.RiemannHypothesis`, which is Mathlib's.\n2. Andrew Sutherland's MIT page (last updated 2026-12-31 23:42 UTC): \"6 of 8 checks passed ... 2 gave no verdict (the export is too large for con-ron). Nothing was rejected.\"\n3. Also read directly:\n- Michael Rubinstein's Waterloo reading guide, which is AI-written \"at my behest\".\n- Peter Scholze's MathOverflow answer.\n- John Baez's blog and Mathstodon posts.\n- Peter Woit's blog update.\n- Two Hacker News threads (340 points / 220 comments, and 106 points).\n- GitHub issues #118, #137, #179 and #236.\n\nB. THE \"ABSOLUTE SHTUKA\"\n1. Origin of the phrase: on 7 Dec 2026 Levent Alpöge (Anthropic) posted an eight-item list of claimed results. Item 6 was \"a plausible candidate notion of absolute shtuki\". The definition was withheld. This is from press reports of the X post, which I could not open.\n2. Scholze on MathOverflow (read directly): \"with 'absolute shtuka' he means the same (hypothetical) object that I call a 'shtuka over Spec(Z)'\".\n- Edit of 14.12.26: \"Alpöge told me that the definition of shtukas is not in there.\"\n- Edit of 29.12.26: \"The announced definition of shtukas seems to be in this GitHub repository, which also proves global Langlands among many other things... The relation, if any, remains unclear to me.\"\n3. Where it sits in the repo (read directly in `Challenge.lean`):\n- namespace `ShtukaTheory`, lines 27,598–29,262;\n- `structure ShtukaOf`, line 28,665;\n- `def RepresentationHasShtuka`, line 28,684;\n- `def Shtukas : Prop` in namespace `AbelianMotives`, line 37,222;\n- headline `theorem shtukas_definition : AbelianMotives.Shtukas ∧ ...`, line 37,755.\nThe word \"absolute\" is never attached to \"shtuka\" in that file.\n4. Status: GitHub issue #179, an AI-assisted audit, labels `Results.shtukas_definition` \"non_standard_requires_expert_review\" because it \"relies on the custom GaussianFoundations axiomatization rather than classical Drinfeld shtukas\".\n5. An AI-assisted exposition (massr.net) says the construction replaces Frobenius pullback with \"multiplicative real-scale dilation\" and that these are \"not algebraic stacks Sht_G over Spec Z\". Its author conceded on Hacker News that an earlier version had \"several errors\".\n6. No specialist has publicly confirmed that this is the long-sought object.\n\nC. THE CAVE PHRASE\nIt comes from a pop-science YouTube video published 18 days before the repo, about Alpöge's 7 Dec claims. Details are in the cave_phrase field.\n\nD. \"RIPPING THROUGH SPACE-TIME\"\nMy inference: this is pure number theory, and no source connects the repo to physics. The nearest item is Woit's personal speculation (27 Dec) that Scholze's hoped-for new Spec Z and a geometric unification of physics are \"quite possibly ... two aspects of the same thing\". That is speculation, not a result.\n\nE. COMPARATOR\n1. leanprover/comparator is \"a trustworthy judge for Lean proofs\". It was merged into Lean core as `lake comparator` from v4.35.0.\n2. A pass guarantees that the listed theorems \"1. Prove the same statement as provided in Challenge 2. Use no more axioms than listed in permitted_axioms 3. Be accepted by the Lean kernel\".\n3. It does not establish meaning. The Lake help text says: \"comparator has no way to figure out whether the statements in the challenge file properly correspond to the meaning intended by their author.\"\n4. Here the author wrote both the challenge and the solution, and the challenge defines nearly everything itself.\n\nF. SHTUKA BACKGROUND\n1. Drinfeld introduced shtukas (\"F-sheaves\") for function fields and used rank-2 shtukas to prove Langlands for GL_2 there. L. Lafforgue did GL_n (Wikipedia; Scholze–Weinstein).\n2. \"Shtuka is a Russian word colloquially meaning 'thing'\" (Goss, AMS Notices 2003).\n3. Scholze–Weinstein, Berkeley Lectures: \"It would be desirable to have moduli spaces of shtukas over number fields, but ... such a space of shtukas would live over something like Spec Z × Spec Z, where the product is over F1 somehow\". They built only the local, mixed-characteristic version: \"we currently have no hope of replacing X with Spec Z, but rather only Spec Zp\".\n\nG. AUTHORSHIP\n1. Unclaimed. Community analysis points to Alpöge's group, and Woit wrote \"Levent and mystery person?\".\n- On Hacker News: matching 100-column line breaks with the obfuscated Dec-14 release.\n- Reported secondhand: about 4,400 matching files, and a lone code comment naming \"Alpöge–Anonymous–Claude\".\n2. Verified from Sutherland's page and the GitHub creation time: Sutherland's build machine finished on 28 Dec 18:58 UTC. The repo was created on 29 Dec 06:10:22 UTC. So Sutherland had the sources from \"the authors\" before publication.\n\nDownloaded primary files are in <scratch>/gln_dl/ (README.md, comparator.json, Challenge.lean, lean-toolchain, lakefile.toml).",
+ "cave_phrase": {
+  "found_source": true,
+  "source": "YouTube video \"Numbers Are Just Shadows\", channel SeeNowYouKnow, published 2026-12-11 10:51 UTC, 10:17 long, https://www.youtube.com/watch?v=By_HHhNTX_U. It is the closing line. The transcript I retrieved reads: \"Maybe it's wrong. Maybe in a month, this is a footnote. Or [music] maybe, 59 years after a letter that offered itself to the wastebasket, someone or something [music] finally turned in the cave.\" The captions give \"turned in the cave\". I found no page with the exact string \"turned around in the cave\" tied to this topic, so \"around\" is either dropped by the captions or the asker's paraphrase. I could not listen to the audio.",
+  "context": "The video predates the repository by 18 days and is not about constantterm/gln. It is about Alpöge's 7 December 2026 list of claimed results, and says of it: \"near the bottom, one line, a candidate for an absolute Stuker [shtuka]. The clockwork for normal numbers... So far, it's only statements.\"\n\nThe video's running metaphor is Plato's cave:\n- \"Unless numbers aren't the real thing at all. Unless they're shadows too of something bigger that no one has ever seen.\"\n- On the Langlands correspondence: \"Two walls, one object casting both shadows.\"\n- On the missing number-field analogue of Drinfeld's shtukas: \"mathematicians have dreamed of finding something underneath the whole numbers that does have that clockwork, a deeper object with the integers as its shadow.\"\n- Just before the closing line: \"the next proof might come from a mind that sees the object, not just its shadows. And then the question is whether it can show us.\"\n\n\"59 years after a letter\" refers to Langlands's January 1967 letter to André Weil, whose cover note says \"if not — I am sure you have a waste basket handy\".\n\nA different production with a near-identical theme, roadtoasi.org \"Are numbers just shadows?\" (2026-12-10), ends \"standing at the mouth of the cave, waiting for our eyes to adjust\". It does not contain the phrase.",
+  "interpretation": "This is my reading of the metaphor, based on the transcript.\n\nIn Plato's allegory, prisoners see only shadows on a wall. To turn around is to see for the first time the real objects casting them. In the video:\n- the shadows are the two sides of the Langlands dictionary, prime-counting arithmetic and automorphic \"waves\", and the integers themselves;\n- the object is the hidden structure under the whole numbers, the hoped-for \"absolute shtuka\" or shtuka over Spec Z, that would explain why the two sides match.\n\n\"Someone or something\" means a human mathematician or an AI; the video is about Alpöge working with Claude. \"Finally turned\" means that, 59 years after Langlands's letter, someone may have looked at the object directly and not only at its shadows.\n\nThe line is a hedged rhetorical flourish by a pop-science channel (\"Maybe it's wrong\"). It is not a statement by any mathematician and not a finding.\n\nAs of 1 Jan 2027, whether anyone \"turned around\" is open:\n- The later repo's proofs pass machine checks against the author's own statements.\n- Scholze says the shtuka definition \"seems to be in this GitHub repository\" but \"the relation, if any, remains unclear to me\".\n- Baez: \"It's 'formally verified' in some sense, but we don't yet know *what* was formally verified!\"\n\nNothing in any source says this concerns physics or space-time. That part of the question has no factual basis in what I found."
+ },
+ "date_significance": "VERIFIED HISTORY\n1. Fall 1966, the constant term. Langlands wrote (IAS, \"Two Messages to Mueller and Volpato\", Dec 2013): \"when in the fall of 1966, as a pastime, I began to calculate the constant term of the Eisenstein series for rank-one groups ... I noticed almost immediately expressions like formula (1) appearing\". Of that Euler-product relation, Langlands wrote: \"It was the key to the suggestions in the Weil letter.\" Langlands also wrote that the lists of degrees \"revealed that the degrees were degrees not of representations ρ of H, but of the group ᴸH dual to it\".\n2. Julia Mueller (Bull. AMS 55 (2018)): \"Langlands' calculation of the constant term of his generalized adelic Eisenstein series in the fall of 1966 ... was a decisive factor in his discovery of automorphic L-functions ... It also led him to create the L-group\".\n3. Christmas 1966, the epiphany. In the Abel Prize interview (Notices AMS, April 2019), asked when the epiphany came, Langlands said: \"It was during the Christmas vacation of 1966. Although I have forgotten the date the idea came to me, I still have a vivid recollection of the place. In the old Fine Hall at Princeton University ... I realised that the conjecture I was in the course of formulating implied, on taking G={1}, the Artin conjecture.\"\n4. January 1967, the letter. Langlands's author's comments (IAS): \"Chern's talk ... was held on January 6, 1967. Thus the letter was written between then and the date January 16 that appears in the note of Harish-Chandra.\" The cover note is dated \"Jan. 16, '67\". The IAS editors note: \"It was in this letter that what later became known as the 'L-group' first made its appearance\".\n\nMY INFERENCE (the repo explains neither)\n1. \"12/25/66\" alludes to that Christmas-1966 moment. \"12/25/26\" is exactly 60 years later.\n2. \"constantterm\" alludes to the constant term of Eisenstein series, the calculation whose Euler products led to automorphic L-functions, the L-group, and functoriality and reciprocity.\n3. Commentators read both this way: a Hacker News comment, metavert.io, kingy.ai and postcutoff.com.\n\nCAVEATS\n1. \"Sixty years to the day\" is a flourish, not history. Langlands explicitly forgot the date, and the decisive constant-term computation was in the fall.\n2. 25 Dec 2026 is also the day John Baez posed Langlands reciprocity for GL_n plus the Grand Riemann Hypothesis as \"Post-Millennium Problem 1\" (12:00 UTC). Baez wondered \"if they were influenced to do so by this blog article\". Whether the date nods to that, marks completion, or is only the anniversary is unknown.\n3. The video's \"59 years\" counts from the January 1967 letter to December 2026.",
+ "independent_verification_status": "MACHINE VERIFICATION\n1. Andrew Sutherland (MIT), https://math.mit.edu/~drew/gln/, read directly. Sutherland built commit 2e2c0bfdd88e (129,496 Lean files, 18,164,373 lines) on a network-cut machine and checked the 99.7 GB export on a separate machine. Status at 2026-12-31 23:42 UTC: \"6 of 8 checks passed ... 2 gave no verdict (the export is too large for con-ron). Nothing was rejected.\"\n- Passed: challenge export, comparator, con-leche --compare, Lean paranoid, nanoda, con-leche.\n- Comparator passed on 30 Dec 13:01 UTC (\"Your solution is okay!\"), on a second run with a mimalloc setting. The first run gave no verdict after 42 hours.\n- con-ron accepted the first 72% of declarations before hitting a size limit.\n- Two small build changes were needed: five comment-dependent lines removed, and the build run without LEAN_ABORT_ON_PANIC.\n- Sutherland's caveat: \"Whether they say what their names suggest is a separate question, which these checks do not answer: the challenge defines everything its statements use on top of Mathlib, in 37,779 lines.\" And: \"The checks were run with Claude Code.\"\n2. Third-party reruns. These are self-published Hexagon preprints, AI-assisted and not refereed.\n- T.J. Barton (2612.12071, 30 Dec) reports that a patched 31-bit con-ron accepts the full export.\n- Clayton Conway (2612.12649, 30 Dec) reports raw-source compilation of the RiemannHypothesis cone and dual-kernel verification of all 3,858 targets, \"finding zero cheating and documenting six genuine semantic caveats\".\n\nSTATEMENT AND DEFINITION AUDIT (the open part)\n1. No specialist has publicly reviewed the 37,779 lines end to end.\n2. Partial readings:\n- Secondhand via postcutoff.com: Seewoo Lee (EPFL) on the Maass-form definitions: \"I'm pretty sure that the definitions are correct\".\n- GitHub issue #179 (LostInIntrospection, AI-assisted) rates the 15 headline theorems it audited. Most are \"faithful_to_classical\", but `Results.shtukas_definition` is \"non_standard_requires_expert_review\".\n- Issue #118 listed three clauses that \"say less\" than their names. Its author then closed it: \"Not really an issue.\"\n- Issue #137 (`toGL`/`blk` use Classical.epsilon without an invertibility proof) is still open. Issue #236 and kingy.ai report that the callers supply guards, so the bad case is not reached on the route used.\n- Martin Raum's Hexagon notes (2612.12112) are machine-generated and explicitly not human-checked.\n3. No one has publicly reported a vacuous definition or flaw that defeats a headline theorem.\n\nNAMED EXPERTS\n1. Peter Scholze.\n- MathOverflow, edit of 29.12.26 (read directly): \"The announced definition of shtukas seems to be in this GitHub repository, which also proves global Langlands among many other things... The relation, if any, remains unclear to me.\"\n- Lean Zulip (secondhand via postcutoff.com, kingy.ai and a podcast): \"Things are proved now\". On generalising, \"obviously without any understanding of what's going on\".\n2. Kevin Buzzard (Lean Zulip, secondhand via postcutoff.com):\n- \"Only GL_n but I would imagine it's only a matter of time before the correct generality is established\".\n- 31 Dec: \"it looks to me like these might all have been proved\", and in the same message \"I haven't checked the statements\".\n3. John Baez (read directly): \"my first post-millennium problem is still far from being solved\"; \"we don't yet know *what* was formally verified!\"\n4. Peter Woit (read directly): \"More of the math singularity we're in the middle of: an anonymous drop (Levent and mystery person?) of Lean proofs of a huge number of revolutionary results.\"\n5. Hector Pasten (secondhand, via Scientific American): \"This is something that people saw as being really far in the future\".\n6. Michael Rubinstein posted AI-written guides \"at my behest\", with \"Corrections are welcome\". That is not a certification.\n7. I found no statement from Terence Tao, and nothing in Quanta or Nature.\n8. No author has come forward.\n\nBOTTOM LINE\nThe proofs are mechanically confirmed against the author's own formal statements by several independent kernels. Whether those statements are the classical theorems is unreviewed. There is no paper and no peer review.",
+ "sources": [
+  {
+   "url": "https://github.com/constantterm/gln",
+   "title": "constantterm/gln (README, Challenge.lean, comparator.json; files read via raw.githubusercontent.com)",
+   "date": "2026-12-29",
+   "quote": "12/25/66–12/25/26, anonymous, Langlands reciprocity, Ramanujan, Selberg, etc. for GL_n over number fields ... may be found in Challenge.lean.",
+   "relevance": "Primary source. I read the files directly: Challenge.lean has 37,779 lines; `def Shtukas : Prop` at line 37,222; `theorem shtukas_definition` at line 37,755; `_root_.RiemannHypothesis` closes `riemann_hypothesis_standard_and_pairs`; comparator.json lists 3,858 theorem names and the three standard axioms. Repo created 2026-12-29T06:10:22Z."
+  },
+  {
+   "url": "https://math.mit.edu/~drew/gln/",
+   "title": "Andrew V. Sutherland, Verification files for Lean proofs of Langlands reciprocity for GL_n and related results",
+   "date": "2026-12-29 (updated 2026-12-31 23:42 UTC)",
+   "quote": "6 of 8 checks passed ... 2 gave no verdict (the export is too large for con-ron). Nothing was rejected. ... Whether they say what their names suggest is a separate question, which these checks do not answer",
+   "relevance": "The main independent verification, read directly. Gives the procedure, the eight checks, the comparator pass on 30 Dec 13:01 UTC, and the build-machine timestamps of 28 Dec that precede the repo's publication."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=By_HHhNTX_U",
+   "title": "Numbers Are Just Shadows (SeeNowYouKnow)",
+   "date": "2026-12-11",
+   "quote": "Or maybe, 59 years after a letter that offered itself to the wastebasket, someone or something finally turned in the cave.",
+   "relevance": "Source of the cave phrase, as the closing line of the transcript. The video is about Alpöge's 7 Dec claims, including \"a candidate for an absolute [shtuka]\", and predates the repo."
+  },
+  {
+   "url": "https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe",
+   "title": "MathOverflow: Would a shtuka over Spec Z prove effective results in number theory? (answer by Peter Scholze)",
+   "date": "2026-12-10, edited through 2026-12-29",
+   "quote": "[Edit (29.12.26): The announced definition of shtukas seems to be in this GitHub repository, which also proves global Langlands among many other things. Independently, a preliminary version of my lecture notes is here. The relation, if any, remains unclear to me.]",
+   "relevance": "The only first-hand specialist statement I found linking the \"absolute shtuka\" to the repo. Also: \"with 'absolute shtuka' he means the same (hypothetical) object that I call a 'shtuka over Spec(Z)'\"."
+  },
+  {
+   "url": "https://maccus.fr/en/abc-conjecture-claude/",
+   "title": "Levent Alpöge claims an abc conjecture proof made with Claude (MACCUS)",
+   "date": "2026-12-08",
+   "quote": "Item 6 is \"a plausible candidate notion of absolute shtuki,\" a proposed definition. ... \"the key thing searched for and eventually found was the right definition, at which point everything was ready.\"",
+   "relevance": "Secondhand report of Alpöge's 7 Dec X post, the origin of the term \"absolute shtuka\". I could not read the X post itself."
+  },
+  {
+   "url": "https://math.uwaterloo.ca/~mrubinst/langlands_gln/",
+   "title": "Michael Rubinstein: The Langlands program over number fields: the Lean repository constantterm/gln",
+   "date": "2026-12-29 to 2026-12-31",
+   "quote": "By Claude Fable 5.2, Codex Astra 6.3 and Gemini Neon, at my behest. ... It says which parts of the source were read line by line and which were read only as statements. Corrections are welcome.",
+   "relevance": "Reading guide and 279-page overview of the 29 headline theorems. AI-written under a named mathematician's direction, not a certification."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51102377",
+   "title": "Hacker News: Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+   "date": "2026-12-29",
+   "quote": "supposedly contains a definition of shtukas over the integers, which was withheld by Anthropic allegedly due to cryptography concerns",
+   "relevance": "Main public thread (340 points, 220 comments). Covers authorship clues such as the 100-column line breaks, timeline observations, and lay descriptions of the shtuka. Anonymous commenters, so these are unverified opinions."
+  },
+  {
+   "url": "https://news.ycombinator.com/item?id=51123175",
+   "title": "Hacker News: Two disjoint Riemann Hypothesis proofs in constantterm/gln, no Challenge.lean",
+   "date": "2026-12-30",
+   "quote": "No mathematician has endorsed the mathematical proofs yet, and nobody should treat them as settled until experts referee the arguments.",
+   "relevance": "Discussion of the massr.net write-ups. A commenter noted \"a number of meaningful errors in this writeup\", and the author conceded \"yes there were several errors\"."
+  },
+  {
+   "url": "https://massr.net/maths/cusp-forms-shtukas/",
+   "title": "Mass Research: Cusp Forms Are Covers, Points Are Zeros, and Shtukas Over Z",
+   "date": "2026-12-29 (revised 2026-12-31)",
+   "quote": "Shtukas are Z_ℓ-flag-box / jet-filtration families shifted by real dilation s ↦ ps (not algebraic stacks Sht_G over Spec Z).",
+   "relevance": "AI-assisted exposition of what the repo's \"shtukas over Z\" are. Not expert-reviewed, and its author admitted errors in earlier versions."
+  },
+  {
+   "url": "https://github.com/constantterm/gln/issues/179",
+   "title": "GitHub issue #179: Independent statement-fidelity & kernel-graph audit (LostInIntrospection)",
+   "date": "2026-12-30",
+   "quote": "`Results.shtukas_definition` ... non_standard_requires_expert_review ... relies on the custom GaussianFoundations axiomatization rather than classical Drinfeld shtukas; warrants specialist review",
+   "relevance": "AI-assisted audit. Rates most audited headlines as faithful and flags the shtuka statement as needing a specialist."
+  },
+  {
+   "url": "https://github.com/constantterm/gln/issues/118",
+   "title": "GitHub issue #118: Three clauses that promise more than they deliver",
+   "date": "2026-12-30",
+   "quote": "Not really an issue.",
+   "relevance": "Claimed specification gaps (continuity, IsPure, pair factors), withdrawn by their author within 21 minutes."
+  },
+  {
+   "url": "https://github.com/constantterm/gln/issues/137",
+   "title": "GitHub issue #137: toGL does not guarantee that the input matrix is invertible",
+   "date": "2026-12-30",
+   "quote": "If the input matrix is singular ... `Classical.epsilon` can return an arbitrary element",
+   "relevance": "An open definitional concern in the local L-factor constructions. Issue #236 and kingy.ai report that the callers guard against the bad case."
+  },
+  {
+   "url": "https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/",
+   "title": "John Baez, Azimuth: Post-Millennium Problem 1 (post and comments)",
+   "date": "2026-12-25 (comments 2026-12-29/30)",
+   "quote": "a proof in Lean is not a solution, though it can be a step toward a solution. ... my first post-millennium problem is still far from being solved.",
+   "relevance": "Baez posed GRH plus Langlands reciprocity for GL_n on 25 Dec 2026. The comments react to the repo and quote Chris Birkbeck's Lean Zulip announcement."
+  },
+  {
+   "url": "https://mathstodon.xyz/@johncarlosbaez/117870063564509659",
+   "title": "John Carlos Baez on Mathstodon",
+   "date": "2026-12-29",
+   "quote": "It's \"formally verified\" in some sense, but we don't yet know *what* was formally verified!",
+   "relevance": "Expert framing of what the machine checks do and do not mean. Baez suspects the poster is \"more like a math hobbyist\"."
+  },
+  {
+   "url": "https://www.math.columbia.edu/~woit/wordpress/?p=16084",
+   "title": "Peter Woit, Not Even Wrong: The Case for Human Mathematics",
+   "date": "2026-12-27 (updates to 2026-12-29)",
+   "quote": "Update: More of the math singularity we're in the middle of: an anonymous drop (Levent and mystery person?) of Lean proofs of a huge number of revolutionary results.",
+   "relevance": "Woit's reaction. Also the only physics link I found: Woit's personal speculation that Scholze's new Spec Z and a physics unification are \"quite possibly ... two aspects of the same thing\"."
+  },
+  {
+   "url": "https://postcutoff.com/e/2026-12-29-anonymous-lean-langlands-reciprocity-gln-grand-riemann-hypothesis/",
+   "title": "Post-Cutoff: The proof without an author has passed its hardest test",
+   "date": "2026-12-29 (last verified 2026-12-31)",
+   "quote": "Peter Scholze: 'obviously without any understanding of what's going on … I doubt there's any real trouble generalizing to every reductive group' ... Kevin Buzzard ... 'it looks to me like these might all have been proved', and in the same message 'I haven't checked the statements'.",
+   "relevance": "Secondhand, written by AI agents with a human editor. My main source for Lean Zulip quotes from Scholze, Buzzard, Seewoo Lee and Jack McCarthy. I could not reach Zulip to confirm them."
+  },
+  {
+   "url": "https://kingy.ai/blog/langlands-proof/",
+   "title": "Kingy AI: The anonymous Langlands proof shares code with a Claude project",
+   "date": "2026-12-29 (updated 2026-12-30)",
+   "quote": "Peter Scholze linked to Sutherland's page and wrote, \"Things are proved now.\" ... Neither message amounts to a review of the definitions.",
+   "relevance": "Secondhand analysis of authorship clues, the timeline, and the definitional objections (issues #118 and #137)."
+  },
+  {
+   "url": "https://hexagonmath.org/2612.12649",
+   "title": "Clayton Conway: Independent Kernel Verification ... and 29-Theorem Semantic Audit of constantterm/gln (Hexagon preprint)",
+   "date": "2026-12-30",
+   "quote": "dual-kernel verification (con-leche --compare v4.37.0-rc2 and Rust nanoda v4.36.0) of all 3,858 Challenge.lean targets ... finding zero cheating and documenting six genuine semantic caveats",
+   "relevance": "A third-party rerun, human-directed and AI-assisted, not refereed."
+  },
+  {
+   "url": "https://hexagonmath.org/2612.12071",
+   "title": "T.J. Barton: Verified 31-Bit con-ron Acceptance of the Full 99.74 GB constantterm/gln Export (Hexagon preprint)",
+   "date": "2026-12-30",
+   "quote": "A 17-file 31-bit ... page patch ... verifies the full 99.74 GB export against both MIT's official 114,378-declaration Challenge.ndjson ... exit 0",
+   "relevance": "Claims to close the two con-ron \"no verdict\" checks with a patched checker. AI-assisted and not refereed, so I treat it as unconfirmed."
+  },
+  {
+   "url": "https://github.com/leanprover/comparator/blob/master/README.md",
+   "title": "leanprover/comparator README",
+   "date": "n/a",
+   "quote": "Comparator is a trustworthy judge for Lean proofs. ... All theorems in `Solution` that are listed in `theorem_names` are guaranteed to: 1. Prove the same statement as provided in `Challenge` 2. Use no more axioms than listed in `permitted_axioms` 3. Be accepted by the Lean kernel",
+   "relevance": "What comparator is and what it guarantees, including its trust assumption that the challenge file and its imports are trusted."
+  },
+  {
+   "url": "https://github.com/leanprover/lean4/blob/master/src/lake/Lake/CLI/Help.lean",
+   "title": "Lean 4 `lake comparator` help text",
+   "date": "n/a",
+   "quote": "comparator has no way to figure out whether the statements in the challenge file properly correspond to the meaning intended by their author.",
+   "relevance": "The official statement of what a comparator pass does not establish."
+  },
+  {
+   "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+   "title": "Lean reference: Validating a Lean Proof",
+   "date": "n/a",
+   "quote": "Lean can establish that a statement has been proven, but not whether it is the intended statement.",
+   "relevance": "Official guidance. Comparator is the gold standard, and the remaining assumptions include \"No human error or misleading presentation of the theorem statement in the trusted challenge file.\""
+  },
+  {
+   "url": "https://www.ams.org/journals/notices/201904/rnoti-p494.pdf",
+   "title": "Interview with Abel Laureate Robert P. Langlands (Dundas & Skau), Notices of the AMS",
+   "date": "2019-04",
+   "quote": "It was during the Christmas vacation of 1966. Although I have forgotten the date the idea came to me, I still have a vivid recollection of the place. ... I began to calculate the constant terms of Eisenstein series.",
+   "relevance": "Langlands's own account of the Christmas-1966 epiphany and of the constant-term calculation. Explains the README date and the handle."
+  },
+  {
+   "url": "https://publications.ias.edu/rpl/section/21",
+   "title": "IAS, The Work of Robert Langlands: Letter to André Weil; Two Messages to Mueller and Volpato",
+   "date": "letter January 1967; messages December 2013",
+   "quote": "when in the fall of 1966, as a pastime, I began to calculate the constant term of the Eisenstein series for rank-one groups ... It was the key to the suggestions in the Weil letter.",
+   "relevance": "Primary source. The constant term led to the Euler products and the L-group. The letter was written between 6 and 16 January 1967, and the editors say the L-group \"first made its appearance\" in it."
+  },
+  {
+   "url": "https://www.ams.org/journals/bull/2018-55-04/S0273-0979-2018-01609-1/S0273-0979-2018-01609-1.pdf",
+   "title": "Julia Mueller, On the genesis of Robert P. Langlands' conjectures and his letter to André Weil (Bull. AMS 55)",
+   "date": "2018",
+   "quote": "Langlands' calculation of the constant term of his generalized adelic Eisenstein series in the fall of 1966 ... was a decisive factor in his discovery of automorphic L-functions ... It also led him to create the L-group",
+   "relevance": "Scholarly confirmation of the constant-term, L-group and functoriality history, including the epiphany \"during the Christmas vacation of 1966\"."
+  },
+  {
+   "url": "https://sunsite.ubc.ca/DigitalMathArchive/Langlands/pdf/langlands-hc-ps.pdf",
+   "title": "Langlands's cover note to Weil",
+   "date": "1967-01-16",
+   "quote": "If you are willing to read it as pure speculation I would appreciate that; if not — I am sure you have a waste basket handy.",
+   "relevance": "The \"wastebasket\" letter that the video's closing line refers to."
+  },
+  {
+   "url": "https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf",
+   "title": "Scholze & Weinstein, Berkeley Lectures on p-adic Geometry",
+   "date": "2020",
+   "quote": "It would be desirable to have moduli spaces of shtukas over number fields, but ... such a space of shtukas would live over something like Spec Z × Spec Z, where the product is over F1 somehow.",
+   "relevance": "Shtuka background: Drinfeld's notion as \"the key innovation\" for function fields, the missing number-field analogue, and mixed-characteristic local shtukas (\"we currently have no hope of replacing X with Spec Z, but rather only Spec Zp\")."
+  },
+  {
+   "url": "https://www.ams.org/notices/200301/what-is.pdf",
+   "title": "David Goss, What Is... a Shtuka? (Notices of the AMS)",
+   "date": "2003-01",
+   "quote": "Shtuka is a Russian word colloquially meaning \"thing\".",
+   "relevance": "Meaning of the word and its origin with Drinfeld. Complements Wikipedia's \"Drinfeld module\" article: \"He later invented shtukas and used shtukas of rank 2 to prove the remaining cases of the Langlands conjectures for GL2.\""
+  },
+  {
+   "url": "https://metavert.io/constantterm",
+   "title": "The constantterm Proofs (Jon Radoff)",
+   "date": "2026-12-30",
+   "quote": "dated \"12/25/66–12/25/26,\" an apparent nod to the sixty years since Robert Langlands was developing the ideas in his 1967 letter to André Weil.",
+   "relevance": "A representative explainer. Shows the commentators' reading of the README date and the claimed-versus-checked distinction."
+  },
+  {
+   "url": "https://chipdispatch.com/articles/openai-model-claims-grand-riemann-hypothesis-proof-in-39-papers",
+   "title": "Chip Dispatch: OpenAI model claims Grand Riemann Hypothesis proof in 39 papers",
+   "date": "2027-01-01",
+   "quote": "Proofs of some of the results have also been established elsewhere. We make no priority claim for those results.",
+   "relevance": "Context: OpenAI posted overlapping claimed results on 31 Dec 2026. Single secondary source; another outlet gives a different paper count. No link to constantterm shown."
+  }
+ ],
+ "could_not_find": [
+  "The Lean Zulip threads themselves (\"Langlands for GLn over number fields + other results by anon\" and \"Global Langlands conjectures\"). leanprover.zulipchat.com is blocked by this session's network policy and the Exa crawl came back empty. All Zulip quotes from Scholze, Buzzard, Seewoo Lee, Jack McCarthy and Chris Birkbeck are therefore secondhand, via postcutoff.com, kingy.ai, teoyujie.org and Baez's blog.",
+  "The exact string \"turned around in the cave\" in any commentary on this topic. Several exact-phrase searches gave no hits. The nearest match is the video transcript's \"someone or something finally turned in the cave\". I could not check the audio.",
+  "Any use of the cave line about the constantterm/gln repo itself. The video predates the repo by 18 days and concerns Alpöge's 7 December claims.",
+  "Alpöge's original 7 December X post and any X/Twitter discussion. x.com is not fetchable here; an X trending page exists but I could not read it. The \"absolute shtuki\" wording comes from press reports.",
+  "Reddit discussion (r/math). reddit.com is not accessible to the search tool.",
+  "The Scientific American article itself. I have only secondhand quotes of Hector Pasten from several outlets.",
+  "Any statement about this repository from Terence Tao, and any Quanta or Nature article. Searches returned nothing.",
+  "Any first-hand acknowledgement of authorship by Alpöge, Anthropic or anyone else. Secondary sources say none had appeared by 31 December.",
+  "Direct confirmation of the single code comment (\"Alpöge–Anonymous–Claude's cheekily-named Nov. 2026 'Number Theory of Everything'\", reportedly at line 10 of a Defs.lean). Several secondary sources report it, but I did not locate the file path to read it.",
+  "Any specialist's end-to-end review of the 37,779 lines of definitions, and any public demonstration of a vacuous definition or counterexample that defeats a headline theorem.",
+  "Any expert confirmation that the repo's `ShtukaTheory` / `AbelianMotives.Shtukas` is the number-field shtuka in Scholze's sense. Scholze: \"The relation, if any, remains unclear to me.\"",
+  "Any source connecting the repository to physics or \"space-time\". The only adjacent item is Peter Woit's personal speculation on 27 December.",
+  "GitHub API data (commit list, full issue list). The gh CLI is not enabled for this repository in this session; I read only individual raw files and individual issue pages. The two-commit count and the hashes 9924a353b and 2e2c0bfdd88e come from Sutherland's page, Rubinstein's page and Hacker News.",
+  "Confirmation of a YouTube short's claim that \"547 mathematicians signed an open letter boycotting 'Lean slop'\". I did not corroborate it and it should be treated as unverified."
+ ]
+}
